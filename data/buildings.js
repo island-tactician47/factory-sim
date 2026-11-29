@@ -92,6 +92,7 @@ GAME_DATA.buildings = {
   detergentFactory: { name: '洗剤・化粧品工場', icon: '🧴', category: 'factory', tier: 3, cost: 1500000, months: 18, fixedPerMonth: 6000,  desc: '界面活性剤とプラスチック（容器）から洗剤・化粧品' },
   garmentFactory:   { name: '縫製工場',         icon: '🧵', category: 'factory', tier: 4, cost: 1200000, months: 18, fixedPerMonth: 4800,  desc: '合成繊維から衣料' },
   batteryFactory:   { name: '電池工場',         icon: '🔋', category: 'factory', tier: 6, cost: 3000000, months: 24, fixedPerMonth: 12000, desc: 'リチウム・アルミ・銅から電池（EV・PCの材料）' },
+  polysiliconFactory: { name: '高純度シリコン工場', icon: '💎', category: 'factory', tier: 6, retired: true, cost: 2000000, months: 30, fixedPerMonth: 8000, desc: '【試作（特化モード用）。まだ建てられない】シリコンから高純度シリコン（半導体の原料）' },
   tireFactory:      { name: 'タイヤ工場',       icon: '🛞', category: 'factory', tier: 5, cost: 1000000, months: 18, fixedPerMonth: 4000,  desc: '合成ゴムからタイヤ（自動車・EVの材料）' },
   buildmatFactory:  { name: '建材工場',         icon: '🏗️', category: 'factory', tier: 4, cost: 700000,  months: 12, fixedPerMonth: 2800,  desc: '木材・セメント・鋼材から建材' },
   carFactory:       { name: '自動車工場',       icon: '🚗', category: 'factory', tier: 5, cost: 3000000, months: 30, fixedPerMonth: 12000, desc: '鋼材・アルミ・タイヤ・ガラス・プラスチック・銅から自動車' },
@@ -165,7 +166,7 @@ GAME_DATA.staff = {
     oilWell: 3, mine: 80, crudeTank: 4, refinery: 70, refineryLarge: 320, distillation: 25,
     tank_gasoline: 3, tank_diesel: 3, tank_naphtha: 3, tank_heavy: 3, warehouse_bulk: 18, warehouse_goods: 24, headquarters: 30,   // 本社ビルは、段階（1〜4）×この人数
     chemPlant: 120, steelMill: 650, aluminumSmelter: 280, copperSmelter: 160, kiln: 90, sawmill: 60, paperMill: 110,
-    detergentFactory: 110, garmentFactory: 180, batteryFactory: 220, tireFactory: 200, buildmatFactory: 140,
+    detergentFactory: 110, garmentFactory: 180, batteryFactory: 220, tireFactory: 200, buildmatFactory: 140, polysiliconFactory: 220,
     carFactory: 480, shipyard: 520, aircraftFactory: 430, semiconductorFactory: 320, pcFactory: 280, powerPlant: 70,
     researchLab: 160, pharmaFactory: 190, rocketFactory: 380, munitionsFactory: 340, fineChemPlant: 150, explosivesFactory: 130,
     colonyFactory: 900, offshoreFactory: 700, aiDefenseFactory: 600, cableFactory: 170, fiberFactory: 160,

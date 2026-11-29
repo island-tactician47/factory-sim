@@ -39,6 +39,7 @@
     offshoreFactory:  { color: '#9fb4c4', h: 22, glass: true },
     batteryFactory:   { color: '#c8b26a', h: 12 },
     tireFactory:      { color: '#4a4a52', h: 10 },
+    polysiliconFactory: { color: '#c4c8d0', h: 24, clean: true },
     cableFactory:     { color: '#9aa0a6', h: 8 },
     fiberFactory:     { color: '#cdd8de', h: 22, glass: true, clean: true },
     motorFactory:     { color: '#b99a72', h: 12, glass: true },

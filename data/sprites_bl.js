@@ -809,9 +809,9 @@ window.GAME_DATA.spritesBL = {
    {
     "file": "../assets/bl/garmentFactory_r3.png",
     "w": 267.0,
-    "h": 177.0,
+    "h": 176.5,
     "ax": 133.5,
-    "ay": 114.1,
+    "ay": 113.6,
     "fw": 4,
     "fd": 4
    }
@@ -1327,9 +1327,9 @@ window.GAME_DATA.spritesBL = {
    {
     "file": "../assets/bl/warehouse_goods_r3.png",
     "w": 267.0,
-    "h": 156.0,
+    "h": 155.5,
     "ax": 133.5,
-    "ay": 93.1,
+    "ay": 92.6,
     "fw": 4,
     "fd": 4
    }
@@ -2333,27 +2333,27 @@ window.GAME_DATA.spritesBL = {
    {
     "file": "../assets/bl/pharmaFactory_r1.png",
     "w": 363.0,
-    "h": 200.5,
+    "h": 200.0,
     "ax": 181.5,
-    "ay": 116.6,
+    "ay": 116.1,
     "fw": 5,
     "fd": 6
    },
    {
     "file": "../assets/bl/pharmaFactory_r2.png",
     "w": 363.0,
-    "h": 200.5,
+    "h": 200.0,
     "ax": 181.5,
-    "ay": 116.6,
+    "ay": 116.1,
     "fw": 6,
     "fd": 5
    },
    {
     "file": "../assets/bl/pharmaFactory_r3.png",
     "w": 363.0,
-    "h": 241.5,
+    "h": 241.0,
     "ax": 181.5,
-    "ay": 157.6,
+    "ay": 157.1,
     "fw": 5,
     "fd": 6
    }
@@ -6430,6 +6430,104 @@ window.GAME_DATA.spritesBL = {
     "ay": 179.1,
     "fw": 3,
     "fd": 3
+   }
+  ]
+ },
+ "polysiliconFactory": {
+  "fw": 6,
+  "fd": 5,
+  "r": [
+   {
+    "file": "../assets/bl/polysiliconFactory_r0.png",
+    "w": 363.0,
+    "h": 210.5,
+    "ax": 181.5,
+    "ay": 126.6,
+    "fw": 6,
+    "fd": 5,
+    "fx": [
+     {
+      "k": "smoke",
+      "dx": -11.2,
+      "dy": -126.4,
+      "s": 1.4
+     },
+     {
+      "k": "smoke",
+      "dx": 28.8,
+      "dy": -103.5,
+      "s": 1.3
+     }
+    ]
+   },
+   {
+    "file": "../assets/bl/polysiliconFactory_r1.png",
+    "w": 363.0,
+    "h": 204.5,
+    "ax": 181.5,
+    "ay": 120.6,
+    "fw": 5,
+    "fd": 6,
+    "fx": [
+     {
+      "k": "smoke",
+      "dx": -123.2,
+      "dy": -59.2,
+      "s": 1.4
+     },
+     {
+      "k": "smoke",
+      "dx": -89.6,
+      "dy": -73.1,
+      "s": 1.3
+     }
+    ]
+   },
+   {
+    "file": "../assets/bl/polysiliconFactory_r2.png",
+    "w": 363.0,
+    "h": 215.5,
+    "ax": 181.5,
+    "ay": 131.6,
+    "fw": 6,
+    "fd": 5,
+    "fx": [
+     {
+      "k": "smoke",
+      "dx": 11.2,
+      "dy": -3.2,
+      "s": 1.4
+     },
+     {
+      "k": "smoke",
+      "dx": -28.8,
+      "dy": -13.9,
+      "s": 1.3
+     }
+    ]
+   },
+   {
+    "file": "../assets/bl/polysiliconFactory_r3.png",
+    "w": 363.0,
+    "h": 230.5,
+    "ax": 181.5,
+    "ay": 146.6,
+    "fw": 5,
+    "fd": 6,
+    "fx": [
+     {
+      "k": "smoke",
+      "dx": 123.2,
+      "dy": -70.4,
+      "s": 1.4
+     },
+     {
+      "k": "smoke",
+      "dx": 89.6,
+      "dy": -44.3,
+      "s": 1.3
+     }
+    ]
    }
   ]
  }
