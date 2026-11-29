@@ -367,14 +367,14 @@
       return m;
     },
     // 足あと全体が陸（道路・港・海でない）で、ほかの建物と重ならないか
-    canPlace(s, type, x, y, occIn, rot, parentType) {
+    canPlace(s, type, x, y, occIn, rot, parentType, far) {   // far＝沖すぎる判定を使わない（ブループリントの貼り付け。増設モジュールは常に使わない）
       const M = this.mapCfg(); if (!M) return { ok: false, msg: 'マップ未対応' };
       if (!Number.isInteger(x) || !Number.isInteger(y)) return { ok: false, msg: '場所が不正' };
       const [fw, fd] = this.footprintOf(type, type === 'module' ? rot : this.cleanRot(type, rot), parentType), occ = occIn || this.mapOccupancy(s), sf = this.seaFrontCfg(type), fill = [];
       for (let i = 0; i < fw; i++) for (let j = 0; j < fd; j++) {
         const t = this.terrainAt(s, x + i, y + j);
         if (t === null) return { ok: false, msg: 'マップの外' };
-        if (t === 'sea' && !(sf && j >= fd - sf.mouth)) { if (this.fillable(s, x + i, y + j, type === 'module')) { fill.push((x + i) + ',' + (y + j)); continue; } return { ok: false, msg: '海の上には建てられない（港の前・沖すぎる・造船所の開口部の前）' }; }
+        if (t === 'sea' && !(sf && j >= fd - sf.mouth)) { if (this.fillable(s, x + i, y + j, type === 'module' || !!far)) { fill.push((x + i) + ',' + (y + j)); continue; } return { ok: false, msg: far || type === 'module' ? '海の上には建てられない（港の前・造船所の開口部の前・道路の線の上）' : '海の上には建てられない（港の前・沖すぎる・造船所の開口部の前）' }; }
         if (t === 'forest') return { ok: false, msg: '森林地帯には建てられない' };
         if (t === 'land' && this.zoneAt(y + j) === 'residential') return { ok: false, msg: '住宅街には建てられない（工業地帯に建てる）' };
         if (t === 'road') return { ok: false, msg: '道路には建てられない' };
@@ -889,11 +889,11 @@
           if (!cb.ok && !/資金不足/.test(cb.msg || '')) r = { ok: false, msg: `${b.name}：${cb.msg}` };
           else if (b.maxCount && this.count(s, it.type) + this.constructing(s, it.type) + need[it.type] > b.maxCount) r = { ok: false, msg: `${b.name}は最大${b.maxCount}棟` };
         }
-        if (!r) { const c = this.canPlace(s, it.type, ox + it.dx, oy + it.dy, occ, it.rot); if (c.ok) { r = { ok: true }; res.cost += this.costOf(s, it.type); fill += (c.fill || []).length; } else r = { ok: false, msg: `${b.name}：${c.msg}` }; }
+        if (!r) { const c = this.canPlace(s, it.type, ox + it.dx, oy + it.dy, occ, it.rot, undefined, true); if (c.ok) { r = { ok: true }; res.cost += this.costOf(s, it.type); fill += (c.fill || []).length; } else r = { ok: false, msg: `${b.name}：${c.msg}` }; }
         res.items.push(r);
         if (!r.ok) { res.ok = false; if (!res.msg) res.msg = r.msg; }
       }
-      res.cost += this.fillCost(s, fill);
+      res.fillN = fill; res.fillFee = this.fillCost(s, fill); res.cost += res.fillFee;   // 海の上に置く分は埋め立てる（fillN＝埋め立てるマス、fillFee＝その費用）
       if (res.ok && s.cash < res.cost) { res.ok = false; res.msg = `資金不足（${this.fmtMoney(res.cost)}）`; }
       return res;
     },
@@ -901,7 +901,7 @@
     blueprintBuild(s, bp, ox, oy) {
       const chk = this.blueprintCheck(s, bp, ox, oy); if (!chk.ok) return { ok: false, msg: chk.msg };
       let n = 0; const keys = [];
-      for (let i = 0; i < bp.items.length; i++) { const it = bp.items[i]; if (it.type === 'module') continue; const r = this.build(s, it.type, null, { x: ox + it.dx, y: oy + it.dy, rot: it.rot }); if (r && r.ok) { keys[i] = r.key; n++; if (it.set && r.key) { const ce = s.construction.find(c => c.key === r.key); if (ce) ce.set = { recipe: it.set.recipe, rate: it.set.rate, buy: it.set.buy }; } } else return { ok: false, msg: (r && r.msg) || '建てられなかった', n }; }
+      for (let i = 0; i < bp.items.length; i++) { const it = bp.items[i]; if (it.type === 'module') continue; const r = this.build(s, it.type, null, { x: ox + it.dx, y: oy + it.dy, rot: it.rot, far: true }); if (r && r.ok) { keys[i] = r.key; n++; if (it.set && r.key) { const ce = s.construction.find(c => c.key === r.key); if (ce) ce.set = { recipe: it.set.recipe, rate: it.set.rate, buy: it.set.buy }; } } else return { ok: false, msg: (r && r.msg) || '建てられなかった', n }; }
       // 増設モジュールは、設備を全部建て始めてから：場所と費用を確保して、親が完成するまで待つ（建設は親の完成から）
       for (const it of bp.items) {
         if (it.type !== 'module') continue;
@@ -1783,7 +1783,7 @@
       if (this.stackCfg(type) && (s.map || pos)) { if (!s.map) this.ensureMap(s); stackKey = this.stackSite(s, type); }   // 重ねて建てる設備：2棟目以降は1棟目の敷地に重ねる（場所の指定は無視）。地図も位置も無いゲームは従来どおり
       const rot = pos ? this.cleanRot(type, pos.rot) : 0;
       let fillKeys = [];
-      if (pos && !stackKey) { this.ensureMap(s); const pc = this.canPlace(s, type, pos.x, pos.y, null, rot); if (!pc.ok) return pc; fillKeys = pc.fill || []; }
+      if (pos && !stackKey) { this.ensureMap(s); const pc = this.canPlace(s, type, pos.x, pos.y, null, rot, undefined, !!pos.far); if (!pc.ok) return pc; fillKeys = pc.fill || []; }
       const b = D().buildings[type], fillFee = this.fillCost(s, fillKeys.length);
       if (s.cash < chk.cost + fillFee) return { ok: false, msg: `資金不足（建設費＋埋め立て代 ${this.fmtMoney(chk.cost + fillFee)}）` };
       s.cash -= chk.cost + fillFee; s.month.construction += chk.cost + fillFee; this.applyFill(s, fillKeys);

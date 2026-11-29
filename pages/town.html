@@ -285,6 +285,7 @@ function renderSheet(s) {
       out.push(`<div class="card"><div class="row"><h3>📐 ${esc(bpCur.name)}を貼り付ける</h3><span style="display:flex;align-items:center"><span class="sub">${bpCur.items.length}件・${M(chk.cost)}</span><button type="button" class="xbtn" onclick="closeSheet()" aria-label="閉じる">×</button></span></div>
         <div class="sub">マップをタップして場所を決める${bpCur.blk ? '（タップした区画の左上に合わせる）' : ''}（緑なら置ける・赤は置けない）。全部置けて資金が足りるときだけ建てられる。</div>
         <div style="margin-top:6px">場所：${chk.ok ? '<b class="good">全部置ける</b>' : `<b class="bad">${bad ? bad + '件が置けない：' : ''}${chk.msg}</b>`}</div>
+        ${chk.fillN ? `<div class="sub" style="margin-top:4px">🌊 海の上に置く：${chk.fillN}マスを埋め立てる（＋${M(chk.fillFee)}。合計の費用に含む）。置いた部分が陸地になる。</div>` : ''}
         <div class="btns" style="margin-top:8px"><button class="btn" ${chk.ok ? '' : 'disabled'} onclick="bpConfirm()">建設する</button> <button class="btn small" onclick="bpOpen()">一覧へ</button> <button class="btn small" onclick="closeSheet()">やめる</button></div></div>`);
     }
     setSheet(out.join('')); return;
