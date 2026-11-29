@@ -498,6 +498,7 @@
         else if (I.multi && I.multi.has(e.key)) outline(e, '#7fd0ff', 2.2);   // ブループリントで選んでいる建物
         drawEntity(e, o);
       }
+      if (I.blocks) for (const b of I.blocks) { ctx.globalAlpha = 0.22; poly([pt(b[0], b[1], 0.2), pt(b[2], b[1], 0.2), pt(b[2], b[3], 0.2), pt(b[0], b[3], 0.2)], '#7fd0ff'); ctx.globalAlpha = 1; }   // ブループリントで選んだ区画（貼り付けのときは貼る範囲）
       if (I.ghosts) drawGhostGroup(s, era);   // ブループリントの貼り付けの見本（緑＝置ける・赤＝置けない）
       if (I.ghost) drawGhost(s, era);
       else if (I.cursor) { const c = I.cursor; ctx.globalAlpha = 0.6; poly([pt(c.x, c.y, 0.3), pt(c.x + 1, c.y, 0.3), pt(c.x + 1, c.y + 1, 0.3), pt(c.x, c.y + 1, 0.3)], '#ffe08a'); ctx.globalAlpha = 1; }   // 世界の座標で与え、pt が回す（正方形のまま）

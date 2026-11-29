@@ -842,6 +842,21 @@
       for (const it of items) { const [fw, fd] = this.footprintOf(it.type, this.cleanRot(it.type, it.rot)); it.dx = it.x - x0; it.dy = it.y - y0; w = Math.max(w, it.dx + fw); d = Math.max(d, it.dy + fd); delete it.x; delete it.y; }
       return { items, w, d };
     },
+    // 区画単位のブループリント：blocks＝[[bx, by], ...]（道路で囲まれた区画の番号。区画の左上は (bx·block, by·block)）。
+    //   選んだ区画の外接する長方形（区画の整数倍。道路の線を含む）を範囲とし、原点は区画の左上。blk:true の印が付く（貼り付けも区画の角に合わせる）。建てられる建物が無ければ null
+    blockOf(x, y) { const B = (this.mapCfg() || { block: 16 }).block; return [Math.floor(x / B), Math.floor(y / B)]; },
+    blueprintFromBlocks(s, blocks) {
+      const B = (this.mapCfg() || { block: 16 }).block, pl = (s.map && s.map.placed) || {}, set = new Set(blocks.map(b => b[0] + ',' + b[1])), items = [];
+      if (!set.size) return null;
+      const bxs = blocks.map(b => b[0]), bys = blocks.map(b => b[1]), x0 = Math.min(...bxs) * B, y0 = Math.min(...bys) * B;
+      for (const k in pl) {
+        const q = pl[k], b = q && D().buildings[q.type]; if (!q || q.type === 'module' || !b || b.retired || this.offMap(q.type)) continue;
+        const [bx, by] = this.blockOf(q.x, q.y); if (!set.has(bx + ',' + by)) continue;
+        items.push({ type: q.type, dx: q.x - x0, dy: q.y - y0, rot: q.rot || 0 });
+      }
+      if (!items.length) return null;
+      return { items, w: (Math.max(...bxs) - Math.min(...bxs) + 1) * B, d: (Math.max(...bys) - Math.min(...bys) + 1) * B, blk: true };
+    },
     // 左上を (ox, oy) にして貼り付けられるか：{ ok, msg（最初の理由）, items:[{ok, msg}]、cost（建設費＋埋め立て）}。全部置けて資金が足りるときだけ ok
     blueprintCheck(s, bp, ox, oy) {
       if (!this.blueprintUnlocked(s)) return { ok: false, items: bp.items.map(() => ({ ok: false })), cost: 0, msg: this.BLUEPRINT_LOCK };

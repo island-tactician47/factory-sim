@@ -73,18 +73,24 @@ let placingPlant = null;   // 増設モジュールを置く加工設備の id
 let placingRot = 0;        // 建てる向き（0〜3。向きを選べない種類は 0 のまま。増設モジュールも自由に回せる）
 let moveKey = null;        // 移設・置き直しの対象（key）。null なら新しく建てる
 // ブループリント（配置の保存と貼り付け）。bpMode: null｜'menu'（一覧）｜'select'（建物を選んでいる）｜'paste'（貼り付ける場所を決めている）
-let bpMode = null, bpKeys = new Set(), bpCur = null, bpAt = null;
+let bpMode = null, bpKeys = new Set(), bpCur = null, bpAt = null, bpBlocks = new Map();   // bpBlocks：選んだ区画（'bx,by' → [bx, by]。区画＝道路で囲まれたマス）
 const BPKEY = 'factorySim.blueprints.v1';
 function bpLoad() { try { const a = JSON.parse(localStorage.getItem(BPKEY) || '[]'); return Array.isArray(a) ? a.filter(b => b && Array.isArray(b.items) && b.items.length) : []; } catch (e) { return []; } }
 function bpStore(list) { try { localStorage.setItem(BPKEY, JSON.stringify(list.slice(0, 30))); } catch (e) {} }
-function bpClear() { bpMode = null; bpKeys = new Set(); bpCur = null; bpAt = null; if (iso) { iso.multi = null; iso.ghosts = null; } }
+function bpClear() { bpMode = null; bpKeys = new Set(); bpBlocks = new Map(); bpCur = null; bpAt = null; if (iso) { iso.multi = null; iso.ghosts = null; iso.blocks = null; } }
 function bpOpen() { if (!E.blueprintUnlocked(UI.state)) { UI.toast(E.BLUEPRINT_LOCK); return; } sel = null; cursor = null; placing = null; iso.selected = null; iso.cursor = null; iso.ghost = null; bpMode = 'menu'; UI.refresh(); }
 function bpStartSelect() { bpClear(); bpMode = 'select'; bpKeys = new Set(); iso.multi = bpKeys; UI.refresh(); }
-function bpSelectedBlueprint() { return E.blueprintFromKeys(UI.state, [...bpKeys]); }
+// 区画単位で選ぶ：選んだ区画の中の建物（増設モジュール・港は除く）が、保存の対象になる
+function bpSyncBlocks() {
+  const B = (E.mapCfg() || { block: 16 }).block, pl = (UI.state.map && UI.state.map.placed) || {};
+  bpKeys = new Set(); for (const k in pl) { const q = pl[k]; if (q.type === 'module' || q.type === '_port') continue; const [bx, by] = E.blockOf(q.x, q.y); if (bpBlocks.has(bx + ',' + by)) bpKeys.add(k); }
+  iso.multi = bpKeys; iso.blocks = [...bpBlocks.values()].map(([bx, by]) => [bx * B, by * B, bx * B + B - 1, by * B + B - 1]);   // 道路の線は含めず、区画の中だけ塗る
+}
+function bpSelectedBlueprint() { return bpBlocks.size ? E.blueprintFromBlocks(UI.state, [...bpBlocks.values()]) : E.blueprintFromKeys(UI.state, [...bpKeys]); }
 function bpSave() {
   const bp = bpSelectedBlueprint(); if (!bp) { UI.toast('建物を1つ以上選んでください'); return; }
   const list = bpLoad(), name = (prompt('ブループリントの名前', '配置' + (list.length + 1)) || '').trim(); if (!name) return;
-  list.unshift({ name, items: bp.items, w: bp.w, d: bp.d, at: Date.now() }); bpStore(list); bpClear(); bpMode = 'menu'; UI.toast(`保存しました（${bp.items.length}件）`); UI.refresh();
+  list.unshift({ name, items: bp.items, w: bp.w, d: bp.d, blk: !!bp.blk, at: Date.now() }); bpStore(list); bpClear(); bpMode = 'menu'; UI.toast(`保存しました（${bp.items.length}件）`); UI.refresh();
 }
 function bpDelete(i) { const list = bpLoad(); if (!list[i] || !confirm(`「${list[i].name}」を削除します。よろしいですか？`)) return; list.splice(i, 1); bpStore(list); UI.refresh(); }
 function bpStartPaste(i) {
@@ -93,10 +99,12 @@ function bpStartPaste(i) {
   const c = (iso && iso.unproject(iso.w / 2, iso.h / 2)) || { x: 15, y: 18 };   // 見ている画面の真ん中に出す（画面は動かさない）
   bpAt = { x: Math.floor(c.x), y: Math.floor(c.y) }; bpUpdateGhosts(); UI.refresh();
 }
-function bpOrigin() { return { ox: bpAt.x - Math.floor(bpCur.w / 2), oy: bpAt.y - Math.floor(bpCur.d / 2) }; }
+function bpOrigin() { if (bpCur.blk) { const B = (E.mapCfg() || { block: 16 }).block; return { ox: Math.floor(bpAt.x / B) * B, oy: Math.floor(bpAt.y / B) * B }; }   // 区画単位のものは、タップした区画の左上に合わせる
+  return { ox: bpAt.x - Math.floor(bpCur.w / 2), oy: bpAt.y - Math.floor(bpCur.d / 2) }; }
 function bpUpdateGhosts() {
   if (!bpCur || !bpAt) { iso.ghosts = null; return; }
   const { ox, oy } = bpOrigin(), chk = E.blueprintCheck(UI.state, bpCur, ox, oy);
+  iso.blocks = bpCur.blk ? [[ox, oy, ox + bpCur.w - 1, oy + bpCur.d - 1]] : null;
   iso.ghosts = bpCur.items.map((it, i) => ({ type: it.type, x: ox + it.dx, y: oy + it.dy, rot: it.rot, ok: chk.items[i] && chk.items[i].ok }));
 }
 function bpConfirm() {
@@ -136,11 +144,14 @@ function fitMap() {
   if (cv.style.height !== h + 'px') { cv.style.height = h + 'px'; window.dispatchEvent(new Event('resize')); }
 }
 window.addEventListener('resize', fitMap); window.addEventListener('orientationchange', fitMap);
+// レシピを選べる加工設備か（専用工場＝レシピが1件は対象外）。1基1品目の警告用
+const multiRecipe = type => { const pl = G.plants && G.plants[type]; return !!(pl && pl.recipes && pl.recipes.length > 1); };
 function startPlacing(type) {
   // 敷地に重ねて建てる設備（研究棟）：すでに敷地があれば、場所を選ばずにそこへ重ねて建てる（増設のたびに建屋が1段階高層になる）
   if (E.stackCfg(type)) E.ensureMap(UI.state);
   if (E.stackCfg(type) && E.stackSite(UI.state, type)) { UI.act(s => { const r = E.build(s, type); if (r && r.ok) UI.toast('増築を始めた（建屋が1段階高層になる）'); return r; }); return; }
   placing = type; sel = null; placingRot = 0; moveKey = null;
+  if (multiRecipe(type)) { let seen = false; try { seen = !!localStorage.getItem('factorySim.warn1item'); localStorage.setItem('factorySim.warn1item', '1'); } catch (e) {} if (!seen) UI.toast('⚠ 工場は1基につき1品目だけ作れます。別の品目には、もう1基必要です', 7000); }   // 初めて置くときだけ、目立つ表示
   // 見ている画面の真ん中に出す（置けなくても、空き地を探して動かさない。画面も動かさない）
   const c = (iso && iso.unproject(iso.w / 2, iso.h / 2)) || { x: 15, y: 18 };
   const tile = { x: Math.floor(c.x), y: Math.floor(c.y) };
@@ -195,10 +206,13 @@ function confirmPlacing() {
 
 function onTap(info) {
   const s = UI.state;
-  if (bpMode === 'select') {   // 建物をタップして、選ぶ／外す（増設モジュール・港は選ばない）
-    const e = info.ent;
-    if (e && e.type !== 'module' && e.type !== '_port') { if (bpKeys.has(e.key)) bpKeys.delete(e.key); else bpKeys.add(e.key); iso.multi = bpKeys; }
-    UI.refresh(); return;
+  if (bpMode === 'select') {   // 区画（道路で囲まれたマス）をタップして、選ぶ／外す。区画の中の建物がまとめて対象になる（増設モジュール・港は除く）
+    const t = info.tile || (info.ent && { x: info.ent.x, y: info.ent.y }), B = (E.mapCfg() || { block: 16 }).block;
+    if (!t) { UI.refresh(); return; }
+    if (t.x % B === B - 1 || t.y % B === B - 1) { UI.toast('道路ではなく、道路で囲まれた区画の中をタップしてください'); UI.refresh(); return; }
+    const [bx, by] = E.blockOf(t.x, t.y), k = bx + ',' + by;
+    if (bpBlocks.has(k)) bpBlocks.delete(k); else bpBlocks.set(k, [bx, by]);
+    bpSyncBlocks(); UI.refresh(); return;
   }
   if (bpMode === 'paste') { bpAt = { x: info.tile.x, y: info.tile.y }; bpUpdateGhosts(); UI.refresh(); return; }
   if (placing === 'module') { const p = s.plants.find(q => q.id === placingPlant); if (p) { cursor = info.tile; iso.ghost = modGhost(p, info.tile); } UI.refresh(); return; }
@@ -257,14 +271,14 @@ function renderSheet(s) {
     } else if (bpMode === 'select') {
       const bp = bpSelectedBlueprint(), n = bp ? bp.items.length : 0;
       out.push(`<div class="card"><div class="row"><h3>📐 建物を選ぶ</h3><button type="button" class="xbtn" onclick="closeSheet()" aria-label="閉じる">×</button></div>
-        <div class="sub">保存したい建物をタップして選ぶ（水色の枠。もう一度タップで外す）。増設モジュールは選べない。</div>
-        <div style="margin-top:6px">選んだ建物：<b>${n}件</b>${bp ? `　建設費の合計 約${M(cost(bp.items))}　範囲 ${bp.w}×${bp.d}` : ''}</div>
+        <div class="sub">保存したい区画（道路で囲まれたマス）をタップして選ぶ（水色。もう一度タップで外す）。区画の中の建物がまとめて対象になる。増設モジュールは含まない。</div>
+        <div style="margin-top:6px">選んだ区画：<b>${bpBlocks.size}</b>　建物：<b>${n}件</b>${bp ? `　建設費の合計 約${M(cost(bp.items))}　範囲 ${bp.w}×${bp.d}` : ''}</div>
         <div class="btns" style="margin-top:8px"><button class="btn" ${n ? '' : 'disabled'} onclick="bpSave()">保存する</button> <button class="btn small" onclick="bpOpen()">一覧へ</button> <button class="btn small" onclick="closeSheet()">やめる</button></div></div>`);
     } else if (bpMode === 'paste' && bpCur) {
       bpUpdateGhosts();
       const { ox, oy } = bpOrigin(), chk = E.blueprintCheck(s, bpCur, ox, oy), bad = chk.items.filter(i => !i.ok).length;
       out.push(`<div class="card"><div class="row"><h3>📐 ${esc(bpCur.name)}を貼り付ける</h3><span style="display:flex;align-items:center"><span class="sub">${bpCur.items.length}件・${M(chk.cost)}</span><button type="button" class="xbtn" onclick="closeSheet()" aria-label="閉じる">×</button></span></div>
-        <div class="sub">マップをタップして場所を決める（緑なら置ける・赤は置けない）。全部置けて資金が足りるときだけ建てられる。</div>
+        <div class="sub">マップをタップして場所を決める${bpCur.blk ? '（タップした区画の左上に合わせる）' : ''}（緑なら置ける・赤は置けない）。全部置けて資金が足りるときだけ建てられる。</div>
         <div style="margin-top:6px">場所：${chk.ok ? '<b class="good">全部置ける</b>' : `<b class="bad">${bad ? bad + '件が置けない：' : ''}${chk.msg}</b>`}</div>
         <div class="btns" style="margin-top:8px"><button class="btn" ${chk.ok ? '' : 'disabled'} onclick="bpConfirm()">建設する</button> <button class="btn small" onclick="bpOpen()">一覧へ</button> <button class="btn small" onclick="closeSheet()">やめる</button></div></div>`);
     }
@@ -289,11 +303,12 @@ function renderSheet(s) {
     const b = G.buildings[placing], gh = iso.ghost, mv = !!moveKey, chk = gh ? (mv ? E.planRelocate(s, moveKey, { x: gh.x, y: gh.y, rot: E.cleanRot(placing, placingRot) }) : E.canPlace(s, placing, gh.x, gh.y, null, E.cleanRot(placing, placingRot))) : { ok: false, msg: 'マップをタップして場所を決める' };
     const cb0 = mv ? { ok: true } : E.canBuild(s, placing), fillN = chk.fill ? chk.fill.length : 0, fillFee = E.fillCost(s, fillN);
     const cb = (!mv && cb0.ok && s.cash < E.costOf(s, placing) + fillFee) ? { ok: false, msg: `資金不足（建設費＋埋め立て代 ${M(E.costOf(s, placing) + fillFee)}）` } : cb0;
+    const oneInfo = !mv && multiRecipe(placing) ? `<div class="sub" style="margin-top:4px;color:#c48a1b"><b>⚠ 1基で作れる品目は1つだけ。</b>建てたあとにレシピを1つ選ぶ。別の品目を作るには、もう1基必要。</div>` : '';
     const fillInfo = fillN ? `<div class="sub" style="margin-top:4px">🌊 海の上に置く：${fillN}マスを埋め立てる（＋${M(fillFee)}）。置いた部分が陸地になる。</div>` : '';
     out.push(`<div class="card"><div class="row"><h3>${b.icon || ''} ${b.name}${mv ? 'を移設する' : 'を建てる'}</h3><span style="display:flex;align-items:center"><span class="sub">${mv ? (chk.cost !== undefined ? M(chk.cost) + '（建設費の2割）' : '') : M(E.costOf(s, placing)) + '・' + E.buildText(b.months)}</span><button type="button" class="xbtn" onclick="closeSheet()" aria-label="閉じる">×</button></span></div>
       <div class="sub">マップをタップして場所を決める（緑なら置ける）。足あと ${E.footprintOf(placing, E.cleanRot(placing, placingRot)).join('×')}${E.canRotate(placing) ? '（向きを回せる）' : ''}</div>
       <div style="margin-top:6px">場所：${chk.ok ? '<b class="good">置ける</b>' : `<b class="bad">${chk.msg}</b>`}${cb.ok ? '' : `　<b class="bad">${cb.msg}</b>`}</div>
-      ${fillInfo}
+      ${oneInfo}${fillInfo}
       <div class="btns" style="margin-top:8px"><button class="btn" ${chk.ok && cb.ok ? '' : 'disabled'} onclick="confirmPlacing()">${mv ? '移設する' : '建設する'}</button> ${E.canRotate(placing) ? '<button class="btn small" onclick="rotatePlacing(1)">⟳ 回す</button> ' : ''}<button class="btn small" onclick="cancelPlacing()">やめる</button></div></div>`);
   } else if (sel) {
     let e = (iso.ents || []).find(q => q.key === sel);
@@ -358,6 +373,9 @@ function render(s) {
       if (tgt && mvv) { if (mvv === 'module') startModuleMove(tgt.key); else startMove(tgt.key); } }
     // 確認用：?bp=menu（ブループリントの一覧）／?bp=select（建物を3つ選んだ状態）／?bp=paste（建物3つを保存して、貼り付けの見本を出す）
     { const bm = qp.get('bp'); if (bm === 'menu') bpOpen();
+      else if (bm === 'blk' || bm === 'blkpaste') {   // 区画単位：最初の建物のある区画を選ぶ（blkpaste＝それを北へ2区画ずらして貼る見本）
+        bpStartSelect(); const e0 = E.mapEntities(UI.state).find(e => e.type !== 'module' && e.type !== '_port'); if (e0) onTap({ tile: { x: e0.x, y: e0.y } });
+        if (bm === 'blkpaste') { const bp = bpSelectedBlueprint(); if (bp) { bpClear(); bpMode = 'paste'; bpCur = Object.assign({ name: '見本' }, bp); bpAt = { x: e0.x, y: e0.y - 32 }; bpUpdateGhosts(); } } UI.refresh(); }
       else if (bm === 'select' || bm === 'paste') { bpStartSelect(); for (const e of E.mapEntities(UI.state).filter(e => e.type !== 'module' && e.type !== '_port').slice(0, 3)) bpKeys.add(e.key); iso.multi = bpKeys;
         if (bm === 'paste') { const bp = bpSelectedBlueprint(); if (bp) { bpClear(); bpMode = 'paste'; bpCur = Object.assign({ name: '見本' }, bp); const c = iso.unproject(iso.w / 2, iso.h / 2) || { x: 15, y: 18 }; bpAt = { x: Math.floor(c.x) + 6, y: Math.floor(c.y) + 6 }; bpUpdateGhosts(); } } UI.refresh(); } }
     const mp = +(new URLSearchParams(location.search).get('module')) || 0;
