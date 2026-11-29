@@ -90,8 +90,8 @@ function bpDelete(i) { const list = bpLoad(); if (!list[i] || !confirm(`「${lis
 function bpStartPaste(i) {
   const bp = bpLoad()[i]; if (!bp) return;
   bpClear(); bpMode = 'paste'; bpCur = bp;
-  const c = cursor || (iso && iso.unproject(iso.w / 2, iso.h / 2)) || { x: 15, y: 18 };
-  bpAt = { x: Math.floor(c.x), y: Math.floor(c.y) }; bpUpdateGhosts(); if (iso) iso.center(bpAt.x, bpAt.y); UI.refresh();
+  const c = (iso && iso.unproject(iso.w / 2, iso.h / 2)) || { x: 15, y: 18 };   // 見ている画面の真ん中に出す（画面は動かさない）
+  bpAt = { x: Math.floor(c.x), y: Math.floor(c.y) }; bpUpdateGhosts(); UI.refresh();
 }
 function bpOrigin() { return { ox: bpAt.x - Math.floor(bpCur.w / 2), oy: bpAt.y - Math.floor(bpCur.d / 2) }; }
 function bpUpdateGhosts() {
@@ -141,10 +141,10 @@ function startPlacing(type) {
   if (E.stackCfg(type)) E.ensureMap(UI.state);
   if (E.stackCfg(type) && E.stackSite(UI.state, type)) { UI.act(s => { const r = E.build(s, type); if (r && r.ok) UI.toast('増築を始めた（建屋が1段階高層になる）'); return r; }); return; }
   placing = type; sel = null; placingRot = 0; moveKey = null;
-  const c = cursor || (iso && iso.unproject(iso.w / 2, iso.h / 2)) || { x: 15, y: 18 };
-  const [fw, fd] = E.footprintOf(type), spot = E.findSpot(UI.state, type, { x: Math.floor(c.x) - Math.floor(fw / 2), y: Math.floor(c.y) - Math.floor(fd / 2) });   // 見ている場所に一番近い空き
-  const tile = spot ? { x: spot.x + Math.floor(fw / 2), y: spot.y + Math.floor(fd / 2) } : { x: Math.floor(c.x), y: Math.floor(c.y) };
-  cursor = tile; iso.ghost = ghostAt(type, tile); iso.cursor = null; iso.selected = null; if (spot && iso) iso.center(spot.x + fw / 2, spot.y + fd / 2);
+  // 見ている画面の真ん中に出す（置けなくても、空き地を探して動かさない。画面も動かさない）
+  const c = (iso && iso.unproject(iso.w / 2, iso.h / 2)) || { x: 15, y: 18 };
+  const tile = { x: Math.floor(c.x), y: Math.floor(c.y) };
+  cursor = tile; iso.ghost = ghostAt(type, tile); iso.cursor = null; iso.selected = null;
   UI.refresh();
 }
 // 建物の移設：今の場所と向きから始めて、場所と向きを選び直す（増設モジュールは本体について動く）
@@ -170,9 +170,9 @@ function demolishSel(key) {
 function startModule(plantId) {
   const s = UI.state, p = s.plants.find(q => q.id === plantId); if (!p) return;
   placing = 'module'; placingPlant = plantId; moveKey = null; sel = null; iso.selected = null; placingRot = E.parentRot(s, p);   // 向きの初期値は親と同じ（回せる）
-  const spot = E.findModuleSpot(s, p, placingRot), [mw, md] = modFoot(p, placingRot);
-  if (spot) { cursor = { x: spot.x + Math.floor(mw / 2), y: spot.y + Math.floor(md / 2) }; iso.ghost = { type: 'module', plantId, rot: placingRot, x: spot.x, y: spot.y }; iso.center(spot.x + mw / 2, spot.y + md / 2); }
-  else { cursor = null; iso.ghost = { type: 'module', plantId, rot: placingRot, x: -9, y: -9 }; }
+  const [mw, md] = modFoot(p, placingRot), c = (iso && iso.unproject(iso.w / 2, iso.h / 2)) || { x: 15, y: 18 };   // 見ている画面の真ん中に出す（置けなくても、空きを探して動かさない。画面も動かさない）
+  const gx = Math.floor(c.x) - Math.floor(mw / 2), gy = Math.floor(c.y) - Math.floor(md / 2);
+  cursor = { x: gx + Math.floor(mw / 2), y: gy + Math.floor(md / 2) }; iso.ghost = { type: 'module', plantId, rot: placingRot, x: gx, y: gy };
   UI.refresh();
 }
 // メニューを閉じる（×）：建設・置き直しの途中ならやめる。そうでなければ、選んでいる建物・タイルの選択を外す
