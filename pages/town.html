@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="工場地帯">
 <meta name="theme-color" content="#26221e">
 <title>町 - 工場地帯シミュ</title>
 <link rel="stylesheet" href="../css/style.css">
@@ -83,7 +85,7 @@ function bpStartSelect() { bpClear(); bpMode = 'select'; bpKeys = new Set(); iso
 // 区画単位で選ぶ：選んだ区画の中の建物（増設モジュール・港は除く）が、保存の対象になる
 function bpSyncBlocks() {
   const B = (E.mapCfg() || { block: 16 }).block, pl = (UI.state.map && UI.state.map.placed) || {};
-  bpKeys = new Set(); for (const k in pl) { const q = pl[k]; if (q.type === 'module' || q.type === '_port') continue; const [bx, by] = E.blockOf(q.x, q.y); if (bpBlocks.has(bx + ',' + by)) bpKeys.add(k); }
+  bpKeys = new Set(); for (const k in pl) { const q = pl[k]; if (q.type === '_port') continue; const [bx, by] = E.blockOf(q.x, q.y); if (bpBlocks.has(bx + ',' + by)) bpKeys.add(k); }
   iso.multi = bpKeys; iso.blocks = [...bpBlocks.values()].map(([bx, by]) => [bx * B, by * B, bx * B + B - 1, by * B + B - 1]);   // 道路の線は含めず、区画の中だけ塗る
 }
 function bpSelectedBlueprint() { return bpBlocks.size ? E.blueprintFromBlocks(UI.state, [...bpBlocks.values()]) : E.blueprintFromKeys(UI.state, [...bpKeys]); }
@@ -105,7 +107,7 @@ function bpUpdateGhosts() {
   if (!bpCur || !bpAt) { iso.ghosts = null; return; }
   const { ox, oy } = bpOrigin(), chk = E.blueprintCheck(UI.state, bpCur, ox, oy);
   iso.blocks = bpCur.blk ? [[ox, oy, ox + bpCur.w - 1, oy + bpCur.d - 1]] : null;
-  iso.ghosts = bpCur.items.map((it, i) => ({ type: it.type, x: ox + it.dx, y: oy + it.dy, rot: it.rot, ok: chk.items[i] && chk.items[i].ok }));
+  iso.ghosts = bpCur.items.map((it, i) => ({ type: it.type, parentType: it.parentType || null, x: ox + it.dx, y: oy + it.dy, rot: it.rot, ok: chk.items[i] && chk.items[i].ok }));
 }
 function bpConfirm() {
   if (!bpCur || !bpAt) return; const { ox, oy } = bpOrigin(), bp = bpCur;
@@ -213,6 +215,7 @@ function onTap(info) {
     if (!t) { UI.refresh(); return; }
     if (t.x % B === B - 1 || t.y % B === B - 1) { UI.toast('道路ではなく、道路で囲まれた区画の中をタップしてください'); UI.refresh(); return; }
     const [bx, by] = E.blockOf(t.x, t.y), k = bx + ',' + by;
+    if (E.zoneAt(by * B) === 'residential') { UI.toast('住宅街の区画は選べません（工業地帯の区画を選んでください）'); UI.refresh(); return; }   // 街（住宅街）の区画は選べない
     if (bpBlocks.has(k)) bpBlocks.delete(k); else bpBlocks.set(k, [bx, by]);
     bpSyncBlocks(); UI.refresh(); return;
   }
@@ -263,18 +266,18 @@ function flowHtml(s, p, key) {
 function renderSheet(s) {
   const out = [];
   if (bpMode) {
-    const cost = items => items.reduce((a, it) => a + E.costOf(s, it.type), 0);
+    const cost = items => items.reduce((a, it) => a + (it.type === 'module' ? E.moduleCostOf(s, it.parentType) : E.costOf(s, it.type)), 0);
     if (bpMode === 'menu') {
       const list = bpLoad();
       out.push(`<div class="card"><div class="row"><h3>📐 ブループリント</h3><button type="button" class="xbtn" onclick="closeSheet()" aria-label="閉じる">×</button></div>
-        <div class="sub">建物の配置を、名前をつけて保存し、空いた場所へまとめて建てる。増設モジュールは含まない。向きは保存したまま。この端末のブラウザに残る。</div>
+        <div class="sub">建物の配置（増設モジュールを含む）を、名前をつけて保存し、空いた場所へまとめて建てる。向きは保存したまま。モジュールは、親の設備が完成してから建設が進む。この端末のブラウザに残る。</div>
         ${list.map((b, i) => `<div class="row" style="margin-top:6px"><span><b>${esc(b.name)}</b> <span class="sub">${b.items.length}件・約${M(cost(b.items))}</span></span><span><button class="btn small" onclick="bpStartPaste(${i})">貼り付け</button> <button class="btn small" onclick="bpDelete(${i})">🗑️</button></span></div>`).join('') || '<div class="sub" style="margin-top:6px">まだ保存したものはない</div>'}
         <div class="btns" style="margin-top:8px"><button class="btn" onclick="bpStartSelect()">＋ 建物を選んで保存</button> <button class="btn small" onclick="closeSheet()">閉じる</button></div></div>`);
     } else if (bpMode === 'select') {
       const bp = bpSelectedBlueprint(), n = bp ? bp.items.length : 0;
       out.push(`<div class="card"><div class="row"><h3>📐 建物を選ぶ</h3><button type="button" class="xbtn" onclick="closeSheet()" aria-label="閉じる">×</button></div>
-        <div class="sub">保存したい区画（道路で囲まれたマス）をタップして選ぶ（水色。もう一度タップで外す）。区画の中の建物がまとめて対象になる。増設モジュールは含まない。</div>
-        <div style="margin-top:6px">選んだ区画：<b>${bpBlocks.size}</b>　建物：<b>${n}件</b>${bp ? `　建設費の合計 約${M(cost(bp.items))}　範囲 ${bp.w}×${bp.d}` : ''}</div>
+        <div class="sub">保存したい区画（道路で囲まれたマス）をタップして選ぶ（水色。もう一度タップで外す）。区画の中の建物と増設モジュールがまとめて対象になる（設備のレシピ・稼働率・自動購入もそのまま）。住宅街の区画は選べない。</div>
+        <div style="margin-top:6px">選んだ区画：<b>${bpBlocks.size}</b>　建物とモジュール：<b>${n}件</b>${bp ? `　建設費の合計 約${M(cost(bp.items))}　範囲 ${bp.w}×${bp.d}` : ''}</div>
         <div class="btns" style="margin-top:8px"><button class="btn" ${n ? '' : 'disabled'} onclick="bpSave()">保存する</button> <button class="btn small" onclick="bpOpen()">一覧へ</button> <button class="btn small" onclick="closeSheet()">やめる</button></div></div>`);
     } else if (bpMode === 'paste' && bpCur) {
       bpUpdateGhosts();

@@ -374,7 +374,7 @@
       for (let i = 0; i < fw; i++) for (let j = 0; j < fd; j++) {
         const t = this.terrainAt(s, x + i, y + j);
         if (t === null) return { ok: false, msg: 'マップの外' };
-        if (t === 'sea' && !(sf && j >= fd - sf.mouth)) { if (this.fillable(s, x + i, y + j)) { fill.push((x + i) + ',' + (y + j)); continue; } return { ok: false, msg: '海の上には建てられない（港の前・沖すぎる・造船所の開口部の前）' }; }
+        if (t === 'sea' && !(sf && j >= fd - sf.mouth)) { if (this.fillable(s, x + i, y + j, type === 'module')) { fill.push((x + i) + ',' + (y + j)); continue; } return { ok: false, msg: '海の上には建てられない（港の前・沖すぎる・造船所の開口部の前）' }; }
         if (t === 'forest') return { ok: false, msg: '森林地帯には建てられない' };
         if (t === 'land' && this.zoneAt(y + j) === 'residential') return { ok: false, msg: '住宅街には建てられない（工業地帯に建てる）' };
         if (t === 'road') return { ok: false, msg: '道路には建てられない' };
@@ -388,12 +388,12 @@
       }
       return { ok: true, fill };   // fill＝埋め立てるマス（海の上に置く分。費用は fillCost）
     },
-    // 埋め立て：海の上に置いた足あとが陸地になる（s.map.fill）。港の前・造船所の開口部の前・海岸線から reclaimMax 行より沖は不可
-    fillable(s, x, y) {
+    // 埋め立て：海の上に置いた足あとが陸地になる（s.map.fill）。港の前・造船所の開口部の前・海岸線から reclaimMax 行より沖は不可（増設モジュールだけ、沖すぎる判定なし）
+    fillable(s, x, y, noFar) {   // noFar＝沖すぎる判定を使わない（増設モジュール。設備と同じ区画にくっつけて置くので、沖でも置ける。道路の線は越えない）
       const M = this.mapCfg(); if (!M || x < 0 || y < 0 || x >= M.w || y >= M.h) return false;
       if (x >= M.port.x0 && x <= M.port.x1) return false;
       if (x % M.block === M.block - 1 || y % M.block === M.block - 1) return false;   // 道路の線の上（海の上でも）には建てない
-      if (y >= this.coastY(x) + M.reclaimMax) return false;
+      if (!noFar && y >= this.coastY(x) + M.reclaimMax) return false;
       return !this.inSeaFront(s, x, y);
     },
     fillCost(s, n) { const M = this.mapCfg(); return M ? Math.round((n || 0) * (M.reclaimCostPerTile || 0) * this.priceIndex(s)) : 0; },
@@ -469,7 +469,8 @@
     // ---------- 増設モジュール（加工設備の隣に置き、日量を増やす） ----------
     // 設備の向き（増設モジュールは親と同じ向きで置く）
     parentRot(s, p) { const q = s.map && p.key && s.map.placed[p.key]; return (q && q.rot) || 0; },
-    moduleCost(s, p) { return Math.round(D().buildings[p.type].cost * this.moduleCfg().costMul * this.priceIndex(s)); },
+    moduleCostOf(s, parentType) { return Math.round(D().buildings[parentType].cost * this.moduleCfg().costMul * this.priceIndex(s)); },
+    moduleCost(s, p) { return this.moduleCostOf(s, p.type); },
     moduleCount(s, p) { return (p.modules || 0) + s.construction.filter(c => c.type === 'module' && c.plantId === p.id).length; },
     // 設備（本体＋置いたモジュール）の足あとの一覧
     plantRects(s, p) {
@@ -848,13 +849,17 @@
     blueprintFromBlocks(s, blocks) {
       const B = (this.mapCfg() || { block: 16 }).block, pl = (s.map && s.map.placed) || {}, set = new Set(blocks.map(b => b[0] + ',' + b[1])), items = [];
       if (!set.size) return null;
-      const bxs = blocks.map(b => b[0]), bys = blocks.map(b => b[1]), x0 = Math.min(...bxs) * B, y0 = Math.min(...bys) * B;
+      const bxs = blocks.map(b => b[0]), bys = blocks.map(b => b[1]), x0 = Math.min(...bxs) * B, y0 = Math.min(...bys) * B, idx = {};
       for (const k in pl) {
         const q = pl[k], b = q && D().buildings[q.type]; if (!q || q.type === 'module' || !b || b.retired || this.offMap(q.type)) continue;
         const [bx, by] = this.blockOf(q.x, q.y); if (!set.has(bx + ',' + by)) continue;
-        items.push({ type: q.type, dx: q.x - x0, dy: q.y - y0, rot: q.rot || 0 });
+        const it = { type: q.type, dx: q.x - x0, dy: q.y - y0, rot: q.rot || 0 }, pp = s.plants.find(p => p.key === k);
+        if (pp) it.set = { recipe: pp.recipe, rate: pp.runRate, buy: !!pp.autoBuy };   // 元の設備の設定（レシピ・稼働率・自動購入）も一緒に持っていく
+        idx[k] = items.length; items.push(it);
       }
-      if (!items.length) return null;
+      // 増設モジュール（親の設備が入っているものだけ。親より後ろに並べる）。parent＝親の項目の番号、parentType＝親の種類（足あとが親の種類で決まる）
+      for (const k in pl) { const q = pl[k]; if (!q || q.type !== 'module' || idx[q.parent] === undefined) continue; items.push({ type: 'module', dx: q.x - x0, dy: q.y - y0, rot: ((q.rot | 0) % 4 + 4) % 4, parent: idx[q.parent], parentType: items[idx[q.parent]].type }); }
+      if (!items.some(it => it.type !== 'module')) return null;
       return { items, w: (Math.max(...bxs) - Math.min(...bxs) + 1) * B, d: (Math.max(...bys) - Math.min(...bys) + 1) * B, blk: true };
     },
     // 左上を (ox, oy) にして貼り付けられるか：{ ok, msg（最初の理由）, items:[{ok, msg}]、cost（建設費＋埋め立て）}。全部置けて資金が足りるときだけ ok
@@ -862,8 +867,21 @@
       if (!this.blueprintUnlocked(s)) return { ok: false, items: bp.items.map(() => ({ ok: false })), cost: 0, msg: this.BLUEPRINT_LOCK };
       const res = { ok: true, items: [], cost: 0, msg: null }; let fill = 0;
       this.ensureMap(s); const occ = this.mapOccupancy(s), need = {};
-      for (const it of bp.items) need[it.type] = (need[it.type] || 0) + 1;
-      for (const it of bp.items) {
+      for (const it of bp.items) if (it.type !== 'module') need[it.type] = (need[it.type] || 0) + 1;
+      const modN = {};
+      for (let i = 0; i < bp.items.length; i++) {
+        const it = bp.items[i];
+        if (it.type === 'module') {   // 増設モジュール：親の設備と同時に建てる（親が完成してから建設が進む）。費用は貼り付けのときに全部払う
+          const pt = it.parentType, par = res.items[it.parent]; let r;
+          modN[it.parent] = (modN[it.parent] || 0) + 1;
+          if (!pt || !this.moduleCfg() || !D().plants || !D().plants[pt] || !this.hasModule(pt)) r = { ok: false, msg: 'モジュールを置けない設備' };
+          else if (modN[it.parent] > this.moduleMax(pt)) r = { ok: false, msg: `増設モジュールは最大${this.moduleMax(pt)}個` };
+          else if (!par || !par.ok) r = { ok: false, msg: '親の設備が置けない' };
+          else { const c = this.canPlace(s, 'module', ox + it.dx, oy + it.dy, occ, it.rot, pt); if (c.ok) { r = { ok: true }; res.cost += this.moduleCostOf(s, pt); fill += (c.fill || []).length; } else r = { ok: false, msg: `増設モジュール：${c.msg}` }; }
+          res.items.push(r);
+          if (!r.ok) { res.ok = false; if (!res.msg) res.msg = r.msg; }
+          continue;
+        }
         const b = D().buildings[it.type]; let r = null;
         if (!b || b.retired) r = { ok: false, msg: '今は建てられない種類' };
         else {
@@ -882,8 +900,18 @@
     // 貼り付けて、まとめて建設を始める（全部置けるときだけ。建設費は建てるときに払う）。戻り値＝{ ok, n（建てた数）, cost, msg }
     blueprintBuild(s, bp, ox, oy) {
       const chk = this.blueprintCheck(s, bp, ox, oy); if (!chk.ok) return { ok: false, msg: chk.msg };
-      let n = 0;
-      for (const it of bp.items) { const r = this.build(s, it.type, null, { x: ox + it.dx, y: oy + it.dy, rot: it.rot }); if (r && r.ok) n++; else return { ok: false, msg: (r && r.msg) || '建てられなかった', n }; }
+      let n = 0; const keys = [];
+      for (let i = 0; i < bp.items.length; i++) { const it = bp.items[i]; if (it.type === 'module') continue; const r = this.build(s, it.type, null, { x: ox + it.dx, y: oy + it.dy, rot: it.rot }); if (r && r.ok) { keys[i] = r.key; n++; if (it.set && r.key) { const ce = s.construction.find(c => c.key === r.key); if (ce) ce.set = { recipe: it.set.recipe, rate: it.set.rate, buy: it.set.buy }; } } else return { ok: false, msg: (r && r.msg) || '建てられなかった', n }; }
+      // 増設モジュールは、設備を全部建て始めてから：場所と費用を確保して、親が完成するまで待つ（建設は親の完成から）
+      for (const it of bp.items) {
+        if (it.type !== 'module') continue;
+        const pk = keys[it.parent], pc = pk && this.canPlace(s, 'module', ox + it.dx, oy + it.dy, undefined, it.rot, it.parentType); if (!pc || !pc.ok) return { ok: false, msg: (pc && pc.msg) || 'モジュールを置けなかった', n };
+        const MC = this.moduleCfg(), B = D().buildings[it.parentType], cost = this.moduleCostOf(s, it.parentType), fillFee = this.fillCost(s, (pc.fill || []).length), days = this.buildDays(Math.max(3, Math.round(B.months * MC.monthsMul)));
+        if (s.cash < cost + fillFee) return { ok: false, msg: `資金不足（${this.fmtMoney(cost + fillFee)}）`, n };
+        s.cash -= cost + fillFee; s.month.construction += cost + fillFee; this.applyFill(s, pc.fill);
+        const key = this.newKey(s, 'module'); s.map.placed[key] = { type: 'module', x: ox + it.dx, y: oy + it.dy, parent: pk }; if (it.rot) s.map.placed[key].rot = it.rot;
+        s.construction.push({ type: 'module', parentKey: pk, daysLeft: days, totalDays: days, key }); n++;
+      }
       this.log(s, `📐 ブループリントを貼り付けた（${n}件の建設を開始）`);
       return { ok: true, n, cost: chk.cost };
     },
@@ -1765,7 +1793,7 @@
       else if (pos) { entry.key = this.newKey(s, type); s.map.placed[entry.key] = { type, x: pos.x, y: pos.y }; if (rot) s.map.placed[entry.key].rot = rot; }
       s.construction.push(entry);
       this.log(s, `🚧 ${b.name}${lease ? '（' + this.leaseDef(lease).name + '）' : ''}の建設を開始（${this.fmtMoney(chk.cost)}${fillFee ? '＋埋め立て ' + this.fmtMoney(fillFee) : ''}、${this.buildText(b.months)}）`);
-      return { ok: true };
+      return { ok: true, key: entry.key };
     },
     portUpgradeCost(s) { const n = this.nextPort(s); return n ? Math.round(n.cost * this.priceIndex(s)) : 0; },
     canUpgradePort(s) {
@@ -1800,7 +1828,7 @@
     },
     constructionLabel(c, s) {
       if (c.label) return c.label;
-      if (c.type === 'module') { const p = (s && s.plants.find(q => q.id === c.plantId)); const b = p && D().buildings[p.type]; return `🧱 ${b ? b.name : ''}の増設モジュール`; }
+      if (c.type === 'module') { const p = (s && s.plants.find(q => q.id === c.plantId)), pq = !p && c.parentKey && s && s.map && s.map.placed[c.parentKey]; const b = p ? D().buildings[p.type] : (pq && D().buildings[pq.type]); return `🧱 ${b ? b.name : ''}の増設モジュール`; }
       const b = D().buildings[c.type];
       if (c.type === 'mine' && c.site) return `${b.icon} ${D().resources[this.mineSites()[c.site].res].name}の${b.name}（${this.mineSites()[c.site].name}）`;
       return `${b.icon} ${b.name}${c.lease ? '（' + this.leaseDef(c.lease).name + '）' : ''}`;
@@ -2016,7 +2044,7 @@
       const B = D().buildings;
 
       // 1) 建設
-      for (const c of s.construction) c.daysLeft--;
+      for (const c of s.construction) if (!(c.type === 'module' && c.parentKey && c.plantId === undefined)) c.daysLeft--;   // 親が未完成のモジュール（ブループリント）は、親の完成まで待つ
       const done = s.construction.filter(c => c.daysLeft <= 0);
       s.construction = s.construction.filter(c => c.daysLeft > 0);
       for (const c of done) {
@@ -2054,7 +2082,13 @@
         } else {
           s.buildings[c.type] = (s.buildings[c.type] || 0) + 1;
           const pd = D().plants && D().plants[c.type];
-          if (pd) s.plants.push({ id: s.nextPlantId++, type: c.type, recipe: pd.recipes[0], runRate: 1, autoBuy: D().plantAutoBuyDefault !== false, ...(c.key ? { key: c.key } : {}) });
+          if (pd) { const np = { id: s.nextPlantId++, type: c.type, recipe: pd.recipes[0], runRate: 1, autoBuy: D().plantAutoBuyDefault !== false, ...(c.key ? { key: c.key } : {}) }; s.plants.push(np);
+            if (c.set) {   // ブループリントで貼った設備：元の設定を引き継ぐ（選べないレシピは初期値のまま）
+              const ok = !!np && c.set.recipe && pd.recipes.includes(c.set.recipe) && !this.recipeLockReason(s, c.set.recipe);
+              if (ok) np.recipe = c.set.recipe; else if (c.set.recipe && c.set.recipe !== np.recipe) this.log(s, `⚠ ${B[c.type].name}：保存されたレシピ（${c.set.recipe}）は今は選べないので、初期のレシピのまま`);
+              if (c.set.rate >= 0) np.runRate = Math.min(1, c.set.rate); if (c.set.buy !== undefined) np.autoBuy = !!c.set.buy;
+            }
+            if (c.key) for (const mc of s.construction) if (mc.type === 'module' && mc.parentKey === c.key && mc.plantId === undefined) mc.plantId = np.id; }   // 待っていた増設モジュールに親の id を渡す
         }
         this.log(s, `✅ ${B[c.type].name}が完成`);
         if (c.type === 'refinery' || c.type === 'refineryLarge') {

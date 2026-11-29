@@ -518,8 +518,8 @@
     }
     function drawGhostGroup(s, era) {
       for (const g of I.ghosts) {
-        const rot = E.cleanRot(g.type, g.rot), [fw, fd] = E.footprintOf(g.type, rot);
-        const ge = viewOf({ type: g.type, parentType: null, x: g.x, y: g.y, rot, fw, fd, building: false, progress: 1, plant: null });
+        const rot = g.type === 'module' ? (((g.rot | 0) % 4) + 4) % 4 : E.cleanRot(g.type, g.rot), [fw, fd] = E.footprintOf(g.type, rot, g.parentType);
+        const ge = viewOf({ type: g.type, parentType: g.parentType || null, x: g.x, y: g.y, rot, fw, fd, building: false, progress: 1, plant: null });
         outline(ge, g.ok ? '#6ee07a' : '#ff6b5e', 2.2);
         drawEntity(ge, { era, t: I.t, running: false }, 0.6);
       }
