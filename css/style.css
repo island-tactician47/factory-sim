@@ -92,3 +92,14 @@ canvas.chart { width: 100%; height: 160px; display: block; }
 
 /* 閉じる×ボタン（マップ下の建物・建設メニューなど） */
 .xbtn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fffdf8; color: #5b554d; font-size: 18px; line-height: 1; padding: 0; margin-left: 6px; cursor: pointer; flex: none; }
+
+/* PC（幅900px以上）：本文を広げる。スマホ縦の見た目は変えない。地図のページ（町・採掘地）は、各ページでさらに広げる */
+@media (min-width: 900px) {
+  body { max-width: 880px; }
+  main { padding: 14px 16px; }
+  #nav a { max-width: 140px; font-size: 12px; }
+  #modal .box { max-width: 520px; }
+  canvas.chart { height: 220px; }
+  canvas.spark { height: 56px; }
+  .log { max-height: 320px; }
+}
