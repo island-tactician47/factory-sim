@@ -207,7 +207,9 @@ function confirmPlacing() {
 function onTap(info) {
   const s = UI.state;
   if (bpMode === 'select') {   // 区画（道路で囲まれたマス）をタップして、選ぶ／外す。区画の中の建物がまとめて対象になる（増設モジュール・港は除く）
-    const t = info.tile || (info.ent && { x: info.ent.x, y: info.ent.y }), B = (E.mapCfg() || { block: 16 }).block;
+    // 建物をタップしたときは、建物のある区画を選ぶ（高い建物は、タップした地面の位置が隣の区画にずれるため、地面の位置は使わない）
+    const ee = info.ent && info.ent.type !== 'module' && info.ent.type !== '_port' && Number.isFinite(info.ent.x) && Number.isFinite(info.ent.y) ? info.ent : null;
+    const t = ee ? { x: ee.x, y: ee.y } : info.tile, B = (E.mapCfg() || { block: 16 }).block;
     if (!t) { UI.refresh(); return; }
     if (t.x % B === B - 1 || t.y % B === B - 1) { UI.toast('道路ではなく、道路で囲まれた区画の中をタップしてください'); UI.refresh(); return; }
     const [bx, by] = E.blockOf(t.x, t.y), k = bx + ',' + by;
@@ -374,7 +376,7 @@ function render(s) {
     // 確認用：?bp=menu（ブループリントの一覧）／?bp=select（建物を3つ選んだ状態）／?bp=paste（建物3つを保存して、貼り付けの見本を出す）
     { const bm = qp.get('bp'); if (bm === 'menu') bpOpen();
       else if (bm === 'blk' || bm === 'blkpaste') {   // 区画単位：最初の建物のある区画を選ぶ（blkpaste＝それを北へ2区画ずらして貼る見本）
-        bpStartSelect(); const e0 = E.mapEntities(UI.state).find(e => e.type !== 'module' && e.type !== '_port'); if (e0) onTap({ tile: { x: e0.x, y: e0.y } });
+        bpStartSelect(); const e0 = E.mapEntities(UI.state).find(e => e.type !== 'module' && e.type !== '_port'); if (e0) onTap({ ent: e0, tile: { x: e0.x + 20, y: e0.y + 20 } });   // 地面の位置がずれていても、建物の区画が選ばれる
         if (bm === 'blkpaste') { const bp = bpSelectedBlueprint(); if (bp) { bpClear(); bpMode = 'paste'; bpCur = Object.assign({ name: '見本' }, bp); bpAt = { x: e0.x, y: e0.y - 32 }; bpUpdateGhosts(); } } UI.refresh(); }
       else if (bm === 'select' || bm === 'paste') { bpStartSelect(); for (const e of E.mapEntities(UI.state).filter(e => e.type !== 'module' && e.type !== '_port').slice(0, 3)) bpKeys.add(e.key); iso.multi = bpKeys;
         if (bm === 'paste') { const bp = bpSelectedBlueprint(); if (bp) { bpClear(); bpMode = 'paste'; bpCur = Object.assign({ name: '見本' }, bp); const c = iso.unproject(iso.w / 2, iso.h / 2) || { x: 15, y: 18 }; bpAt = { x: Math.floor(c.x) + 6, y: Math.floor(c.y) + 6 }; bpUpdateGhosts(); } } UI.refresh(); } }
