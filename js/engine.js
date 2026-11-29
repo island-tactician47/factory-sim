@@ -41,6 +41,7 @@
       s.inventory.crude = 1500;
       Market.init(s);
       this.log(s, `「${diff.name}」で創業。祖父の油井1本と原油タンクを受け継いだ。`);
+      s.chronicle = { list: [{ d: 0, t: `創業（${diff.name}）`, k: 'start' }], y: 0, f: {} };   // 社史（年表）。計算に影響しない記録
       return s;
     },
 
@@ -759,6 +760,58 @@
       const rk = cfg.ranks.find(r => total >= r.min) || cfg.ranks[cfg.ranks.length - 1];
       return { speed, equityRatio, margin, penalty, total, rank: rk.rank, title: rk.title, years, equity: eq };
     },
+    // ---------- 社史（年表。計算に影響しない記録。目標達成のときに出す。s.chronicle＝{ list, y（最後に年末の記録をした年）, f（記録済みの印） }） ----------
+    chronicleAdd(s, text, kind) {
+      const c = s.chronicle || (s.chronicle = { list: [], y: 0, f: {} });
+      c.list.push({ d: s.day, t: text, k: kind || '' });
+      if (c.list.length > 200) c.list.splice(1, c.list.length - 200);
+    },
+    chronicleDate(day) { return { y: D().startYear + Math.floor(day / DAYS_PER_YEAR), m: Math.floor((day % DAYS_PER_YEAR) / DAYS_PER_MONTH) + 1 }; },
+    // 月末に呼ぶ：大不況・空前の好景気、当座貸越・再編の初めて、年末の利益の節目（年に1回だけ記録する）
+    chronicleMonth(s, ev) {
+      const c = s.chronicle || (s.chronicle = { list: [], y: 0, f: {} }), h = s.history || [], last = h[h.length - 1];
+      if (ev && (ev.id === 'depression' || ev.id === 'megaboom')) this.chronicleAdd(s, `📰 ${ev.title}`, 'crisis');
+      if (!last) return;
+      if (last.odDraw > 0 && !c.f.od) { c.f.od = 1; this.chronicleAdd(s, '当座貸越を使った（資金が足りなくなった）', 'crisis'); }
+      if (s.restructured && !c.f.re) { c.f.re = 1; this.chronicleAdd(s, '債務を再編した', 'crisis'); }
+      if (last.m === 12 && c.y !== last.y) {   // 年末の決算は、その年に1回だけ
+        c.y = last.y; let yp = 0; for (const x of h) if (x.y === last.y) yp += x.profit || 0;
+        if (yp > 0 && !c.f.first) { c.f.first = 1; this.chronicleAdd(s, `初めて、年間の利益が黒字になった（${this.fmtMoney(yp)}）`, 'profit'); }
+        for (const th of [1e6, 1e7, 1e8, 1e9]) if (yp >= th && !c.f['p' + th]) { c.f['p' + th] = 1; this.chronicleAdd(s, `年間の純利益が ${this.fmtMoney(th)} に届いた（${this.fmtMoney(yp)}）`, 'profit'); }
+      }
+    },
+    // 表示用の年表：創業を先頭に、重要な出来事（創業・利益の節目・危機・目標達成）を優先し、残りをパネルの解放で埋めて、最大 max 件。日付順。古いセーブは創業の行が無いので、足す
+    chronicleView(s, max = 40) {
+      const c = (s.chronicle && s.chronicle.list) || [];
+      const base = c.some(e => e.k === 'start') ? c : [{ d: 0, t: '創業', k: 'start' }].concat(c);
+      const key = base.filter(e => e.k !== 'node'), nodes = base.filter(e => e.k === 'node');
+      return key.concat(nodes.slice(0, Math.max(0, max - key.length))).slice(0, max).sort((a, b) => a.d - b.d)
+        .map(e => { const dt = this.chronicleDate(e.d); return { y: dt.y, m: dt.m, t: e.t, k: e.k }; });
+    },
+    // ランクの助言：次のランクまでの点数と、いちばん伸ばせる項目（重み×（100−点））
+    scoreAdvice(sc, s) {
+      const cfg = this.goalCfg(), W = cfg.weights, ranks = cfg.ranks;
+      const idx = ranks.findIndex(r => sc.total >= r.min), next = idx > 0 ? ranks[idx - 1] : null;
+      const room = [['speed', W.speed * (100 - sc.speed), '早さ'], ['equity', W.equity * (100 - sc.equityRatio), '自己資本比率'], ['margin', W.margin * (100 - sc.margin), '営業利益率']].sort((a, b) => b[1] - a[1])[0];
+      const full = cfg.speedBest + ((cfg.speedOffset || {})[s.difficulty] || 0);
+      const how = { speed: `創業から${sc.years.toFixed(1)}年。${full}年以内なら満点`, equity: '資産に対する自己資本の割合を上げる（借入を減らす）', margin: '売上に対する営業利益の割合を上げる（原料・維持費・研究費を抑える）' }[room[0]];
+      const gap = next ? next.min - sc.total : 0;
+      const tip = next ? `${next.rank}ランクまで あと${gap.toFixed(1)}点。いちばん伸ばせるのは「${room[2]}」（満点まで あと${room[1].toFixed(1)}点ぶんの伸びしろ）。${how}` : `ランクは最高（${ranks[0].rank}）。次は、スコアの更新をねらおう。いちばん伸ばせるのは「${room[2]}」。${how}`;
+      return { next: next ? { rank: next.rank, gap: Math.round(gap * 10) / 10 } : null, best: room[0], tip };
+    },
+    // 一周目の時間切れ（2026-11-29）：目標を達成せずに、創業から limitYears 年を過ぎたら、ゲームオーバーの知らせを1回だけ出す。続けて遊べる（s.failed に印を付け、経営タブの目的に「達成できなかった」と出す）
+    checkLimit(s) {
+      const cfg = this.goalCfg(); if (!cfg || !cfg.limitYears || s.goal || s.failed) return false;
+      if (s.day / DAYS_PER_YEAR < cfg.limitYears) return false;
+      s.failed = { day: s.day };
+      this.chronicleAdd(s, '💀 時間切れ（目標を達成できなかった）', 'crisis');
+      this.log(s, `💀 ゲームオーバー：創業から${cfg.limitYears}年。目標を達成できなかった`);
+      s.pendingEvents.push({
+        title: '💀 ゲームオーバー', modal: true,
+        text: `創業から<b>${cfg.limitYears}年</b>（${D().startYear + cfg.limitYears}年）が過ぎた。<b>${this.companyName(s)}</b>は、目標（年間の純利益 ${this.fmtMoney(this.goalTarget(s))}と、コロニー・AI防衛システムの完成）に届かなかった。<br><br>ゲームオーバーだが、このまま続けて遊べる。経営タブの目的には、達成できなかったと残る。<br><br>噂では、目標を達成した社長には、二周目に、新しい道が開けるという。`
+      });
+      return true;
+    },
     // 年末（12月の決算）に判定：その年の純利益が目標の金額以上で、コロニーとAI防衛システムを1基ずつ完成させていれば達成（初めてだけ。スコアを出して知らせる。続けて遊べる）。届いたら true
     checkGoal(s) {
       const cfg = this.goalCfg(); if (!cfg || s.goal) return false;
@@ -766,14 +819,17 @@
       if (!last || last.m !== 12) return false;
       let yp = 0; for (const x of h) if (x.y === last.y) yp += x.profit || 0;
       if (yp < this.goalTarget(s) || !this.colonyBuilt(s)) return false;
-      const sc = this.calcScore(s), name = this.companyName(s);
+      const sc = this.calcScore(s), name = this.companyName(s), adv = this.scoreAdvice(sc, s);
+      this.chronicleAdd(s, `🏆 目標達成（年間の純利益 ${this.fmtMoney(yp)}）`, 'goal');
+      const chron = this.chronicleView(s, 40);
       s.goal = { day: s.day, years: sc.years, score: Math.round(sc.total * 10) / 10, rank: sc.rank, title: sc.title, profit: Math.round(yp) };
       this.log(s, `🏆 目標達成：${last.y}年の純利益 ${this.fmtMoney(yp)}。ランク ${sc.rank}「${sc.title}」・スコア ${s.goal.score}点`);
       const f = v => v.toFixed(0);
       s.pendingEvents.push({
         title: '🏆 目標達成', modal: true,
-        text: `<b>${name}</b>は創業から <b>${sc.years.toFixed(1)}年</b>で、年間の純利益 <b>${this.fmtMoney(yp)}</b>（目標の${this.fmtMoney(this.goalTarget(s))}）に届き、コロニーとAI防衛システムを完成させた。<br><br>ランク <b>${sc.rank}「${sc.title}」</b>・スコア <b>${s.goal.score}点</b><br>早さ ${f(sc.speed)}／自己資本比率 ${f(sc.equityRatio)}／営業利益率 ${f(sc.margin)}${sc.penalty ? '／減点 −' + f(sc.penalty) : ''}<br><br>このまま続けて遊べる。記録はランチャーに残る。`,
-        goal: { company: name, diff: s.difficulty, years: Math.round(sc.years * 10) / 10, score: s.goal.score, rank: sc.rank, title: sc.title, profit: Math.round(yp), at: Date.now() }
+        text: `<b>${name}</b>は創業から <b>${sc.years.toFixed(1)}年</b>で、年間の純利益 <b>${this.fmtMoney(yp)}</b>（目標の${this.fmtMoney(this.goalTarget(s))}）に届き、コロニーとAI防衛システムを完成させた。<br><br>ランク <b>${sc.rank}「${sc.title}」</b>・スコア <b>${s.goal.score}点</b><br>早さ ${f(sc.speed)}／自己資本比率 ${f(sc.equityRatio)}／営業利益率 ${f(sc.margin)}${sc.penalty ? '／減点 −' + f(sc.penalty) : ''}<br><br><b>次は</b><br>${adv.tip}<br><br><b>社史</b><br><span class="sub">${chron.map(e => `${e.y}年${e.m}月　${e.t}`).join('<br>')}</span><br><br>このまま続けて遊べる。記録（社史つき）はランチャーに残る。<br>二周目には、新しい道が開けるらしい。`,
+        goal: { v: 1, spec: null, company: name, diff: s.difficulty, years: Math.round(sc.years * 10) / 10, score: s.goal.score, rank: sc.rank, title: sc.title, profit: Math.round(yp), at: Date.now(),
+          parts: { speed: Math.round(sc.speed), equity: Math.round(sc.equityRatio), margin: Math.round(sc.margin), penalty: Math.round(sc.penalty) }, next: adv.next, tip: adv.tip, chron: chron.map(e => [e.y, e.m, e.t]) }
       });
       return true;
     },
@@ -1041,6 +1097,7 @@
       const d = this.nodeDef(id); if (!d || this.nodeUnlocked(s, id)) return false;
       (s.nodes || (s.nodes = {}))[id] = true;
       this.log(s, `${d.icon || '🔓'} 「${d.name}」を開いた`);
+      this.chronicleAdd(s, `「${d.name}」を開いた`, 'node');
       s.pendingEvents.push({ title: `${d.icon || '🔓'} ${d.name}`, text: '新しい工場が使えるようになった。' });
       return true;
     },
@@ -2240,7 +2297,9 @@
         s.pendingEvents.push({ title: ev.title, text: ev.text, effects: ev.effects, all: ev.all, months: ev.months });
       }
       this.updateTickets(s); this.checkTiers(s);   // 解放権・ティアの知らせは、時間を止めない
+      this.chronicleMonth(s, ev);   // 社史の記録（計算に影響しない）
       if (this.checkGoal(s)) stop = true;   // 目標の達成は、スコアを出すので止める
+      if (this.checkLimit(s)) stop = true;   // 一周目の時間切れ（ゲームオーバーの知らせ）
       return stop;
     },
 
