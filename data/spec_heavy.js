@@ -122,7 +122,8 @@ GAME_DATA.specs.heavy.overlay = {
     "resources": [
      "ship"
     ],
-    "tickets": 1
+    "tickets": 1,
+    "research": "cert_ship"
    },
    "pwr": {
     "x": 660,
@@ -165,7 +166,8 @@ GAME_DATA.specs.heavy.overlay = {
     "resources": [
      "aircraft"
     ],
-    "tickets": 2
+    "tickets": 2,
+    "research": "cert_air"
    },
    "rock": {
     "x": 1540,
@@ -187,7 +189,8 @@ GAME_DATA.specs.heavy.overlay = {
     "resources": [
      "rocket"
     ],
-    "tickets": 2
+    "tickets": 2,
+    "research": "cert_rock"
    },
    "wpn": {
     "x": 1980,
@@ -208,7 +211,8 @@ GAME_DATA.specs.heavy.overlay = {
      "weapon",
      "explosive"
     ],
-    "tickets": 1
+    "tickets": 1,
+    "research": "cert_def"
    },
    "off": {
     "x": 550,
@@ -370,76 +374,76 @@ GAME_DATA.specs.heavy.overlay = {
    "color": "#404048",
    "lot": 200
   },
-  "alloy": {
-   "tier": 3,
-   "basePrice": 900.0,
-   "marketDepth": 800
+  "coal": {
+   "tier": 3
   },
-  "aircraft": {
-   "tier": 3,
-   "basePrice": 1500000.0,
-   "marketDepth": 3
+  "ironore": {
+   "tier": 3
   },
   "aluminum": {
    "tier": 3,
    "marketDepth": 48000
   },
-  "copper": {
-   "tier": 3,
-   "marketDepth": 30000
-  },
-  "ironore": {
-   "tier": 3
-  },
-  "aiDefense": {
-   "tier": 3,
-   "basePrice": 120000000.0,
-   "marketDepth": 20
-  },
-  "rocket": {
-   "tier": 3,
-   "basePrice": 2400000.0,
-   "marketDepth": 2
-  },
   "explosive": {
    "tier": 3,
    "marketDepth": 8000
   },
-  "steel": {
+  "alloy": {
    "tier": 3,
-   "basePrice": 110.0,
-   "marketDepth": 8000
-  },
-  "semiconductor": {
-   "tier": 3,
-   "marketDepth": 10400
-  },
-  "commGear": {
-   "tier": 3,
-   "marketDepth": 18000
-  },
-  "ship": {
-   "tier": 3,
-   "basePrice": 2859390.0,
-   "marketDepth": 1
+   "basePrice": 900.0,
+   "marketDepth": 800
   },
   "weapon": {
    "tier": 3,
    "basePrice": 8720.0,
    "marketDepth": 900
   },
-  "powerEquip": {
+  "copper": {
    "tier": 3,
-   "basePrice": 76910.0,
-   "marketDepth": 150
+   "marketDepth": 30000
   },
   "offshore": {
    "tier": 3,
    "basePrice": 24000000.0,
    "marketDepth": 20
   },
-  "coal": {
-   "tier": 3
+  "powerEquip": {
+   "tier": 3,
+   "basePrice": 76910.0,
+   "marketDepth": 150
+  },
+  "commGear": {
+   "tier": 3,
+   "marketDepth": 18000
+  },
+  "semiconductor": {
+   "tier": 3,
+   "marketDepth": 10400
+  },
+  "steel": {
+   "tier": 3,
+   "basePrice": 110.0,
+   "marketDepth": 8000
+  },
+  "ship": {
+   "tier": 3,
+   "basePrice": 2859390.0,
+   "marketDepth": 1
+  },
+  "rocket": {
+   "tier": 3,
+   "basePrice": 2400000.0,
+   "marketDepth": 2
+  },
+  "aiDefense": {
+   "tier": 3,
+   "basePrice": 120000000.0,
+   "marketDepth": 20
+  },
+  "aircraft": {
+   "tier": 3,
+   "basePrice": 1500000.0,
+   "marketDepth": 3
   }
  },
  "recipes": {
@@ -823,6 +827,43 @@ GAME_DATA.specs.heavy.overlay = {
   "guidance",
   "carbonFiber"
  ],
+ "research": {
+  "cert_ship": {
+   "name": "船級認証",
+   "icon": "⚓",
+   "cost": 4000000,
+   "months": 24,
+   "desc": "造船・洋上プラットフォームの工場を開けるようになる。",
+   "noLab": true
+  },
+  "cert_air": {
+   "name": "型式証明（航空機）",
+   "icon": "🛩️",
+   "cost": 12000000,
+   "months": 48,
+   "desc": "航空機の工場を開けるようになる。",
+   "noLab": true
+  },
+  "cert_rock": {
+   "name": "打上げ・安全認証（ロケット）",
+   "icon": "🚀",
+   "cost": 12000000,
+   "months": 48,
+   "requires": [
+    "cert_air"
+   ],
+   "desc": "ロケットの工場を開けるようになる。",
+   "noLab": true
+  },
+  "cert_def": {
+   "name": "防衛装備の認証",
+   "icon": "🎖️",
+   "cost": 8000000,
+   "months": 36,
+   "desc": "兵器・AI防衛システムの工場を開けるようになる。",
+   "noLab": true
+  }
+ },
  "segments": {
   "segments": {
    "oil": {

@@ -55,7 +55,20 @@
     // 市場全体の成長（1＋年率）^年。画面には出さない。無ければ 1
     growth(state) { const g = D().marketGrowth; return g && g.perYear ? Math.pow(1 + g.perYear, state.day / 360) : 1; },
     // 市場が吸収できる量（時間とともにゆっくり増える）
-    depth(state, k) { return D().resources[k].marketDepth * this.growth(state); },
+    // 研究で需要の大きさが変わる品目（resources[k].depthByResearch＝[{ research, mul }]）：完了した研究のうち、いちばん大きい倍率（どれも未完了なら、いちばん小さい倍率）
+    researchMul(state, k) {
+      const L = D().resources[k].depthByResearch; if (!L) return 1;
+      const done = (state.research && state.research.done) || {}; let best = Math.min(...L.map(e => e.mul));
+      for (const e of L) if (done[e.research] && e.mul > best) best = e.mul;
+      return best;
+    },
+    // 承認された薬（製薬特化）で需要が広がる：特許期間は size、切れたあとは size×afterPatent を、基準の需要に足す
+    drugMul(state, k) {
+      const rd = state.rd, c = D().pipeline; if (!rd || !rd.drugs || !rd.drugs.length || !c) return 1;
+      let add = 0; for (const d of rd.drugs) if (d.item === k) add += d.size * ((state.day - d.day) / 360 < d.patent ? 1 : c.afterPatent);
+      return 1 + add;
+    },
+    depth(state, k) { return D().resources[k].marketDepth * this.growth(state) * this.researchMul(state, k) * this.drugMul(state, k); },
     // 街の発展による売値の上がり（+倍率。売るときだけ。s.town が無ければ 0。画面には出さない）
     townMul(state, k) { return 1 + (state.town && window.Engine && Engine.townDemand ? Engine.townDemand(state, k) : 0); },
     priceIndex(state) { return Math.pow(1 + D().inflationPerYear, state.day / 360); },

@@ -25,6 +25,14 @@
       try { if (JSON.parse(localStorage.getItem('factorySim.records.v1') || '[]').some(r => r && Number.isFinite(r.score))) { this.markSpecUnlocked(); return true; } } catch (e) {}   // 古い記録だけがある場合は、専用の印に移す
       return false;
     },
+    // 大統合モード：7つの特化を、1つずつクリアすると遊べる。クリアした特化は専用の印（factorySim.specCleared.v1）とセーブ（s.specCleared）に持つ（記録は30件で古い順に消えるので、記録は当てにしない）
+    clearedSpecs() { try { const o = JSON.parse(localStorage.getItem('factorySim.specCleared.v1') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } },
+    markSpecCleared(id) { const sp = this.specs()[id]; if (!sp || sp.hidden) return; try { const o = this.clearedSpecs(); o[id] = true; localStorage.setItem('factorySim.specCleared.v1', JSON.stringify(o)); } catch (e) {} },
+    grandReady() { return Object.keys(this.specs()).filter(k => !this.specs()[k].hidden && !this.specs()[k].grand); },
+    grandUnlocked() {
+      try { if (/[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1') return true; } catch (e) {}
+      const c = this.clearedSpecs(); return this.grandReady().every(k => c[k]);
+    },
     markSpecUnlocked() { try { localStorage.setItem('factorySim.specUnlocked.v1', '1'); } catch (e) {} },
     specSelectable(id) { const sp = this.specs()[id]; if (!sp) return false; if (sp.ready) return true; try { return /[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1'; } catch (e) { return false; } },
     // ---------- プレイ中に特化へ切り替える（入口の条件・強制売却・確認画面の内容） ----------
@@ -80,9 +88,9 @@
       const G = D(), sp = id && this.specs()[id];
       if (id && !sp) id = null;
       const cl = o => JSON.parse(JSON.stringify(o));
-      if (!this._specBase) this._specBase = { tree: cl(G.tree), recipes: cl(G.recipes), plants: cl(G.plants), resources: cl(G.resources), buildings: cl(G.buildings), productOrder: cl(G.productOrder), goal: cl(G.goal), segments: cl(G.segments), segmentOrder: cl(G.segmentOrder), segmentOf: cl(G.segmentOf) };
+      if (!this._specBase) this._specBase = { tree: cl(G.tree), recipes: cl(G.recipes), plants: cl(G.plants), resources: cl(G.resources), buildings: cl(G.buildings), productOrder: cl(G.productOrder), goal: cl(G.goal), research: cl(G.research || {}), pipeline: cl(G.pipeline || null), segments: cl(G.segments), segmentOrder: cl(G.segmentOrder), segmentOf: cl(G.segmentOf) };
       const B = this._specBase;
-      G.tree = cl(B.tree); G.recipes = cl(B.recipes); G.plants = cl(B.plants); G.resources = cl(B.resources); G.buildings = cl(B.buildings); G.productOrder = cl(B.productOrder); G.goal = cl(B.goal); G.segments = cl(B.segments); G.segmentOrder = cl(B.segmentOrder); G.segmentOf = cl(B.segmentOf);
+      G.tree = cl(B.tree); G.recipes = cl(B.recipes); G.plants = cl(B.plants); G.resources = cl(B.resources); G.buildings = cl(B.buildings); G.productOrder = cl(B.productOrder); G.goal = cl(B.goal); G.research = cl(B.research || {}); G.pipeline = B.pipeline ? cl(B.pipeline) : null; G.researchSlots = 1; G.segments = cl(B.segments); G.segmentOrder = cl(B.segmentOrder); G.segmentOf = cl(B.segmentOf);
       const ov = sp && sp.overlay;
       if (ov) {
         const T = ov.tree || {};
@@ -97,6 +105,9 @@
         if (ov.goal) Object.assign(G.goal, cl(ov.goal));
         if (ov.segments) { const SG = ov.segments; G.segments = Object.assign(cl(B.segments), cl(SG.segments)); G.segmentOrder = cl(SG.order); G.segmentOf = { resources: cl(SG.resources), buildings: cl(SG.buildings) }; }   // 本部（画面の分類）を、特化用に作り直す
         for (const k in ov.recipes || {}) G.recipes[k] = cl(ov.recipes[k]);
+        for (const k in ov.research || {}) (G.research = G.research || {})[k] = cl(ov.research[k]);
+        if (ov.researchSlots) G.researchSlots = ov.researchSlots;   // 同時に進められる研究の数（既定1。大統合は増やす）
+        if (ov.pipeline) G.pipeline = cl(ov.pipeline);   // 創薬のパイプライン（製薬特化）   // 特化の研究（研究費と月数。完了でレシピが解放され、市場の大きさが変わる）
         for (const k in ov.plants || {}) G.plants[k] = cl(ov.plants[k]);
         for (const k in ov.buildings || {}) G.buildings[k] = Object.assign(G.buildings[k] || {}, cl(ov.buildings[k]));
         for (const k of ov.removeBuildings || []) if (G.buildings[k]) G.buildings[k].retired = true;
@@ -143,6 +154,9 @@
     // セーブを読んだ直後に呼ぶ。品目が増えても古いセーブでNaNが出ないよう、欠けた品目の在庫・出荷見送り・相場を補う
     // （buy / capacity などは s.inventory[k] が数値であることを前提にしている）
     normalize(s) {
+      if (s.spec && s.goal && s.goal.rank) this.markSpecCleared(s.spec);   // クリア済みのセーブを読み込んでも、その特化をクリアしたことにする
+      if (s.specCleared && typeof s.specCleared === 'object') for (const k in s.specCleared) if (s.specCleared[k]) this.markSpecCleared(k);
+      { const c = this.clearedSpecs(); if (Object.keys(c).length) s.specCleared = c; }   // クリアした特化も、セーブに持たせる
       if (s.specUnlocked || (s.goal && s.goal.rank)) { this.markSpecUnlocked(); s.specUnlocked = true; } else if (this.specUnlocked()) s.specUnlocked = true;   // クリア済みのセーブ（goal がある）を読み込んでも解禁する   // 特化の解禁は、セーブにも持たせる（別の端末へ持ち出しても残る）
       this.applySpec(s.spec || null);   // 特化のデータをセーブに合わせる（null＝1周目と同じ。同じ特化が当たっていれば何もしない）
       for (const k in D().resources) {
@@ -177,7 +191,7 @@
       }
       if (s.power && !(D().power && D().power.fuels[s.power.fuel])) s.power.fuel = 'heavy';
       // 研究の廃止（技術ツリーに置き換わった）：完了した研究は対応するノードを開き、進行中の研究は払った分（概算）を返金して外す
-      if (s.research) {
+      if (s.research && !s.research.v2) {   // 旧方式の研究（廃止）。特化の研究（v2）は消さない
         const LR = this.legacyResearch(), done = (s.research && s.research.done) || {}, a = s.research.active;
         for (const id in done) if (done[id] && LR[id]) for (const n of LR[id].nodes) (s.nodes || (s.nodes = {}))[n] = true;
         if (a && LR[a.id] && a.months > 0) {
@@ -347,7 +361,7 @@
         for (const k of kinds) { const w = fringe ? k.fringe : k.core; if (w > 0 && k.size <= maxSize) { c.push([k, w]); tot += w; } }
         if (!c.length) return null; let x = h % tot; for (const [k, w] of c) { x -= w; if (x < 0) return k; } return c[0][0];
       };
-      for (let by = 0; by * B < Z.residentialEnd; by++) for (let bx = 0; bx * B < M.w; bx++) {
+      for (let by = 0; by * B < Z.residentialEnd; by++) for (let bx = 0; bx * B < (Z.townW || M.w); bx++) {
         const x0 = bx * B, y0 = by * B, occ = {};   // 道路は x0-1 と x0+15（y も同じ）。中の 15×15 タイルに置く（y は lim まで）
         const fits = (x, y, s) => { if (x + s > x0 + 15 || y + s > Math.min(y0 + 15, lim)) return false; for (let i = 0; i < s; i++) for (let j = 0; j < s; j++) if (occ[(x + i) + ',' + (y + j)]) return false; return true; };
         for (let y = y0; y < Math.min(y0 + 15, lim); y++) for (let x = x0; x < x0 + 15; x++) {
@@ -418,7 +432,8 @@
       // マップを広げたとき（mapVer 2）の、旧セーブの位置のずらし：置いた建物・埋め立てた陸のタイルを origin だけ動かす（旧マップの左上が、いまのマップの origin になる）
       if (M && M.origin && (m.mv || 1) < (M.mapVer || 1)) {
         let sh = 0; for (let v = (m.mv || 1) + 1; v <= (M.mapVer || 1); v++) sh += (M.mapShifts && M.mapShifts[v]) || 0;   // いまの版までに、広げたぶんの合計
-        const ox = sh, oy = sh;
+        let shY = 0; for (let v = (m.mv || 1) + 1; v <= (M.mapVer || 1); v++) shY += (M.mapShiftsY && M.mapShiftsY[v]) || 0;   // y だけずれた量（北へ工業地帯を足した分）
+        const ox = sh, oy = sh + shY;
         for (const k in m.placed) { const q = m.placed[k]; if (q && typeof q === 'object' && Number.isFinite(q.x) && Number.isFinite(q.y)) { q.x += ox; q.y += oy; } }
         if (m.fill && typeof m.fill === 'object') { const nf = {}; for (const k in m.fill) { const mm = /^(\d+),(\d+)$/.exec(k); if (mm) nf[(+mm[1] + ox) + ',' + (+mm[2] + oy)] = 1; } m.fill = nf; }
         m.mv = M.mapVer;
@@ -765,6 +780,7 @@
     // レシピ単位の解放（rec.tier が無ければ設備と同じ＝常に選べる）。設備のティアより後に解放するレシピ（製鋼所の合金など）用
     recipeLockReason(s, id) {
       const rec = D().recipes[id]; if (!rec) return '不明なレシピ';
+      if (rec.research && !this.researchDone(s, rec.research)) return `「${this.researchName(rec.research)}」の研究が必要`;   // 特化の研究で解放
       const n = this.nodeOfRecipe(id);
       if (n) return this.nodeUnlocked(s, n) ? null : `「${this.nodeName(n)}」を開くと選べる`;
       if (rec.tier && !this.tierUnlocked(s, rec.tier)) return `${this.tierName(rec.tier)}になると選べる`;   // ノードに属さないレシピは旧ティアで
@@ -1161,11 +1177,13 @@
       const d = this.nodeDef(id); if (!d) return null;
       const unlocked = this.nodeUnlocked(s, id), missing = (d.needs || []).filter(n => !this.nodeUnlocked(s, n)), prereq = missing.length === 0;
       const supply = prereq && !unlocked && !d.auto ? this.supplyCheck(s, id) : { measurable: true, items: [], ok: false }, need = d.tickets || 0, have = this.ticketsLeft(s);
-      const selectable = !unlocked && !d.auto && prereq && supply.ok, canUnlock = selectable && have >= need;
+      const resOk = !d.research || this.researchDone(s, d.research);   // 研究が済んでいないと、開けない（特化の研究）
+      const selectable = !unlocked && !d.auto && prereq && supply.ok && resOk, canUnlock = selectable && have >= need;
       let reason = null;
       if (!unlocked) {
         if (d.auto) { const tp = d.legacyTier > 2 ? this.tierProgress(s, d.legacyTier) : null, x = tp && tp.parts.find(q => !q.ok); reason = x ? `自動で開く条件：${x.label}${x.cur === undefined ? '' : ' ' + (x.money ? this.fmtMoney(x.cur) + ' / ' + this.fmtMoney(x.need) : this.fmtNum(x.cur) + ' / ' + this.fmtNum(x.need))}` : '条件を満たすと自動で開く（月末）'; }
         else if (!prereq) reason = `先に「${missing.map(n => this.nodeName(n)).join('」「')}」を開く`;
+        else if (!resOk) reason = `「${this.researchName(d.research)}」の研究が必要`;
         else if (!supply.measurable) reason = '生産の記録がたまるのを待つ（3か月）';
         else if (!supply.ok) reason = '輸入なしで回るだけの素材の余りが足りない：' + supply.items.filter(i => !i.ok).map(i => `${D().resources[i.k].name} 日量${this.fmtNum(i.have)}／必要${this.fmtNum(i.need)}`).join('、');
         else if (have < need) reason = `解放権が足りない（${need}枚必要・残り${have}枚）`;
@@ -1238,16 +1256,21 @@
     researchBase(s) { return 1 + 0.3 * Math.max(0, this.labCount(s) - 1); },
     researchMaxAccel(s) { return Math.min(4, 1 + this.labCount(s)); },
     // 進行中の研究の実際の加速（希望と上限の小さいほう）
-    researchAccel(s) { const a = s.research && s.research.active; return Math.max(1, Math.min((a && a.accel) || 1, this.researchMaxAccel(s))); },
+    researchAccel(s, a0) { const a = a0 || (s.research && s.research.active); return Math.max(1, Math.min((a && a.accel) || 1, this.researchMaxAccel(s))); },
     // 1か月に進む量（か月分）。accel を省くと進行中の加速
     researchSpeed(s, accel) { return this.researchBase(s) * (accel || this.researchAccel(s)); },
     // 月額。accel を省くと進行中の加速（無ければ×1）
     researchMonthly(s, id, accel) {
-      const d = D().research[id], ac = accel || this.researchAccel(s);
+      const d = D().research[id], ac = accel || this.researchAccel(s, this.researchActiveOf(s, id));
       return d.cost / d.months * this.researchSpeed(s, ac) * (1 + 0.15 * (ac - 1)) * this.priceIndex(s);
     },
-    setResearchAccel(s, accel) {
-      const a = s.research && s.research.active; if (!a) return { ok: false, msg: '進行中の研究が無い' };
+    // 同時に進められる研究の数と、いま進めている研究（1件目＝active、2件目以降＝extra）
+    researchSlots() { return Math.max(1, Math.floor(D().researchSlots) || 1); },
+    researchActives(s) { const r = s.research; return r ? [r.active].concat(r.extra || []).filter(Boolean) : []; },
+    researchActiveOf(s, id) { return this.researchActives(s).find(a => a.id === id) || null; },
+    researchRemove(s, a) { const r = s.research; if (!r) return; r.extra = (r.extra || []).filter(x => x !== a); if (r.active === a) r.active = r.extra.shift() || null; },
+    setResearchAccel(s, accel, id) {
+      const a = id ? this.researchActiveOf(s, id) : (s.research && s.research.active); if (!a) return { ok: false, msg: '進行中の研究が無い' };
       if (!Number.isInteger(accel) || accel < 1 || accel > this.researchMaxAccel(s)) return { ok: false, msg: `加速は×${this.researchMaxAccel(s)}まで（研究棟を増やすと上がる）` };
       a.accel = accel; return { ok: true };
     },
@@ -1255,48 +1278,106 @@
       const d = (D().research || {})[id];
       if (!d) return { ok: false, msg: '不明な研究' };
       if (this.researchDone(s, id)) return { ok: false, msg: '完了済み' };
-      if (s.research && s.research.active) return { ok: false, msg: '別の研究が進行中（同時に1件だけ）' };
+      if (this.researchActiveOf(s, id)) return { ok: false, msg: '進行中' };
+      if (this.researchActives(s).length >= this.researchSlots()) return { ok: false, msg: this.researchSlots() > 1 ? `同時に進められるのは${this.researchSlots()}件まで` : '別の研究が進行中（同時に1件だけ）' };
       if (d.tier && !this.tierUnlocked(s, d.tier)) return { ok: false, msg: `${this.tierName(d.tier)}になると始められる` };
-      if (this.labCount(s) < 1) return { ok: false, msg: '研究棟が必要' };
+      if (!d.noLab && this.labCount(s) < 1) return { ok: false, msg: '研究棟が必要' };
       for (const r of d.requires || []) if (!this.researchDone(s, r)) return { ok: false, msg: `先に「${this.researchName(r)}」が必要` };
       return { ok: true };
     },
     startResearch(s, id) {
       const chk = this.canResearch(s, id); if (!chk.ok) return chk;
-      if (!s.research) s.research = { done: {}, active: null };
-      s.research.active = { id, months: 0, paused: false, accel: 1 };
+      if (!s.research) s.research = { done: {}, active: null, v2: true };
+      const na = { id, months: 0, paused: false, accel: 1 };
+      if (!s.research.active) s.research.active = na; else (s.research.extra = s.research.extra || []).push(na);
       this.log(s, `🔬 研究を開始：${this.researchName(id)}（${D().research[id].months}か月、月 ${this.fmtMoney(this.researchMonthly(s, id, 1))}）`);
       return { ok: true };
+    },
+    // ---------- 創薬のパイプライン（製薬特化。GAME_DATA.pipeline）。企画案 §5：候補がランダムにできる→基礎→前臨床→臨床1〜3→承認。各段階で成否が決まり、失敗すると、その段階までの研究費が無駄になる。
+    //   承認された薬は、特許期間のあいだ、その剤形の品目の需要（市場の大きさ）を size ぶん押し上げる。特許が切れると、ジェネリックが参入して、押し上げは afterPatent 倍に縮む。
+    pipeCfg() { return D().pipeline || null; },
+    pipeState(s) { return s.rd || (s.rd = { cands: [], proj: [], drugs: [], seq: 0, tick: 0 }); },
+    // 候補の1段階の月額（建設費ではなく研究費。物価指数に連動）
+    pipeStageMonthly(s, cand, stageIdx) { const c = this.pipeCfg(), st = c.stages[stageIdx]; return st.cost / st.months * (cand.costMul || 1) * this.priceIndex(s); },
+    pipeNewCandidate(s) {
+      const c = this.pipeCfg(), rd = this.pipeState(s), forms = Object.keys(c.forms);
+      let tot = 0; for (const f of forms) tot += c.forms[f].weight || 1;
+      let x = Math.random() * tot, form = forms[0]; for (const f of forms) { x -= c.forms[f].weight || 1; if (x <= 0) { form = f; break; } }
+      const F = c.forms[form], u = (a, b) => a + (b - a) * Math.random(), sy = 'アカサタナハマヤラ', sm = 'ミニリキシチヒ', se = 'ゾンクルタミンブ';
+      const name = sy[Math.floor(Math.random() * sy.length)] + sm[Math.floor(Math.random() * sm.length)] + se[Math.floor(Math.random() * se.length)] + (F.suffix || '');
+      const p = c.stages.map(st => Math.max(0.05, Math.min(0.95, st.p + u(-0.1, 0.1))));
+      rd.cands.push({ id: ++rd.seq, name, form, item: F.item, size: +u(F.size[0], F.size[1]).toFixed(2), patent: Math.round(u(c.patent[0], c.patent[1])), costMul: F.costMul || 1, p, born: s.day });
+    },
+    startPipeline(s, candId) {
+      const c = this.pipeCfg(); if (!c) return { ok: false, msg: '創薬の仕組みがない' };
+      const rd = this.pipeState(s), cand = rd.cands.find(x => x.id === candId); if (!cand) return { ok: false, msg: '候補が無い' };
+      if (rd.proj.length >= c.maxParallel) return { ok: false, msg: `同時に走らせられるのは${c.maxParallel}件まで` };
+      rd.cands = rd.cands.filter(x => x.id !== candId);
+      rd.proj.push({ cand, stage: 0, months: 0, paused: false });
+      this.log(s, `💊 創薬を開始：${cand.name}（${c.forms[cand.form].name}）`);
+      return { ok: true };
+    },
+    dropCandidate(s, candId) { const rd = this.pipeState(s); rd.cands = rd.cands.filter(x => x.id !== candId); return { ok: true }; },
+    cancelPipeline(s, candId) { const rd = this.pipeState(s), pr = rd.proj.find(x => x.cand.id === candId); if (!pr) return { ok: false, msg: '無い' }; rd.proj = rd.proj.filter(x => x !== pr); this.log(s, `💊 創薬を中止：${pr.cand.name}（ここまでの研究費は戻らない）`); return { ok: true }; },
+    pipelineMonth(s) {
+      const c = this.pipeCfg(); if (!c) return;
+      const rd = this.pipeState(s); rd.tick++;
+      if (rd.tick % c.candEvery === 0 && rd.cands.length < c.maxCands) this.pipeNewCandidate(s);
+      for (const pr of rd.proj.slice()) {
+        const st = c.stages[pr.stage], pay = this.pipeStageMonthly(s, pr.cand, pr.stage);
+        if (s.cash >= pay && !(s.overdraft > 0)) {
+          s.cash -= pay; s.month.research = (s.month.research || 0) + pay; this.pl(s, 'corp', 'research', pay); pr.months++;
+          if (pr.paused) { pr.paused = false; this.log(s, `💊 創薬を再開：${pr.cand.name}`); }
+          if (pr.months >= st.months) {   // 段階の終わり：成否
+            if (Math.random() < pr.cand.p[pr.stage]) {
+              pr.stage++; pr.months = 0;
+              if (pr.stage >= c.stages.length) {   // 承認
+                rd.proj = rd.proj.filter(x => x !== pr);
+                rd.drugs.push({ id: pr.cand.id, name: pr.cand.name, form: pr.cand.form, item: pr.cand.item, size: pr.cand.size, patent: pr.cand.patent, day: s.day });
+                this.log(s, `💊 承認：${pr.cand.name}（${c.forms[pr.cand.form].name}。特許${pr.cand.patent}年。${D().resources[pr.cand.item].name}の需要が広がる）`);
+                s.pendingEvents.push({ title: `💊 ${pr.cand.name}が承認された`, text: `${c.forms[pr.cand.form].name}の新薬が承認された。特許の${pr.cand.patent}年間は、${D().resources[pr.cand.item].name}の需要が大きく広がる。特許が切れると、ジェネリックが参入して、広がりは縮む。` });
+              } else this.log(s, `💊 ${pr.cand.name}：${st.name}を通過（次は${c.stages[pr.stage].name}）`);
+            } else {
+              rd.proj = rd.proj.filter(x => x !== pr);
+              this.log(s, `💊 失敗：${pr.cand.name}は${st.name}で中止。ここまでの研究費は無駄になった`);
+              s.pendingEvents.push({ title: `💊 ${pr.cand.name}は失敗`, text: `${st.name}の結果が悪く、開発は中止になった。ここまでの研究費は戻らない。` });
+            }
+          }
+        } else if (!pr.paused) { pr.paused = true; this.log(s, `⏸ 資金不足のため創薬が止まった：${pr.cand.name}`); }
+      }
     },
     // デバッグ・テスト用：支払いなしで完了にする
     forceResearch(s, id) {
       if (!(D().research || {})[id]) return false;
-      if (!s.research) s.research = { done: {}, active: null };
-      s.research.done[id] = true; if (s.research.active && s.research.active.id === id) s.research.active = null; return true;
+      if (!s.research) s.research = { done: {}, active: null, v2: true };
+      s.research.done[id] = true; const fa = this.researchActiveOf(s, id); if (fa) this.researchRemove(s, fa); return true;
     },
-    cancelResearch(s) {
-      const a = s.research && s.research.active; if (!a) return { ok: false, msg: '進行中の研究が無い' };
-      s.research.active = null;
+    cancelResearch(s, id) {
+      const a = id ? this.researchActiveOf(s, id) : (s.research && s.research.active); if (!a) return { ok: false, msg: '進行中の研究が無い' };
+      this.researchRemove(s, a);
       this.log(s, `🔬 研究を中止：${this.researchName(a.id)}（進捗 ${parseFloat(a.months.toFixed(1))}か月分は失われ、支払い済みは戻らない）`);
       return { ok: true };
     },
     // 月末の研究費の支払い（融資の返済の後、当座貸越の補填の前）。完了したら true
     researchMonth(s) {
-      const a = s.research && s.research.active; if (!a) return false;
-      const d = D().research[a.id], sp = this.researchSpeed(s);
-      // 最後の月は残りの分だけ払う（進みが1か月分に満たないとき日割り）。小数の誤差で完了が1か月ずれないよう 1e-9 の余裕を見る
-      const rem = Math.max(0, d.months - a.months), step = Math.min(sp, rem), pay = this.researchMonthly(s, a.id) * (step / sp);
-      if (s.cash >= pay && !(s.overdraft > 0)) {
-        s.cash -= pay; s.month.research = (s.month.research || 0) + pay; a.months += step; this.pl(s, 'corp', 'research', pay);
-        if (a.paused) { a.paused = false; this.log(s, `🔬 研究を再開：${d.name}`); }
-        if (a.months >= d.months - 1e-9) {
-          s.research.done[a.id] = true; s.research.active = null;
-          this.log(s, `🔬 研究が完了：${d.name}`);
-          s.pendingEvents.push({ title: `${d.icon || '🔬'} ${d.name}が完了`, text: d.desc || '新しい設備・レシピが使えるようになった。' });
-          return true;
-        }
-      } else if (!a.paused) { a.paused = true; this.log(s, `⏸ 資金不足のため研究が止まった：${d.name}`); }
-      return false;
+      let any = false;
+      for (const a of this.researchActives(s)) {
+        const d = D().research[a.id]; if (!d) { this.researchRemove(s, a); continue; }
+        const ac = this.researchAccel(s, a), sp = this.researchSpeed(s, ac);
+        // 最後の月は残りの分だけ払う（進みが1か月分に満たないとき日割り）。小数の誤差で完了が1か月ずれないよう 1e-9 の余裕を見る
+        const rem = Math.max(0, d.months - a.months), step = Math.min(sp, rem), pay = this.researchMonthly(s, a.id, ac) * (step / sp);
+        if (s.cash >= pay && !(s.overdraft > 0)) {
+          s.cash -= pay; s.month.research = (s.month.research || 0) + pay; a.months += step; this.pl(s, 'corp', 'research', pay);
+          if (a.paused) { a.paused = false; this.log(s, `🔬 研究を再開：${d.name}`); }
+          if (a.months >= d.months - 1e-9) {
+            s.research.done[a.id] = true; this.researchRemove(s, a);
+            this.log(s, `🔬 研究が完了：${d.name}`);
+            s.pendingEvents.push({ title: `${d.icon || '🔬'} ${d.name}が完了`, text: d.desc || '新しい設備・レシピが使えるようになった。' });
+            any = true;
+          }
+        } else if (!a.paused) { a.paused = true; this.log(s, `⏸ 資金不足のため研究が止まった：${d.name}`); }
+      }
+      return any;
     },
     // 時代（era）：画面の絵（土地の色・飾り）などの目安。自動で開くティア（3・4）と、開いたノードの旧ティアの最大
     currentTier(s) { let t = 2; for (let i = 3; i <= 6; i++) if (this.tierUnlocked(s, i)) t = i; for (const id in (s.nodes || {})) { const d = this.nodeDef(id); if (d && d.legacyTier > t) t = d.legacyTier; } return t; },
@@ -2388,6 +2469,7 @@
       const odi = s.overdraft * D().overdraftRate / 12;
       s.cash -= odi; m.interest += odi;
       this.researchMonth(s);
+      this.pipelineMonth(s);   // 創薬のパイプライン（製薬特化）
       if (s.contracts) this.contractMonth(s);   // 違約金は当座貸越の判定より前
       // 法人税：12月の決算で、その年の分をまとめて払う（税引き前の月の結果を先に出す）。払ったあとの現金で、当座貸越を判定する
       const revenue = Object.values(m.revenue).reduce((a, b) => a + b, 0);

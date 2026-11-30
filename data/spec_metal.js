@@ -192,7 +192,8 @@ GAME_DATA.specs.metal.overlay = {
     "resources": [
      "greenSteel"
     ],
-    "tickets": 2
+    "tickets": 2,
+    "research": "metal_h2a"
    },
    "recycle": {
     "x": 1833,
@@ -239,7 +240,8 @@ GAME_DATA.specs.metal.overlay = {
      "lithiumCmp",
      "lithiumOre"
     ],
-    "tickets": 2
+    "tickets": 2,
+    "research": "metal_rare"
    }
   }
  },
@@ -327,7 +329,17 @@ GAME_DATA.specs.metal.overlay = {
    "basePrice": 320,
    "volatility": 0.035,
    "marketDepth": 33656,
-   "color": "#5aa07a"
+   "color": "#5aa07a",
+   "depthByResearch": [
+    {
+     "research": "metal_h2a",
+     "mul": 0.4
+    },
+    {
+     "research": "metal_h2b",
+     "mul": 1.0
+    }
+   ]
   },
   "specialSteel": {
    "name": "特殊鋼",
@@ -469,28 +481,6 @@ GAME_DATA.specs.metal.overlay = {
    "marketDepth": 12024,
    "color": "#9aaab0"
   },
-  "coal": {
-   "tier": 3
-  },
-  "lithiumOre": {
-   "tier": 3
-  },
-  "copperore": {
-   "tier": 3
-  },
-  "aluminum": {
-   "tier": 3,
-   "basePrice": 354.0,
-   "marketDepth": 4159
-  },
-  "cable": {
-   "tier": 3,
-   "basePrice": 4060.0,
-   "marketDepth": 3000
-  },
-  "rareMetal": {
-   "tier": 3
-  },
   "copper": {
    "tier": 3,
    "basePrice": 710.0,
@@ -499,7 +489,29 @@ GAME_DATA.specs.metal.overlay = {
   "bauxite": {
    "tier": 3
   },
+  "cable": {
+   "tier": 3,
+   "basePrice": 4060.0,
+   "marketDepth": 3000
+  },
+  "coal": {
+   "tier": 3
+  },
   "ironore": {
+   "tier": 3
+  },
+  "aluminum": {
+   "tier": 3,
+   "basePrice": 354.0,
+   "marketDepth": 4159
+  },
+  "lithiumOre": {
+   "tier": 3
+  },
+  "copperore": {
+   "tier": 3
+  },
+  "rareMetal": {
    "tier": 3
   }
  },
@@ -878,6 +890,35 @@ GAME_DATA.specs.metal.overlay = {
   "recycledSteel",
   "recycledAl"
  ],
+ "research": {
+  "metal_h2a": {
+   "name": "水素還元製鉄の実証",
+   "icon": "💧",
+   "cost": 6000000,
+   "months": 36,
+   "desc": "水素還元製鉄所を開けるようになる。グリーン鋼の需要は4割まで。",
+   "noLab": true
+  },
+  "metal_h2b": {
+   "name": "水素還元製鉄の商用化",
+   "icon": "🌱",
+   "cost": 20000000,
+   "months": 48,
+   "requires": [
+    "metal_h2a"
+   ],
+   "desc": "グリーン鋼の需要が全面に広がる。",
+   "noLab": true
+  },
+  "metal_rare": {
+   "name": "レアメタル・リチウムの精製技術",
+   "icon": "💎",
+   "cost": 8000000,
+   "months": 36,
+   "desc": "レアメタル精製工場を開けるようになる。",
+   "noLab": true
+  }
+ },
  "segments": {
   "segments": {
    "oil": {

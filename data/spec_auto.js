@@ -376,7 +376,21 @@ GAME_DATA.specs.auto.overlay = {
    "basePrice": 84470.0,
    "volatility": 0.03,
    "marketDepth": 850,
-   "color": "#c05080"
+   "color": "#c05080",
+   "depthByResearch": [
+    {
+     "research": "auto_l1",
+     "mul": 0.35
+    },
+    {
+     "research": "auto_l2",
+     "mul": 0.7
+    },
+    {
+     "research": "auto_l3",
+     "mul": 1.0
+    }
+   ]
   },
   "adEv": {
    "name": "自動運転EV",
@@ -390,45 +404,55 @@ GAME_DATA.specs.auto.overlay = {
    "basePrice": 119770.0,
    "volatility": 0.03,
    "marketDepth": 765,
-   "color": "#40b0c0"
-  },
-  "steel": {
-   "tier": 3,
-   "marketDepth": 160000
-  },
-  "aluminum": {
-   "tier": 3,
-   "marketDepth": 48000
-  },
-  "car": {
-   "tier": 3,
-   "basePrice": 20120.0,
-   "marketDepth": 1680
-  },
-  "glass": {
-   "tier": 3,
-   "marketDepth": 36000
-  },
-  "plastic": {
-   "tier": 3,
-   "marketDepth": 20000
-  },
-  "semiconductor": {
-   "tier": 3,
-   "marketDepth": 10400
+   "color": "#40b0c0",
+   "depthByResearch": [
+    {
+     "research": "auto_l2",
+     "mul": 0.5
+    },
+    {
+     "research": "auto_l3",
+     "mul": 1.0
+    }
+   ]
   },
   "ev": {
    "tier": 3,
    "basePrice": 42740.0,
    "marketDepth": 1040
   },
+  "semiconductor": {
+   "tier": 3,
+   "marketDepth": 10400
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
+  },
   "lithium": {
    "tier": 3,
    "marketDepth": 2000
   },
+  "glass": {
+   "tier": 3,
+   "marketDepth": 36000
+  },
+  "car": {
+   "tier": 3,
+   "basePrice": 20120.0,
+   "marketDepth": 1680
+  },
   "copper": {
    "tier": 3,
    "marketDepth": 30000
+  },
+  "aluminum": {
+   "tier": 3,
+   "marketDepth": 48000
+  },
+  "steel": {
+   "tier": 3,
+   "marketDepth": 160000
   },
   "tire": {
    "tier": 3,
@@ -585,7 +609,8 @@ GAME_DATA.specs.auto.overlay = {
    },
    "opexPerUnit": 10187.6,
    "energyShare": 0.12,
-   "speed": 0.286
+   "speed": 0.286,
+   "research": "auto_l1"
   },
   "ev": {
    "name": "EV",
@@ -614,7 +639,8 @@ GAME_DATA.specs.auto.overlay = {
    },
    "opexPerUnit": 14397.0,
    "energyShare": 0.12,
-   "speed": 0.423
+   "speed": 0.423,
+   "research": "auto_l2"
   }
  },
  "plants": {
@@ -757,6 +783,38 @@ GAME_DATA.specs.auto.overlay = {
   "adHev",
   "adEv"
  ],
+ "research": {
+  "auto_l1": {
+   "name": "運転支援（レベル2）",
+   "icon": "🧭",
+   "cost": 3000000,
+   "months": 24,
+   "desc": "自動運転HEVが作れる。まだ需要は小さい（市場の約3割）。",
+   "noLab": true
+  },
+  "auto_l2": {
+   "name": "条件付き自動運転（レベル3）",
+   "icon": "🛰️",
+   "cost": 8000000,
+   "months": 36,
+   "requires": [
+    "auto_l1"
+   ],
+   "desc": "自動運転EVが作れる。自動運転の需要が広がる（HEVは約7割、EVは約5割）。",
+   "noLab": true
+  },
+  "auto_l3": {
+   "name": "完全自動運転（レベル4）",
+   "icon": "🤖",
+   "cost": 20000000,
+   "months": 48,
+   "requires": [
+    "auto_l2"
+   ],
+   "desc": "自動運転の需要が全面に広がる（市場の全部）。",
+   "noLab": true
+  }
+ },
  "segments": {
   "segments": {
    "oil": {

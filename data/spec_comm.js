@@ -243,7 +243,21 @@ GAME_DATA.specs.comm.overlay = {
    "basePrice": 14000,
    "volatility": 0.04,
    "marketDepth": 1292,
-   "color": "#6080c0"
+   "color": "#6080c0",
+   "depthByResearch": [
+    {
+     "research": "comm_4g",
+     "mul": 0.4
+    },
+    {
+     "research": "comm_5g",
+     "mul": 0.8
+    },
+    {
+     "research": "comm_6g",
+     "mul": 1.0
+    }
+   ]
   },
   "netService": {
    "name": "通信網の運用",
@@ -257,23 +271,37 @@ GAME_DATA.specs.comm.overlay = {
    "basePrice": 53760.0,
    "volatility": 0.03,
    "marketDepth": 1020,
-   "color": "#8070d0"
-  },
-  "plastic": {
-   "tier": 3,
-   "marketDepth": 20000
+   "color": "#8070d0",
+   "depthByResearch": [
+    {
+     "research": "comm_4g",
+     "mul": 0.5
+    },
+    {
+     "research": "comm_5g",
+     "mul": 0.8
+    },
+    {
+     "research": "comm_6g",
+     "mul": 1.0
+    }
+   ]
   },
   "semiconductor": {
    "tier": 3,
    "marketDepth": 10400
   },
-  "copper": {
-   "tier": 3,
-   "marketDepth": 30000
-  },
   "silica": {
    "tier": 3,
    "marketDepth": 20000000
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
+  },
+  "copper": {
+   "tier": 3,
+   "marketDepth": 30000
   }
  },
  "recipes": {
@@ -466,6 +494,27 @@ GAME_DATA.specs.comm.overlay = {
   "baseStation",
   "netService"
  ],
+ "research": {
+  "comm_5g": {
+   "name": "5G（第5世代）",
+   "icon": "📶",
+   "cost": 6000000,
+   "months": 36,
+   "desc": "基地局・通信網の新世代。通信事業者の発注が増え、基地局と通信サービスの需要が広がる。",
+   "noLab": true
+  },
+  "comm_6g": {
+   "name": "6G（第6世代）",
+   "icon": "📡",
+   "cost": 20000000,
+   "months": 48,
+   "requires": [
+    "comm_5g"
+   ],
+   "desc": "さらに新しい世代。基地局と通信サービスの需要が全面に広がる。",
+   "noLab": true
+  }
+ },
  "segments": {
   "segments": {
    "oil": {

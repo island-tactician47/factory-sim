@@ -52,6 +52,7 @@
 <script src="../data/spec_auto.js"></script>
 <script src="../data/spec_chem.js"></script>
 <script src="../data/spec_comm.js"></script>
+<script src="../data/spec_grand.js"></script>
 <script src="../data/spec_heavy.js"></script>
 <script src="../data/spec_metal.js"></script>
 <script src="../data/spec_pharma.js"></script>
@@ -218,8 +219,10 @@ function render(s) {
     <div class="sub">会社全体の直近12か月の利益が、段の額に届くたびに1枚ふえる（これまでに${earned}枚。減らない）。いまの利益 <b>${M(p12)}</b>${next ? `／次は <b>${M(next)}</b>` : '／これで最後'}。</div>
     <div class="sub" style="margin-top:4px">ノードを開く条件は二つ：<b>選択権</b>（その工場を回すぶんの素材が、輸入なしで余っている）と<b>解放権</b>（利益で貯まる）。</div>`);
   const view = UI.tab('res-view', 'tree');
-  UI.html('view', UI.chips('res-view', [{ id: 'tree', label: '🌳 技術ツリー' }, { id: 'list', label: '📋 一覧' }], view) + (view === 'tree' ? '<div class="row" style="margin:4px 0"><span class="sub">図の大きさ</span>' + UI.chips('res-zoom', [{ id: '0.38', label: '小' }, { id: '0.55', label: '中' }, { id: '0.8', label: '大' }], UI.tab('res-zoom', '0.55')) + '</div>' : ''));
+  UI.html('view', UI.chips('res-view', [{ id: 'tree', label: '🌳 技術ツリー' }, { id: 'list', label: '📋 一覧' }, ...(Object.keys(G.research || {}).length ? [{ id: 'res', label: '🔬 研究' }] : []), ...(G.pipeline ? [{ id: 'pipe', label: '🧪 創薬' }] : [])], view) + (view === 'tree' ? '<div class="row" style="margin:4px 0"><span class="sub">図の大きさ</span>' + UI.chips('res-zoom', [{ id: '0.38', label: '小' }, { id: '0.55', label: '中' }, { id: '0.8', label: '大' }], UI.tab('res-zoom', '0.55')) + '</div>' : ''));
   const all = Object.keys(E.treeNodes()), ids = all.filter(id => E.nodeVisible(s, id)), hidden = all.length - ids.length;
+  if (view === 'pipe' && G.pipeline) { UI.html('tree', pipeList(s)); UI.html('foot', '新薬の候補は、半年ごとにランダムにできる（最大4件）。同時に3件まで走らせられる。各段階で成否が決まり、失敗するとその段階までの研究費は無駄になる。承認された薬は、特許の間、その剤形の需要を広げる。特許が切れると、ジェネリックが参入して広がりは縮む。'); return; }
+  if (view === 'res' && Object.keys(G.research || {}).length) { UI.html('tree', researchList(s)); UI.html('foot', '研究は同時に' + E.researchSlots() + '件まで。月ごとに研究費を払い、完了すると、新しいレシピが作れるようになったり、需要が広がったりする。資金が足りない月は止まる。'); return; }
   if (view === 'tree') {
     if (!selId || !ids.includes(selId)) selId = ids.find(id => E.nodeState(s, id).canUnlock) || ids.find(id => E.nodeState(s, id).selectable) || ids.find(id => !E.nodeUnlocked(s, id)) || ids[0];
     const d = E.nodeDef(selId), st = E.nodeState(s, selId);
@@ -259,6 +262,36 @@ ${lines || '（なし）'}
   if (!confirm(msg)) return;
   UI.act(s2 => E.chooseSpec(s2, k));
 }
+// 研究（特化の研究。企画案：半導体の世代・製薬のパイプライン・自動運転・通信の世代・重工の認証など）
+function researchList(s) {
+  const R = G.research || {}, slots = E.researchSlots(), nAct = E.researchActives(s).length;
+  const head = slots > 1 ? `<div class="card"><div class="row"><h3>🔬 研究（同時進行）</h3><b class="num">進行中 ${nAct}/${slots}</b></div><div class="sub">研究は、同時に${slots}件まで進められる。</div></div>` : '';
+  return head + Object.keys(R).map(id => {
+    const act = E.researchActiveOf(s, id), d = R[id], done = E.researchDone(s, id), isAct = !!act, chk = !done && !isAct ? E.canResearch(s, id) : null;
+    const pct = isAct ? Math.min(100, act.months / d.months * 100) : 0;
+    return `<div class="card node ${done ? 'u' : isAct || (chk && chk.ok) ? 'c' : 'l'}" style="margin-top:8px"><div class="row"><h3>${d.icon || '🔬'} ${d.name}</h3>${done ? '<span class="badge u">完了</span>' : isAct ? `<span class="badge c">${act.paused ? '資金不足で停止' : '研究中'}</span>` : chk.ok ? '<span class="badge c">始められる</span>' : '<span class="badge">まだ</span>'}</div>
+      <div class="sub">${d.desc || ''}</div>
+      <div class="sub">期間 ${d.months}か月／月 ${M(E.researchMonthly(s, id, 1))}（合計およそ ${M(E.researchMonthly(s, id, 1) * d.months)}）</div>
+      ${isAct ? `<div class="bar"><i style="width:${pct.toFixed(0)}%"></i></div><div class="sub">進み ${act.months.toFixed(1)} / ${d.months}か月</div><div class="btns" style="margin-top:6px"><button class="btn small" onclick="cancelRes('${id}')">中止する（進んだ分は失われる）</button></div>`
+        : !done && chk.ok ? `<div class="btns" style="margin-top:6px"><button class="btn small" onclick="startRes('${id}')">この研究を始める</button></div>`
+        : !done ? `<div class="sub warn" style="margin-top:4px">${chk.msg}</div>` : ''}</div>`;
+  }).join('');
+}
+// 創薬（製薬特化。新薬の候補→基礎→前臨床→臨床1〜3→承認。各段階で成否）
+function pipeList(s) {
+  const c = G.pipeline, rd = s.rd || { cands: [], proj: [], drugs: [] }, N = c.stages.length;
+  const pAll = p => p.reduce((a, b) => a * b, 1), tot = (cand) => c.stages.reduce((a, st) => a + st.cost * (cand.costMul || 1), 0) * E.priceIndex(s);
+  const drugs = rd.drugs.map(d => { const age = (s.day - d.day) / 360, on = age < d.patent; return `<div class="card node u" style="margin-top:8px"><div class="row"><h3>💊 ${d.name}</h3><span class="badge ${on ? 'u' : ''}">${on ? '特許あり 残り' + (d.patent - age).toFixed(1) + '年' : '特許切れ（ジェネリック参入）'}</span></div><div class="sub">${c.forms[d.form].name}／${G.resources[d.item].name}の需要 +${(d.size * (on ? 1 : c.afterPatent) * 100).toFixed(0)}%</div></div>`; }).join('');
+  const proj = rd.proj.map(pr => { const st = c.stages[pr.stage], pct = Math.min(100, pr.months / st.months * 100); return `<div class="card node c" style="margin-top:8px"><div class="row"><h3>💊 ${pr.cand.name}</h3><span class="badge c">${pr.paused ? '資金不足で停止' : st.name}</span></div><div class="sub">${c.forms[pr.cand.form].name}／段階 ${pr.stage + 1}/${N}：${st.name}（この段階の成功率 ${(pr.cand.p[pr.stage] * 100).toFixed(0)}%）／月 ${M(E.pipeStageMonthly(s, pr.cand, pr.stage))}</div><div class="bar"><i style="width:${pct.toFixed(0)}%"></i></div><div class="sub">${pr.months}/${st.months}か月</div><div class="btns" style="margin-top:6px"><button class="btn small" onclick="cancelPipe(${pr.cand.id})">中止する</button></div></div>`; }).join('');
+  const cands = rd.cands.map(cd => `<div class="card node l" style="margin-top:8px"><div class="row"><h3>🧬 ${cd.name}</h3><span class="badge">候補</span></div><div class="sub">${c.forms[cd.form].name}／需要の広がり +${(cd.size * 100).toFixed(0)}%／特許 ${cd.patent}年／承認までの成功率 約${(pAll(cd.p) * 100).toFixed(0)}%</div><div class="sub">段階ごとの成功率：${cd.p.map((p, i) => c.stages[i].name + ' ' + (p * 100).toFixed(0) + '%').join(' → ')}</div><div class="sub">全部通ったときの研究費の合計：およそ ${M(tot(cd))}（失敗した段階までで済む）</div><div class="btns" style="margin-top:6px">${rd.proj.length < c.maxParallel ? `<button class="btn small" onclick="startPipe(${cd.id})">開発を始める</button>` : '<span class="sub warn">同時に走らせられるのは' + c.maxParallel + '件まで</span>'} <button class="btn small" onclick="dropCand(${cd.id})">見送る</button></div></div>`).join('');
+  return `<div class="card"><div class="row"><h3>🧪 創薬のパイプライン</h3><b class="num">開発中 ${rd.proj.length}/${c.maxParallel}</b></div><div class="sub">承認 ${rd.drugs.length}件。候補 ${rd.cands.length}件。</div></div>` +
+    (proj ? '<h3 style="margin-top:12px">開発中</h3>' + proj : '') + (cands ? '<h3 style="margin-top:12px">候補</h3>' + cands : '<div class="sub" style="margin-top:8px">新しい候補を待っている（半年ごと）。</div>') + (drugs ? '<h3 style="margin-top:12px">承認された薬</h3>' + drugs : '');
+}
+function startPipe(id) { UI.act(s => E.startPipeline(s, id)); }
+function dropCand(id) { UI.act(s => E.dropCandidate(s, id)); }
+function cancelPipe(id) { if (!confirm('開発を中止します。ここまでの研究費は戻りません。よろしいですか？')) return; UI.act(s => E.cancelPipeline(s, id)); }
+function startRes(id) { UI.act(s => E.startResearch(s, id)); }
+function cancelRes(id) { if (!confirm('研究を中止します。進んだ分は失われ、払った研究費は戻りません。よろしいですか？')) return; UI.act(s => E.cancelResearch(s, id)); }
 function pick(id) { const d = E.nodeDef(id); if (!confirm(`「${d.name}」を開きます（解放権${d.tickets}枚を使う）。よろしいですか？`)) return; UI.act(s => E.selectNode(s, id)); }
 UI.boot({ page: 'research', render });
 // 確認用：?focustest=1（ノードをタップ→背景をタップ、の2段階で、薄いノードの数を調べて #focustest に出す。tools/focus_test.py が使う）

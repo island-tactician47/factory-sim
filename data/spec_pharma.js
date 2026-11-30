@@ -290,13 +290,13 @@ GAME_DATA.specs.pharma.overlay = {
    "color": "#d9a0c9",
    "lot": 200
   },
-  "plastic": {
-   "tier": 3,
-   "marketDepth": 20000
-  },
   "glass": {
    "tier": 3,
    "marketDepth": 36000
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
   }
  },
  "recipes": {
@@ -502,6 +502,7 @@ GAME_DATA.specs.pharma.overlay = {
   "biologic",
   "fineChem"
  ],
+ "research": {},
  "segments": {
   "segments": {
    "oil": {
@@ -657,5 +658,105 @@ GAME_DATA.specs.pharma.overlay = {
    "count": 3,
    "label": "ブロックバスター（年商3億ドル以上の薬）を累計3個"
   }
+ },
+ "pipeline": {
+  "forms": {
+   "tablet": {
+    "name": "低分子（錠剤・カプセル）",
+    "item": "tablet",
+    "weight": 4,
+    "size": [
+     0.3,
+     0.6
+    ],
+    "costMul": 1.0,
+    "suffix": "錠"
+   },
+   "inhaler": {
+    "name": "吸入剤",
+    "item": "inhaler",
+    "weight": 2,
+    "size": [
+     0.4,
+     0.8
+    ],
+    "costMul": 1.3,
+    "suffix": "吸入"
+   },
+   "injectable": {
+    "name": "注射剤（低分子）",
+    "item": "injectable",
+    "weight": 2,
+    "size": [
+     0.5,
+     1.0
+    ],
+    "costMul": 1.5,
+    "suffix": "注"
+   },
+   "biologic": {
+    "name": "バイオ医薬（抗体）",
+    "item": "biologic",
+    "weight": 1.5,
+    "size": [
+     0.8,
+     1.6
+    ],
+    "costMul": 2.5,
+    "suffix": "抗体"
+   }
+  },
+  "stages": [
+   {
+    "id": "basic",
+    "name": "基礎研究",
+    "months": 12,
+    "cost": 500000,
+    "p": 0.8
+   },
+   {
+    "id": "preclin",
+    "name": "前臨床",
+    "months": 12,
+    "cost": 1000000,
+    "p": 0.7
+   },
+   {
+    "id": "ph1",
+    "name": "臨床第1相",
+    "months": 12,
+    "cost": 2000000,
+    "p": 0.7
+   },
+   {
+    "id": "ph2",
+    "name": "臨床第2相",
+    "months": 18,
+    "cost": 4000000,
+    "p": 0.5
+   },
+   {
+    "id": "ph3",
+    "name": "臨床第3相",
+    "months": 24,
+    "cost": 8000000,
+    "p": 0.6
+   },
+   {
+    "id": "review",
+    "name": "承認審査",
+    "months": 12,
+    "cost": 1000000,
+    "p": 0.85
+   }
+  ],
+  "maxParallel": 3,
+  "maxCands": 4,
+  "candEvery": 6,
+  "patent": [
+   8,
+   15
+  ],
+  "afterPatent": 0.2
  }
 };

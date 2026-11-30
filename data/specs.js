@@ -9,6 +9,8 @@ window.GAME_DATA = window.GAME_DATA || {};
 GAME_DATA.specs = {
   // 特化モードの最初の状態（特化前のツリー data/tree_pre.js）。選べる特化ではない（hidden）。キー工場を選ぶと、Engine.chooseSpec で特化のツリーに替わる。overlay は data/spec_pre.js
   pre:    { name: '特化モード', icon: '🧭', ready: true, hidden: true, line: '共通の根（精製所・窯業・鉱山）から始めて、キー工場を選ぶと、その特化が決まる。', confirm: [] },
+  // 大統合モード：7特化をすべてクリアすると遊べる（Engine.grandUnlocked）。overlay は data/spec_grand.js（tools/make_grand_spec.py が作る）。選ぶ入口はランチャーの専用カード（特化の一覧には出ない）。
+  grand:  { name: '大統合', icon: '🌐', ready: true, hidden: true, grand: true, line: '7つの特化を1社にまとめる。化学・金属・半導体・製薬・自動車・重工・通信のすべてを、社内で回す。', confirm: [] },
   chem:   { name: '化学深特化', icon: '⚗️', ready: false, entry: { label: '化学・精密化学・火薬・洗剤・衣料・タイヤ', nodes: ['chem', 'fine', 'explo', 'detergent', 'clothing', 'tire'], min: 3 }, line: '上流の供給役。エチレン・芳香族・C1から、誘導品・半導体材料・電池材料まで。',
             confirm: ['精製所の次が、エチレン・芳香族・C1のプラントになる。', '金属・半導体・製薬・自動車・重工・通信の工場は、新しく建てられなくなる（すでにある工場は動き続ける）。', '鉄鉱石・金属・半導体などは、市場から買う形になる。', '一度選ぶと、後戻りできない。']},
   metal:  { name: '金属深特化', icon: '🔩', ready: false, entry: { label: '製鋼・アルミ・非鉄・電線・建材', nodes: ['steel', 'aluminum', 'copper', 'wire', 'buildmat'], min: 3 }, line: '上流の供給役。電炉・水素還元・アルミ・レアメタル・リサイクル。',

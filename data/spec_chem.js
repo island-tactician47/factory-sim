@@ -268,7 +268,8 @@ GAME_DATA.specs.chem.overlay = {
      "etchGas",
      "specialGas",
      "fluorite"
-    ]
+    ],
+    "research": "chem_ultra1"
    },
    "bmat": {
     "x": 1340,
@@ -294,7 +295,8 @@ GAME_DATA.specs.chem.overlay = {
      "anode",
      "electrolyte",
      "lithium"
-    ]
+    ],
+    "research": "chem_batt1"
    },
    "cfiber": {
     "x": 620,
@@ -314,7 +316,8 @@ GAME_DATA.specs.chem.overlay = {
     ],
     "resources": [
      "carbonFiber"
-    ]
+    ],
+    "research": "chem_cf"
    },
    "active": {
     "x": 900,
@@ -578,7 +581,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 4200,
    "volatility": 0.05,
    "marketDepth": 1190,
-   "color": "#e06a6a"
+   "color": "#e06a6a",
+   "depthByResearch": [
+    {
+     "research": "chem_ultra1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_ultra2",
+     "mul": 1.0
+    }
+   ]
   },
   "hpChem": {
    "name": "高純度薬品",
@@ -592,7 +605,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 2910.0,
    "volatility": 0.04,
    "marketDepth": 1530,
-   "color": "#6ac9e0"
+   "color": "#6ac9e0",
+   "depthByResearch": [
+    {
+     "research": "chem_ultra1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_ultra2",
+     "mul": 1.0
+    }
+   ]
   },
   "cmp": {
    "name": "CMPスラリー",
@@ -606,7 +629,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 3000,
    "volatility": 0.04,
    "marketDepth": 1360,
-   "color": "#7ae0b0"
+   "color": "#7ae0b0",
+   "depthByResearch": [
+    {
+     "research": "chem_ultra1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_ultra2",
+     "mul": 1.0
+    }
+   ]
   },
   "etchGas": {
    "name": "エッチングガス",
@@ -620,7 +653,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 6500,
    "volatility": 0.05,
    "marketDepth": 680,
-   "color": "#e0d06a"
+   "color": "#e0d06a",
+   "depthByResearch": [
+    {
+     "research": "chem_ultra1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_ultra2",
+     "mul": 1.0
+    }
+   ]
   },
   "specialGas": {
    "name": "特殊ガス",
@@ -634,7 +677,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 5200,
    "volatility": 0.05,
    "marketDepth": 680,
-   "color": "#c0e06a"
+   "color": "#c0e06a",
+   "depthByResearch": [
+    {
+     "research": "chem_ultra1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_ultra2",
+     "mul": 1.0
+    }
+   ]
   },
   "cathode": {
    "name": "正極材",
@@ -648,7 +701,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 5450.0,
    "volatility": 0.05,
    "marketDepth": 1352,
-   "color": "#e0b43c"
+   "color": "#e0b43c",
+   "depthByResearch": [
+    {
+     "research": "chem_batt1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_batt2",
+     "mul": 1.0
+    }
+   ]
   },
   "anode": {
    "name": "負極材",
@@ -662,7 +725,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 3400,
    "volatility": 0.045,
    "marketDepth": 2167,
-   "color": "#a0a0a8"
+   "color": "#a0a0a8",
+   "depthByResearch": [
+    {
+     "research": "chem_batt1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_batt2",
+     "mul": 1.0
+    }
+   ]
   },
   "electrolyte": {
    "name": "電解液",
@@ -676,7 +749,17 @@ GAME_DATA.specs.chem.overlay = {
    "basePrice": 7170.0,
    "volatility": 0.045,
    "marketDepth": 1028,
-   "color": "#9ad0e0"
+   "color": "#9ad0e0",
+   "depthByResearch": [
+    {
+     "research": "chem_batt1",
+     "mul": 0.5
+    },
+    {
+     "research": "chem_batt2",
+     "mul": 1.0
+    }
+   ]
   },
   "carbonFiber": {
    "name": "炭素繊維",
@@ -1442,6 +1525,54 @@ GAME_DATA.specs.chem.overlay = {
   "agrochem",
   "fluorite"
  ],
+ "research": {
+  "chem_ultra1": {
+   "name": "超高純度化技術",
+   "icon": "🔬",
+   "cost": 4000000,
+   "months": 30,
+   "desc": "フッ素・特殊ガスの工場を開けるようになる。半導体向けの薬品・ガスの需要が半分まで広がる。",
+   "noLab": true
+  },
+  "chem_ultra2": {
+   "name": "半導体グレードの量産",
+   "icon": "💠",
+   "cost": 14000000,
+   "months": 48,
+   "requires": [
+    "chem_ultra1"
+   ],
+   "desc": "半導体向けの薬品・ガスの需要が全面に広がる。",
+   "noLab": true
+  },
+  "chem_batt1": {
+   "name": "電池材料の開発",
+   "icon": "🔋",
+   "cost": 6000000,
+   "months": 36,
+   "desc": "電池材料の工場を開けるようになる。電池材料の需要は半分まで。",
+   "noLab": true
+  },
+  "chem_batt2": {
+   "name": "車載電池の量産",
+   "icon": "🚙",
+   "cost": 18000000,
+   "months": 48,
+   "requires": [
+    "chem_batt1"
+   ],
+   "desc": "電池材料の需要が全面に広がる。",
+   "noLab": true
+  },
+  "chem_cf": {
+   "name": "炭素繊維の量産技術",
+   "icon": "🧵",
+   "cost": 8000000,
+   "months": 36,
+   "desc": "炭素繊維の工場を開けるようになる。",
+   "noLab": true
+  }
+ },
  "segments": {
   "segments": {
    "oil": {

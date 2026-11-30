@@ -86,10 +86,12 @@ GAME_DATA.specs.semi.overlay = {
      "fab1"
     ],
     "recipes": [
-     "memory1"
+     "chipG1",
+     "chipG2"
     ],
     "resources": [
-     "memory1",
+     "chipG1",
+     "chipG2",
      "fineChem"
     ],
     "tickets": 1
@@ -107,12 +109,15 @@ GAME_DATA.specs.semi.overlay = {
      "fab2"
     ],
     "recipes": [
-     "logic2"
+     "chipG3",
+     "chipG4"
     ],
     "resources": [
-     "logic2"
+     "chipG3",
+     "chipG4"
     ],
-    "tickets": 2
+    "tickets": 2,
+    "research": "semi_g3c"
    },
    "back": {
     "x": 1833,
@@ -148,12 +153,15 @@ GAME_DATA.specs.semi.overlay = {
      "fab3"
     ],
     "recipes": [
-     "logic3"
+     "chipG5",
+     "chipG6"
     ],
     "resources": [
-     "logic3"
+     "chipG5",
+     "chipG6"
     ],
-    "tickets": 2
+    "tickets": 2,
+    "research": "semi_g5c"
    },
    "sc": {
     "x": 1650,
@@ -220,8 +228,8 @@ GAME_DATA.specs.semi.overlay = {
    "marketDepth": 2040,
    "color": "#b0b8c0"
   },
-  "memory1": {
-   "name": "第1世代メモリ",
+  "chipG1": {
+   "name": "第1世代チップ（1μm級）",
    "unit": "t",
    "kind": "material",
    "tier": 3,
@@ -234,8 +242,8 @@ GAME_DATA.specs.semi.overlay = {
    "marketDepth": 1530,
    "color": "#7a7a90"
   },
-  "logic2": {
-   "name": "第2世代ロジック",
+  "chipG2": {
+   "name": "第2世代チップ（サブミクロン）",
    "unit": "t",
    "kind": "material",
    "tier": 3,
@@ -243,13 +251,27 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 23600.0,
+   "basePrice": 21570.0,
+   "volatility": 0.05,
+   "marketDepth": 1360,
+   "color": "#707096"
+  },
+  "chipG3": {
+   "name": "第3世代チップ（130〜45nm）",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 23570.0,
    "volatility": 0.05,
    "marketDepth": 1190,
    "color": "#6a6aa0"
   },
-  "logic3": {
-   "name": "第3世代ロジック",
+  "chipG4": {
+   "name": "第4世代チップ（32〜14nm）",
    "unit": "t",
    "kind": "material",
    "tier": 3,
@@ -257,10 +279,38 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 27630.0,
-   "volatility": 0.055,
-   "marketDepth": 850,
+   "basePrice": 25560.0,
+   "volatility": 0.05,
+   "marketDepth": 935,
+   "color": "#6464aa"
+  },
+  "chipG5": {
+   "name": "第5世代チップ（10〜3nm・EUV）",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 30000,
+   "volatility": 0.05,
+   "marketDepth": 765,
    "color": "#5a5ab0"
+  },
+  "chipG6": {
+   "name": "第6世代チップ（2nm以下・GAA）",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 42000,
+   "volatility": 0.05,
+   "marketDepth": 595,
+   "color": "#4c4cc0"
   },
   "chip": {
    "name": "パッケージ済みチップ",
@@ -271,7 +321,7 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 49450.0,
+   "basePrice": 51430.0,
    "volatility": 0.05,
    "marketDepth": 765,
    "color": "#404060"
@@ -285,7 +335,7 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 60588810.0,
+   "basePrice": 80329930.0,
    "volatility": 0.03,
    "marketDepth": 5,
    "color": "#303050"
@@ -347,71 +397,113 @@ GAME_DATA.specs.semi.overlay = {
    "energyShare": 0.12,
    "speed": 0.689
   },
-  "memory1": {
-   "name": "第1世代メモリ",
+  "chipG1": {
+   "name": "第1世代チップ",
    "inputs": {
     "wafer": 0.5,
     "fineChem": 0.1
    },
    "outputs": {
-    "memory1": 1
+    "chipG1": 1
    },
    "opexPerUnit": 2294.5,
    "energyShare": 0.12,
    "speed": 1.349
   },
-  "logic2": {
-   "name": "第2世代ロジック",
+  "chipG2": {
+   "name": "第2世代チップ",
    "inputs": {
-    "wafer": 0.6,
-    "fineChem": 0.15
+    "wafer": 0.55,
+    "fineChem": 0.12
    },
    "outputs": {
-    "logic2": 1
+    "chipG2": 1
    },
-   "opexPerUnit": 2600.0,
+   "opexPerUnit": 2528.2,
    "energyShare": 0.12,
-   "speed": 2.715
+   "speed": 1.224,
+   "research": "semi_g2c"
   },
-  "logic3": {
-   "name": "第3世代ロジック",
+  "chipG3": {
+   "name": "第3世代チップ",
+   "inputs": {
+    "wafer": 0.6,
+    "fineChem": 0.14
+   },
+   "outputs": {
+    "chipG3": 1
+   },
+   "opexPerUnit": 2600.2,
+   "energyShare": 0.12,
+   "speed": 2.718
+  },
+  "chipG4": {
+   "name": "第4世代チップ",
+   "inputs": {
+    "wafer": 0.65,
+    "fineChem": 0.16
+   },
+   "outputs": {
+    "chipG4": 1
+   },
+   "opexPerUnit": 2749.6,
+   "energyShare": 0.12,
+   "speed": 2.517,
+   "research": "semi_g4c"
+  },
+  "chipG5": {
+   "name": "第5世代チップ",
    "inputs": {
     "wafer": 0.7,
+    "fineChem": 0.18
+   },
+   "outputs": {
+    "chipG5": 1
+   },
+   "opexPerUnit": 4075.9,
+   "energyShare": 0.12,
+   "speed": 5.48
+  },
+  "chipG6": {
+   "name": "第6世代チップ",
+   "inputs": {
+    "wafer": 0.75,
     "fineChem": 0.2
    },
    "outputs": {
-    "logic3": 1
+    "chipG6": 1
    },
-   "opexPerUnit": 2620.9,
+   "opexPerUnit": 10439.3,
    "energyShare": 0.12,
-   "speed": 5.943
+   "speed": 3.898,
+   "research": "semi_g6c"
   },
   "chip": {
    "name": "パッケージ済みチップ",
    "inputs": {
-    "logic2": 0.5,
-    "memory1": 0.4
+    "chipG3": 0.5,
+    "chipG2": 0.4
    },
    "outputs": {
     "chip": 1
    },
-   "opexPerUnit": 5628.0,
+   "opexPerUnit": 5877.0,
    "energyShare": 0.12,
-   "speed": 0.992
+   "speed": 0.953
   },
   "supercomp": {
    "name": "スーパーコンピュータ",
    "inputs": {
-    "logic3": 300,
+    "chipG6": 300,
     "chip": 200,
-    "memory1": 300
+    "chipG5": 300
    },
    "outputs": {
     "supercomp": 1
    },
-   "opexPerUnit": 7002997.4,
+   "opexPerUnit": 9284723.0,
    "energyShare": 0.12,
-   "speed": 1.553
+   "speed": 1.171
   }
  },
  "plants": {
@@ -435,19 +527,22 @@ GAME_DATA.specs.semi.overlay = {
   },
   "fab1": {
    "recipes": [
-    "memory1"
+    "chipG1",
+    "chipG2"
    ],
    "throughput": 2.0
   },
   "fab2": {
    "recipes": [
-    "logic2"
+    "chipG3",
+    "chipG4"
    ],
    "throughput": 1.5
   },
   "fab3": {
    "recipes": [
-    "logic3"
+    "chipG5",
+    "chipG6"
    ],
    "throughput": 1.0
   },
@@ -518,13 +613,180 @@ GAME_DATA.specs.semi.overlay = {
   "silicon",
   "hpSilicon",
   "wafer",
-  "memory1",
-  "logic2",
-  "logic3",
+  "chipG1",
+  "chipG2",
+  "chipG3",
+  "chipG4",
+  "chipG5",
+  "chipG6",
   "chip",
   "supercomp",
   "fineChem"
  ],
+ "research": {
+  "semi_g2a": {
+   "name": "第2世代（サブミクロン）：基礎研究",
+   "icon": "🔬",
+   "cost": 1000000,
+   "months": 11,
+   "desc": "第2世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "noLab": true
+  },
+  "semi_g2b": {
+   "name": "第2世代（サブミクロン）：工程開発",
+   "icon": "⚙️",
+   "cost": 1800000,
+   "months": 14,
+   "desc": "第2世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g2a"
+   ],
+   "noLab": true
+  },
+  "semi_g2c": {
+   "name": "第2世代（サブミクロン）：量産立ち上げ",
+   "icon": "🏭",
+   "cost": 1200000,
+   "months": 11,
+   "desc": "第2世代チップが作れるようになる。",
+   "requires": [
+    "semi_g2b"
+   ],
+   "noLab": true
+  },
+  "semi_g3a": {
+   "name": "第3世代（130〜45nm）：基礎研究",
+   "icon": "🔬",
+   "cost": 2500000,
+   "months": 14,
+   "desc": "第3世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g2c"
+   ],
+   "noLab": true
+  },
+  "semi_g3b": {
+   "name": "第3世代（130〜45nm）：工程開発",
+   "icon": "⚙️",
+   "cost": 4500000,
+   "months": 19,
+   "desc": "第3世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g3a"
+   ],
+   "noLab": true
+  },
+  "semi_g3c": {
+   "name": "第3世代（130〜45nm）：量産立ち上げ",
+   "icon": "🏭",
+   "cost": 3000000,
+   "months": 15,
+   "desc": "第3世代チップが作れるようになる。",
+   "requires": [
+    "semi_g3b"
+   ],
+   "noLab": true
+  },
+  "semi_g4a": {
+   "name": "第4世代（32〜14nm）：基礎研究",
+   "icon": "🔬",
+   "cost": 6000000,
+   "months": 18,
+   "desc": "第4世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g3c"
+   ],
+   "noLab": true
+  },
+  "semi_g4b": {
+   "name": "第4世代（32〜14nm）：工程開発",
+   "icon": "⚙️",
+   "cost": 10800000,
+   "months": 24,
+   "desc": "第4世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g4a"
+   ],
+   "noLab": true
+  },
+  "semi_g4c": {
+   "name": "第4世代（32〜14nm）：量産立ち上げ",
+   "icon": "🏭",
+   "cost": 7200000,
+   "months": 18,
+   "desc": "第4世代チップが作れるようになる。",
+   "requires": [
+    "semi_g4b"
+   ],
+   "noLab": true
+  },
+  "semi_g5a": {
+   "name": "第5世代（10〜3nm（EUV））：基礎研究",
+   "icon": "🔬",
+   "cost": 13750000,
+   "months": 22,
+   "desc": "第5世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g4c"
+   ],
+   "noLab": true
+  },
+  "semi_g5b": {
+   "name": "第5世代（10〜3nm（EUV））：工程開発",
+   "icon": "⚙️",
+   "cost": 24750000,
+   "months": 29,
+   "desc": "第5世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g5a"
+   ],
+   "noLab": true
+  },
+  "semi_g5c": {
+   "name": "第5世代（10〜3nm（EUV））：量産立ち上げ",
+   "icon": "🏭",
+   "cost": 16500000,
+   "months": 21,
+   "desc": "第5世代チップが作れるようになる。",
+   "requires": [
+    "semi_g5b"
+   ],
+   "noLab": true
+  },
+  "semi_g6a": {
+   "name": "第6世代（2nm以下（GAA））：基礎研究",
+   "icon": "🔬",
+   "cost": 30000000,
+   "months": 25,
+   "desc": "第6世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g5c"
+   ],
+   "noLab": true
+  },
+  "semi_g6b": {
+   "name": "第6世代（2nm以下（GAA））：工程開発",
+   "icon": "⚙️",
+   "cost": 54000000,
+   "months": 34,
+   "desc": "第6世代の開発の途中。量産立ち上げまで終えると、チップが作れる。",
+   "requires": [
+    "semi_g6a"
+   ],
+   "noLab": true
+  },
+  "semi_g6c": {
+   "name": "第6世代（2nm以下（GAA））：量産立ち上げ",
+   "icon": "🏭",
+   "cost": 36000000,
+   "months": 25,
+   "desc": "第6世代チップが作れるようになる。",
+   "requires": [
+    "semi_g6b"
+   ],
+   "noLab": true
+  }
+ },
  "segments": {
   "segments": {
    "oil": {
@@ -560,9 +822,12 @@ GAME_DATA.specs.semi.overlay = {
    "hpSilicon": "mat",
    "wafer": "mat",
    "fineChem": "mat",
-   "memory1": "fab",
-   "logic2": "fab",
-   "logic3": "fab",
+   "chipG1": "fab",
+   "chipG2": "fab",
+   "chipG3": "fab",
+   "chipG4": "fab",
+   "chipG5": "fab",
+   "chipG6": "fab",
    "chip": "fab",
    "supercomp": "fab"
   },

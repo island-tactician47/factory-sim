@@ -62,7 +62,7 @@
 
     // 中身が変わったときだけ innerHTML を差し替える
     // ---- 共通部品：折りたたみ（開閉の状態は保存し、再描画しても保つ）と、本部のタブ ----
-    addRecord(g) { try { Engine.markSpecUnlocked(); } catch (e) {} try { const k = 'factorySim.records.v1', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(g); a.sort((x, y) => y.score - x.score); localStorage.setItem(k, JSON.stringify(a.slice(0, 30))); } catch (e) {} },
+    addRecord(g) { try { Engine.markSpecUnlocked(); if (g && g.spec) Engine.markSpecCleared(g.spec); } catch (e) {} try { const k = 'factorySim.records.v1', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(g); a.sort((x, y) => y.score - x.score); localStorage.setItem(k, JSON.stringify(a.slice(0, 30))); } catch (e) {} },
     // fold(key, 見出しHTML, 中身HTML, 既定で開くか)。key は英数字とハイフンだけ
     fold(key, summary, body, defOpen) {
       const open = key in foldState ? foldState[key] : !!defOpen;
