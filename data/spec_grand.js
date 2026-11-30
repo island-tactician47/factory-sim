@@ -6473,12 +6473,12 @@ GAME_DATA.specs.grand.overlay = {
    "from": 1990
   },
   "accident": {
-   "chance": 0.0015,
+   "chance": 0.001,
    "down": [
-    2,
-    4
+    1,
+    3
    ],
-   "repair": 0.06,
+   "repair": 0.04,
    "insured": 0.3,
    "premium": 6e-05
   }

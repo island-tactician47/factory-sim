@@ -484,15 +484,16 @@ GAME_DATA.specs.metal.overlay = {
   "rareMetal": {
    "tier": 3
   },
-  "copper": {
-   "tier": 3,
-   "basePrice": 710.0,
-   "marketDepth": 1500
+  "lithiumOre": {
+   "tier": 3
   },
   "coal": {
    "tier": 3
   },
-  "copperore": {
+  "ironore": {
+   "tier": 3
+  },
+  "bauxite": {
    "tier": 3
   },
   "aluminum": {
@@ -500,19 +501,18 @@ GAME_DATA.specs.metal.overlay = {
    "basePrice": 354.0,
    "marketDepth": 4159
   },
-  "ironore": {
-   "tier": 3
-  },
   "cable": {
    "tier": 3,
    "basePrice": 4060.0,
    "marketDepth": 3000
   },
-  "bauxite": {
+  "copperore": {
    "tier": 3
   },
-  "lithiumOre": {
-   "tier": 3
+  "copper": {
+   "tier": 3,
+   "basePrice": 710.0,
+   "marketDepth": 1500
   }
  },
  "recipes": {
@@ -1114,12 +1114,12 @@ GAME_DATA.specs.metal.overlay = {
    "from": 1990
   },
   "accident": {
-   "chance": 0.0012,
+   "chance": 0.0008,
    "down": [
-    2,
-    4
+    1,
+    3
    ],
-   "repair": 0.06,
+   "repair": 0.04,
    "insured": 0.3,
    "premium": 6e-05
   }
