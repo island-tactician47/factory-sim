@@ -212,7 +212,7 @@ GAME_DATA.specs.comm.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 12820.0,
+   "basePrice": 12940.0,
    "volatility": 0.03,
    "marketDepth": 2550,
    "color": "#4a90b0"
@@ -228,7 +228,7 @@ GAME_DATA.specs.comm.overlay = {
    "storage": "bulk",
    "basePrice": 6500,
    "volatility": 0.045,
-   "marketDepth": 1190,
+   "marketDepth": 1256,
    "color": "#7ab0e0"
   },
   "baseStation": {
@@ -242,7 +242,7 @@ GAME_DATA.specs.comm.overlay = {
    "storage": "bulk",
    "basePrice": 14000,
    "volatility": 0.04,
-   "marketDepth": 850,
+   "marketDepth": 1292,
    "color": "#6080c0"
   },
   "netService": {
@@ -254,7 +254,7 @@ GAME_DATA.specs.comm.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 53460.0,
+   "basePrice": 53760.0,
    "volatility": 0.03,
    "marketDepth": 1020,
    "color": "#8070d0"
@@ -267,13 +267,13 @@ GAME_DATA.specs.comm.overlay = {
    "tier": 3,
    "marketDepth": 20000000
   },
-  "plastic": {
-   "tier": 3,
-   "marketDepth": 20000
-  },
   "copper": {
    "tier": 3,
    "marketDepth": 30000
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
   }
  },
  "recipes": {
@@ -285,9 +285,9 @@ GAME_DATA.specs.comm.overlay = {
    "outputs": {
     "silicaGlass": 1
    },
-   "opexPerUnit": 436.9,
+   "opexPerUnit": 436.3,
    "energyShare": 0.12,
-   "speed": 0.556
+   "speed": 0.674
   },
   "preform": {
    "name": "プリフォーム",
@@ -297,9 +297,9 @@ GAME_DATA.specs.comm.overlay = {
    "outputs": {
     "preform": 1
    },
-   "opexPerUnit": 232.1,
+   "opexPerUnit": 216.9,
    "energyShare": 0.12,
-   "speed": 0.791
+   "speed": 1.952
   },
   "opticFiber": {
    "name": "光ファイバー",
@@ -309,9 +309,9 @@ GAME_DATA.specs.comm.overlay = {
    "outputs": {
     "opticFiber": 1
    },
-   "opexPerUnit": 600.6,
+   "opexPerUnit": 568.8,
    "energyShare": 0.12,
-   "speed": 0.238
+   "speed": 0.879
   },
   "opticCable": {
    "name": "光ケーブル",
@@ -323,9 +323,9 @@ GAME_DATA.specs.comm.overlay = {
    "outputs": {
     "opticCable": 1
    },
-   "opexPerUnit": 1594.6,
+   "opexPerUnit": 1564.7,
    "energyShare": 0.12,
-   "speed": 0.081
+   "speed": 0.495
   },
   "opticParts": {
    "name": "光部品",
@@ -336,9 +336,9 @@ GAME_DATA.specs.comm.overlay = {
    "outputs": {
     "opticParts": 1
    },
-   "opexPerUnit": 3457.4,
+   "opexPerUnit": 3125.6,
    "energyShare": 0.12,
-   "speed": 0.946
+   "speed": 7.442
   },
   "baseStation": {
    "name": "基地局",
@@ -351,9 +351,9 @@ GAME_DATA.specs.comm.overlay = {
    "outputs": {
     "baseStation": 1
    },
-   "opexPerUnit": 5634.1,
+   "opexPerUnit": 4863.5,
    "energyShare": 0.12,
-   "speed": 1.209
+   "speed": 12.76
   },
   "netService": {
    "name": "通信網の運用",
@@ -364,9 +364,9 @@ GAME_DATA.specs.comm.overlay = {
    "outputs": {
     "netService": 1
    },
-   "opexPerUnit": 6527.1,
+   "opexPerUnit": 5148.2,
    "energyShare": 0.12,
-   "speed": 0.849
+   "speed": 8.65
   }
  },
  "plants": {
@@ -422,38 +422,38 @@ GAME_DATA.specs.comm.overlay = {
   },
   "preformFactory": {
    "retired": false,
-   "cost": 3500000,
-   "fixedPerMonth": 14000,
-   "tier": 3
-  },
-  "fiberFactory": {
-   "retired": false,
-   "cost": 4000000,
-   "fixedPerMonth": 16000,
-   "tier": 3
-  },
-  "opticalCableFactory": {
-   "retired": false,
-   "cost": 3000000,
-   "fixedPerMonth": 12000,
-   "tier": 3
-  },
-  "opticalPartsFactory": {
-   "retired": false,
    "cost": 7000000,
    "fixedPerMonth": 28000,
    "tier": 3
   },
+  "fiberFactory": {
+   "retired": false,
+   "cost": 12000000,
+   "fixedPerMonth": 48000,
+   "tier": 3
+  },
+  "opticalCableFactory": {
+   "retired": false,
+   "cost": 15000000,
+   "fixedPerMonth": 60000,
+   "tier": 3
+  },
+  "opticalPartsFactory": {
+   "retired": false,
+   "cost": 42000000,
+   "fixedPerMonth": 168000,
+   "tier": 3
+  },
   "baseStationFactory": {
    "retired": false,
-   "cost": 10000000,
-   "fixedPerMonth": 40000,
+   "cost": 80000000,
+   "fixedPerMonth": 320000,
    "tier": 3
   },
   "networkOpsCenter": {
    "retired": false,
-   "cost": 18000000,
-   "fixedPerMonth": 72000,
+   "cost": 144000000,
+   "fixedPerMonth": 576000,
    "tier": 3
   }
  },

@@ -229,7 +229,7 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 19500.0,
+   "basePrice": 19570.0,
    "volatility": 0.05,
    "marketDepth": 1530,
    "color": "#7a7a90"
@@ -243,7 +243,7 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 23490.0,
+   "basePrice": 23600.0,
    "volatility": 0.05,
    "marketDepth": 1190,
    "color": "#6a6aa0"
@@ -257,7 +257,7 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 27490.0,
+   "basePrice": 27630.0,
    "volatility": 0.055,
    "marketDepth": 850,
    "color": "#5a5ab0"
@@ -271,7 +271,7 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 49240.0,
+   "basePrice": 49450.0,
    "volatility": 0.05,
    "marketDepth": 765,
    "color": "#404060"
@@ -285,7 +285,7 @@ GAME_DATA.specs.semi.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 60324280.0,
+   "basePrice": 60588810.0,
    "volatility": 0.03,
    "marketDepth": 5,
    "color": "#303050"
@@ -331,9 +331,9 @@ GAME_DATA.specs.semi.overlay = {
    "outputs": {
     "hpSilicon": 1
    },
-   "opexPerUnit": 746.1,
+   "opexPerUnit": 734.3,
    "energyShare": 0.12,
-   "speed": 0.384
+   "speed": 0.771
   },
   "wafer": {
    "name": "ウエハ",
@@ -343,9 +343,9 @@ GAME_DATA.specs.semi.overlay = {
    "outputs": {
     "wafer": 1
    },
-   "opexPerUnit": 1881.3,
+   "opexPerUnit": 1837.0,
    "energyShare": 0.12,
-   "speed": 0.229
+   "speed": 0.689
   },
   "memory1": {
    "name": "第1世代メモリ",
@@ -356,9 +356,9 @@ GAME_DATA.specs.semi.overlay = {
    "outputs": {
     "memory1": 1
    },
-   "opexPerUnit": 2386.7,
+   "opexPerUnit": 2294.5,
    "energyShare": 0.12,
-   "speed": 0.448
+   "speed": 1.349
   },
   "logic2": {
    "name": "第2世代ロジック",
@@ -369,9 +369,9 @@ GAME_DATA.specs.semi.overlay = {
    "outputs": {
     "logic2": 1
    },
-   "opexPerUnit": 2819.4,
+   "opexPerUnit": 2600.0,
    "energyShare": 0.12,
-   "speed": 0.895
+   "speed": 2.715
   },
   "logic3": {
    "name": "第3世代ロジック",
@@ -382,9 +382,9 @@ GAME_DATA.specs.semi.overlay = {
    "outputs": {
     "logic3": 1
    },
-   "opexPerUnit": 3169.5,
+   "opexPerUnit": 2620.9,
    "energyShare": 0.12,
-   "speed": 1.927
+   "speed": 5.943
   },
   "chip": {
    "name": "パッケージ済みチップ",
@@ -395,9 +395,9 @@ GAME_DATA.specs.semi.overlay = {
    "outputs": {
     "chip": 1
    },
-   "opexPerUnit": 6016.8,
+   "opexPerUnit": 5628.0,
    "energyShare": 0.12,
-   "speed": 0.246
+   "speed": 0.992
   },
   "supercomp": {
    "name": "スーパーコンピュータ",
@@ -409,9 +409,9 @@ GAME_DATA.specs.semi.overlay = {
    "outputs": {
     "supercomp": 1
    },
-   "opexPerUnit": 6972419.8,
+   "opexPerUnit": 7002997.4,
    "energyShare": 0.12,
-   "speed": 0.78
+   "speed": 1.553
   }
  },
  "plants": {
@@ -473,44 +473,44 @@ GAME_DATA.specs.semi.overlay = {
   },
   "polysiliconFactory": {
    "retired": false,
-   "cost": 4000000,
-   "fixedPerMonth": 16000,
+   "cost": 8000000,
+   "fixedPerMonth": 32000,
    "tier": 3
   },
   "waferFactory": {
-   "retired": false,
-   "cost": 6000000,
-   "fixedPerMonth": 24000,
-   "tier": 3
-  },
-  "fab1": {
-   "retired": false,
-   "cost": 10000000,
-   "fixedPerMonth": 40000,
-   "tier": 3
-  },
-  "fab2": {
    "retired": false,
    "cost": 18000000,
    "fixedPerMonth": 72000,
    "tier": 3
   },
-  "fab3": {
+  "fab1": {
    "retired": false,
    "cost": 30000000,
    "fixedPerMonth": 120000,
    "tier": 3
   },
+  "fab2": {
+   "retired": false,
+   "cost": 54000000,
+   "fixedPerMonth": 216000,
+   "tier": 3
+  },
+  "fab3": {
+   "retired": false,
+   "cost": 90000000,
+   "fixedPerMonth": 360000,
+   "tier": 3
+  },
   "backendFactory": {
    "retired": false,
-   "cost": 12000000,
-   "fixedPerMonth": 48000,
+   "cost": 48000000,
+   "fixedPerMonth": 192000,
    "tier": 3
   },
   "supercomputerCenter": {
    "retired": false,
-   "cost": 80000000,
-   "fixedPerMonth": 320000,
+   "cost": 160000000,
+   "fixedPerMonth": 640000,
    "tier": 3
   }
  },

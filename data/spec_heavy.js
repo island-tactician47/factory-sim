@@ -370,24 +370,36 @@ GAME_DATA.specs.heavy.overlay = {
    "color": "#404048",
    "lot": 200
   },
-  "rocket": {
+  "aiDefense": {
    "tier": 3,
-   "basePrice": 2400000.0,
-   "marketDepth": 3
-  },
-  "weapon": {
-   "tier": 3,
-   "basePrice": 8250.0,
-   "marketDepth": 900
+   "basePrice": 120000000.0,
+   "marketDepth": 20
   },
   "semiconductor": {
    "tier": 3,
    "marketDepth": 10400
   },
-  "ship": {
+  "commGear": {
    "tier": 3,
-   "basePrice": 2778830.0,
-   "marketDepth": 2
+   "marketDepth": 18000
+  },
+  "ironore": {
+   "tier": 3
+  },
+  "alloy": {
+   "tier": 3,
+   "basePrice": 900.0,
+   "marketDepth": 800
+  },
+  "offshore": {
+   "tier": 3,
+   "basePrice": 24000000.0,
+   "marketDepth": 20
+  },
+  "weapon": {
+   "tier": 3,
+   "basePrice": 8720.0,
+   "marketDepth": 900
   },
   "aluminum": {
    "tier": 3,
@@ -397,44 +409,65 @@ GAME_DATA.specs.heavy.overlay = {
    "tier": 3,
    "marketDepth": 30000
   },
-  "offshore": {
+  "steel": {
    "tier": 3,
-   "basePrice": 24000000.0,
-   "marketDepth": 20
+   "basePrice": 110.0,
+   "marketDepth": 8000
   },
-  "alloy": {
+  "ship": {
    "tier": 3,
-   "marketDepth": 16000
+   "basePrice": 2859390.0,
+   "marketDepth": 1
   },
   "explosive": {
    "tier": 3,
    "marketDepth": 8000
   },
-  "commGear": {
-   "tier": 3,
-   "marketDepth": 18000
+  "coal": {
+   "tier": 3
   },
-  "steel": {
+  "rocket": {
    "tier": 3,
-   "marketDepth": 160000
+   "basePrice": 2400000.0,
+   "marketDepth": 2
   },
   "powerEquip": {
    "tier": 3,
-   "basePrice": 76660.0,
+   "basePrice": 76910.0,
    "marketDepth": 150
   },
   "aircraft": {
    "tier": 3,
    "basePrice": 1500000.0,
-   "marketDepth": 4
-  },
-  "aiDefense": {
-   "tier": 3,
-   "basePrice": 120000000.0,
-   "marketDepth": 20
+   "marketDepth": 3
   }
  },
  "recipes": {
+  "steel": {
+   "name": "鋼材",
+   "inputs": {
+    "ironore": 1.6,
+    "coal": 0.8
+   },
+   "outputs": {
+    "steel": 1
+   },
+   "opexPerUnit": 53.4,
+   "energyShare": 0.12,
+   "speed": 0.859
+  },
+  "alloy": {
+   "name": "合金",
+   "inputs": {
+    "steel": 1.0
+   },
+   "outputs": {
+    "alloy": 1
+   },
+   "opexPerUnit": 417.0,
+   "energyShare": 0.12,
+   "speed": 0.119
+  },
   "hullBlock": {
    "name": "船体ブロック",
    "inputs": {
@@ -443,9 +476,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "hullBlock": 1
    },
-   "opexPerUnit": 1260.9,
+   "opexPerUnit": 1250.5,
    "energyShare": 0.12,
-   "speed": 5.637
+   "speed": 1.949
   },
   "gasTurbine": {
    "name": "ガスタービン",
@@ -456,9 +489,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "gasTurbine": 1
    },
-   "opexPerUnit": 36512.9,
+   "opexPerUnit": 36401.8,
    "energyShare": 0.12,
-   "speed": 0.877
+   "speed": 0.349
   },
   "marineEngine": {
    "name": "舶用エンジン",
@@ -469,9 +502,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "marineEngine": 1
    },
-   "opexPerUnit": 27684.8,
+   "opexPerUnit": 27749.6,
    "energyShare": 0.12,
-   "speed": 1.174
+   "speed": 0.466
   },
   "aeroEngine": {
    "name": "航空エンジン",
@@ -482,9 +515,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "aeroEngine": 1
    },
-   "opexPerUnit": 55189.4,
+   "opexPerUnit": 55123.6,
    "energyShare": 0.12,
-   "speed": 0.585
+   "speed": 0.233
   },
   "rocketEngine": {
    "name": "ロケットエンジン",
@@ -495,9 +528,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "rocketEngine": 1
    },
-   "opexPerUnit": 92457.5,
+   "opexPerUnit": 92462.1,
    "energyShare": 0.12,
-   "speed": 0.351
+   "speed": 0.14
   },
   "airframe": {
    "name": "機体構造",
@@ -508,9 +541,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "airframe": 1
    },
-   "opexPerUnit": 47044.1,
+   "opexPerUnit": 46571.2,
    "energyShare": 0.12,
-   "speed": 1.099
+   "speed": 0.437
   },
   "guidance": {
    "name": "誘導電子",
@@ -522,9 +555,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "guidance": 1
    },
-   "opexPerUnit": 14133.9,
+   "opexPerUnit": 13828.0,
    "energyShare": 0.12,
-   "speed": 0.702
+   "speed": 0.279
   },
   "ship": {
    "name": "船舶",
@@ -536,9 +569,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "ship": 1
    },
-   "opexPerUnit": 205605.5,
+   "opexPerUnit": 211566.9,
    "energyShare": 0.12,
-   "speed": 6.182
+   "speed": 4.205
   },
   "powerEquip": {
    "name": "発電・送電設備",
@@ -550,9 +583,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "powerEquip": 1
    },
-   "opexPerUnit": 8563.3,
+   "opexPerUnit": 9206.0,
    "energyShare": 0.12,
-   "speed": 1.158
+   "speed": 0.456
   },
   "aircraft": {
    "name": "航空機",
@@ -566,7 +599,7 @@ GAME_DATA.specs.heavy.overlay = {
    },
    "opexPerUnit": 663630.0,
    "energyShare": 0.12,
-   "speed": 6.719
+   "speed": 4.703
   },
   "rocket": {
    "name": "ロケット",
@@ -580,7 +613,7 @@ GAME_DATA.specs.heavy.overlay = {
    },
    "opexPerUnit": 1125276.0,
    "energyShare": 0.12,
-   "speed": 6.999
+   "speed": 4.899
   },
   "weapon": {
    "name": "兵器",
@@ -593,9 +626,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "weapon": 1
    },
-   "opexPerUnit": 914.1,
+   "opexPerUnit": 1044.8,
    "energyShare": 0.12,
-   "speed": 1.494
+   "speed": 0.557
   },
   "offshore": {
    "name": "洋上プラットフォーム",
@@ -608,9 +641,9 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "offshore": 1
    },
-   "opexPerUnit": 8420442.0,
+   "opexPerUnit": 8331492.0,
    "energyShare": 0.12,
-   "speed": 1.2
+   "speed": 0.84
   },
   "aiDefense": {
    "name": "AI防衛システム",
@@ -623,12 +656,19 @@ GAME_DATA.specs.heavy.overlay = {
    "outputs": {
     "aiDefense": 1
    },
-   "opexPerUnit": 42966810.0,
+   "opexPerUnit": 42886056.0,
    "energyShare": 0.12,
-   "speed": 3.49
+   "speed": 2.443
   }
  },
  "plants": {
+  "steelMill": {
+   "recipes": [
+    "steel",
+    "alloy"
+   ],
+   "throughput": 25.0
+  },
   "hullBlockFactory": {
    "recipes": [
     "hullBlock"
@@ -700,70 +740,76 @@ GAME_DATA.specs.heavy.overlay = {
   }
  },
  "buildings": {
+  "steelMill": {
+   "retired": false,
+   "cost": 1500000,
+   "fixedPerMonth": 6000,
+   "tier": 3
+  },
   "hullBlockFactory": {
    "retired": false,
-   "cost": 7000000,
-   "fixedPerMonth": 28000,
+   "cost": 2450000,
+   "fixedPerMonth": 9800,
    "tier": 3
   },
   "engineTurbineFactory": {
    "retired": false,
-   "cost": 12000000,
-   "fixedPerMonth": 48000,
+   "cost": 4800000,
+   "fixedPerMonth": 19200,
    "tier": 3
   },
   "airframeFactory": {
    "retired": false,
-   "cost": 15000000,
-   "fixedPerMonth": 60000,
+   "cost": 6000000,
+   "fixedPerMonth": 24000,
    "tier": 3
   },
   "guidanceElectronicsFactory": {
    "retired": false,
-   "cost": 10000000,
-   "fixedPerMonth": 40000,
+   "cost": 4000000,
+   "fixedPerMonth": 16000,
    "tier": 3
   },
   "shipyard": {
    "retired": false,
-   "cost": 30000000,
-   "fixedPerMonth": 120000,
+   "cost": 21000000,
+   "fixedPerMonth": 84000,
    "tier": 3
   },
   "powerEquipFactory": {
    "retired": false,
-   "cost": 20000000,
-   "fixedPerMonth": 80000,
+   "cost": 8000000,
+   "fixedPerMonth": 32000,
    "tier": 3
   },
   "aircraftFactory": {
    "retired": false,
-   "cost": 40000000,
-   "fixedPerMonth": 160000,
+   "cost": 28000000,
+   "fixedPerMonth": 112000,
    "tier": 3
   },
   "rocketFactory": {
    "retired": false,
-   "cost": 40000000,
-   "fixedPerMonth": 160000,
+   "cost": 28000000,
+   "fixedPerMonth": 112000,
    "tier": 3
   },
   "munitionsFactory": {
    "retired": false,
-   "cost": 12000000,
-   "fixedPerMonth": 48000,
+   "cost": 4800000,
+   "fixedPerMonth": 19200,
    "tier": 3
   },
   "offshoreFactory": {
    "retired": false,
-   "cost": 80000000,
-   "fixedPerMonth": 320000,
+   "cost": 56000000,
+   "fixedPerMonth": 224000,
    "tier": 3
   },
   "aiDefenseFactory": {
    "retired": false,
-   "cost": 120000000,
-   "fixedPerMonth": 480000,
+   "cost": 84000000,
+   "fixedPerMonth": 336000,
    "tier": 3
   }
  },
@@ -861,7 +907,6 @@ GAME_DATA.specs.heavy.overlay = {
  },
  "removeBuildings": [
   "chemPlant",
-  "steelMill",
   "aluminumSmelter",
   "copperSmelter",
   "kiln",

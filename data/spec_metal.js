@@ -326,7 +326,7 @@ GAME_DATA.specs.metal.overlay = {
    "storage": "bulk",
    "basePrice": 320,
    "volatility": 0.035,
-   "marketDepth": 3544,
+   "marketDepth": 33656,
    "color": "#5aa07a"
   },
   "specialSteel": {
@@ -340,7 +340,7 @@ GAME_DATA.specs.metal.overlay = {
    "storage": "bulk",
    "basePrice": 1400,
    "volatility": 0.04,
-   "marketDepth": 1530,
+   "marketDepth": 6528,
    "color": "#a0a0c0"
   },
   "highAlloy": {
@@ -354,7 +354,7 @@ GAME_DATA.specs.metal.overlay = {
    "storage": "bulk",
    "basePrice": 2200,
    "volatility": 0.04,
-   "marketDepth": 850,
+   "marketDepth": 4154,
    "color": "#c0a0c0"
   },
   "alumina": {
@@ -424,7 +424,7 @@ GAME_DATA.specs.metal.overlay = {
    "storage": "bulk",
    "basePrice": 3200,
    "volatility": 0.05,
-   "marketDepth": 747,
+   "marketDepth": 7139,
    "color": "#8a7fc0"
   },
   "lithiumCmp": {
@@ -438,7 +438,7 @@ GAME_DATA.specs.metal.overlay = {
    "storage": "bulk",
    "basePrice": 7500,
    "volatility": 0.06,
-   "marketDepth": 510,
+   "marketDepth": 3046,
    "color": "#5fb59a"
   },
   "recycledSteel": {
@@ -452,7 +452,7 @@ GAME_DATA.specs.metal.overlay = {
    "storage": "bulk",
    "basePrice": 150,
    "volatility": 0.03,
-   "marketDepth": 5100,
+   "marketDepth": 30462,
    "color": "#7a8a7a"
   },
   "recycledAl": {
@@ -466,32 +466,16 @@ GAME_DATA.specs.metal.overlay = {
    "storage": "bulk",
    "basePrice": 380,
    "volatility": 0.03,
-   "marketDepth": 4250,
+   "marketDepth": 12024,
    "color": "#9aaab0"
   },
   "copperore": {
    "tier": 3
   },
-  "copper": {
-   "tier": 3,
-   "basePrice": 710.0,
-   "marketDepth": 1500
-  },
-  "lithiumOre": {
-   "tier": 3
-  },
   "ironore": {
    "tier": 3
   },
-  "aluminum": {
-   "tier": 3,
-   "basePrice": 354.0,
-   "marketDepth": 2400
-  },
   "rareMetal": {
-   "tier": 3
-  },
-  "coal": {
    "tier": 3
   },
   "cable": {
@@ -501,6 +485,22 @@ GAME_DATA.specs.metal.overlay = {
   },
   "bauxite": {
    "tier": 3
+  },
+  "lithiumOre": {
+   "tier": 3
+  },
+  "copper": {
+   "tier": 3,
+   "basePrice": 710.0,
+   "marketDepth": 1500
+  },
+  "coal": {
+   "tier": 3
+  },
+  "aluminum": {
+   "tier": 3,
+   "basePrice": 354.0,
+   "marketDepth": 4159
   }
  },
  "recipes": {
@@ -513,9 +513,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "steelPlate": 1
    },
-   "opexPerUnit": 85.5,
+   "opexPerUnit": 85.3,
    "energyShare": 0.12,
-   "speed": 0.531
+   "speed": 0.628
   },
   "steelSection": {
    "name": "形鋼",
@@ -526,9 +526,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "steelSection": 1
    },
-   "opexPerUnit": 73.6,
+   "opexPerUnit": 73.4,
    "energyShare": 0.12,
-   "speed": 0.607
+   "speed": 0.717
   },
   "steelPipe": {
    "name": "鋼管",
@@ -539,9 +539,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "steelPipe": 1
    },
-   "opexPerUnit": 96.2,
+   "opexPerUnit": 95.9,
    "energyShare": 0.12,
-   "speed": 0.474
+   "speed": 0.562
   },
   "ecoSteel": {
    "name": "電炉鋼",
@@ -551,9 +551,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "ecoSteel": 1
    },
-   "opexPerUnit": 60.5,
+   "opexPerUnit": 60.1,
    "energyShare": 0.12,
-   "speed": 0.834
+   "speed": 0.994
   },
   "greenSteel": {
    "name": "グリーン鋼",
@@ -566,7 +566,7 @@ GAME_DATA.specs.metal.overlay = {
    },
    "opexPerUnit": 169.5,
    "energyShare": 0.12,
-   "speed": 4.2
+   "speed": 39.889
   },
   "specialSteel": {
    "name": "特殊鋼",
@@ -577,9 +577,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "specialSteel": 1
    },
-   "opexPerUnit": 525.9,
+   "opexPerUnit": 484.9,
    "energyShare": 0.12,
-   "speed": 1.928
+   "speed": 19.341
   },
   "highAlloy": {
    "name": "高機能合金",
@@ -590,9 +590,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "highAlloy": 1
    },
-   "opexPerUnit": 921.4,
+   "opexPerUnit": 864.2,
    "energyShare": 0.12,
-   "speed": 1.234
+   "speed": 12.308
   },
   "alumina": {
    "name": "アルミナ",
@@ -602,9 +602,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "alumina": 1
    },
-   "opexPerUnit": 6.0,
+   "opexPerUnit": 5.8,
    "energyShare": 0.12,
-   "speed": 4.257
+   "speed": 5.086
   },
   "aluminum": {
    "name": "アルミ",
@@ -614,9 +614,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "aluminum": 1
    },
-   "opexPerUnit": 120.3,
+   "opexPerUnit": 109.4,
    "energyShare": 0.12,
-   "speed": 1.61
+   "speed": 7.043
   },
   "alSheet": {
    "name": "アルミ板",
@@ -626,9 +626,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "alSheet": 1
    },
-   "opexPerUnit": 115.6,
+   "opexPerUnit": 103.6,
    "energyShare": 0.12,
-   "speed": 0.665
+   "speed": 2.835
   },
   "alExtrusion": {
    "name": "アルミ押出材",
@@ -638,9 +638,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "alExtrusion": 1
    },
-   "opexPerUnit": 114.9,
+   "opexPerUnit": 100.3,
    "energyShare": 0.12,
-   "speed": 0.665
+   "speed": 2.851
   },
   "copper": {
    "name": "銅",
@@ -650,9 +650,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "copper": 1
    },
-   "opexPerUnit": 82.9,
+   "opexPerUnit": 76.4,
    "energyShare": 0.12,
-   "speed": 0.998
+   "speed": 1.803
   },
   "copperRefined": {
    "name": "精銅",
@@ -662,9 +662,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "copperRefined": 1
    },
-   "opexPerUnit": 232.7,
+   "opexPerUnit": 230.2,
    "energyShare": 0.12,
-   "speed": 0.417
+   "speed": 0.749
   },
   "cable": {
    "name": "電線・ケーブル",
@@ -675,9 +675,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "cable": 1
    },
-   "opexPerUnit": 502.8,
+   "opexPerUnit": 463.6,
    "energyShare": 0.12,
-   "speed": 0.537
+   "speed": 3.903
   },
   "refinedRare": {
    "name": "高純度金属",
@@ -689,7 +689,7 @@ GAME_DATA.specs.metal.overlay = {
    },
    "opexPerUnit": 377.7,
    "energyShare": 0.12,
-   "speed": 4.429
+   "speed": 42.308
   },
   "lithiumCmp": {
    "name": "リチウム化合物",
@@ -699,9 +699,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "lithiumCmp": 1
    },
-   "opexPerUnit": 4172.1,
+   "opexPerUnit": 4020.9,
    "energyShare": 0.12,
-   "speed": 1.827
+   "speed": 18.051
   },
   "recycledSteel": {
    "name": "再生鉄",
@@ -711,9 +711,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "recycledSteel": 1
    },
-   "opexPerUnit": 39.4,
+   "opexPerUnit": 38.0,
    "energyShare": 0.12,
-   "speed": 4.962
+   "speed": 36.103
   },
   "recycledAl": {
    "name": "再生アルミ",
@@ -723,9 +723,9 @@ GAME_DATA.specs.metal.overlay = {
    "outputs": {
     "recycledAl": 1
    },
-   "opexPerUnit": 172.4,
+   "opexPerUnit": 160.3,
    "energyShare": 0.12,
-   "speed": 1.886
+   "speed": 14.251
   }
  },
  "plants": {
@@ -813,14 +813,14 @@ GAME_DATA.specs.metal.overlay = {
   },
   "hydrogenSteelMill": {
    "retired": false,
-   "cost": 8000000,
-   "fixedPerMonth": 32000,
+   "cost": 64000000,
+   "fixedPerMonth": 256000,
    "tier": 3
   },
   "specialSteelFactory": {
    "retired": false,
-   "cost": 6000000,
-   "fixedPerMonth": 24000,
+   "cost": 48000000,
+   "fixedPerMonth": 192000,
    "tier": 3
   },
   "aluminaRefinery": {
@@ -831,32 +831,32 @@ GAME_DATA.specs.metal.overlay = {
   },
   "aluminumSmelter": {
    "retired": false,
-   "cost": 2500000,
-   "fixedPerMonth": 10000,
+   "cost": 8750000,
+   "fixedPerMonth": 35000,
    "tier": 3
   },
   "copperSmelter": {
    "retired": false,
-   "cost": 1800000,
-   "fixedPerMonth": 7200,
+   "cost": 2700000,
+   "fixedPerMonth": 10800,
    "tier": 3
   },
   "cableFactory": {
-   "retired": false,
-   "cost": 2500000,
-   "fixedPerMonth": 10000,
-   "tier": 3
-  },
-  "rareMetalRefinery": {
    "retired": false,
    "cost": 15000000,
    "fixedPerMonth": 60000,
    "tier": 3
   },
+  "rareMetalRefinery": {
+   "retired": false,
+   "cost": 120000000,
+   "fixedPerMonth": 480000,
+   "tier": 3
+  },
   "recyclingFactory": {
    "retired": false,
-   "cost": 4000000,
-   "fixedPerMonth": 16000,
+   "cost": 24000000,
+   "fixedPerMonth": 96000,
    "tier": 3
   }
  },

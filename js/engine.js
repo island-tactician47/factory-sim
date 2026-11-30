@@ -21,8 +21,11 @@
     // 特化を選べるか：クリアの記録（factorySim.records.v1）があるか、?dev= が付いているとき
     specUnlocked() {
       try { if (/[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1') return true; } catch (e) {}
-      try { return JSON.parse(localStorage.getItem('factorySim.records.v1') || '[]').some(r => r && Number.isFinite(r.score)); } catch (e) { return false; }
+      try { if (localStorage.getItem('factorySim.specUnlocked.v1') === '1') return true; } catch (e) {}
+      try { if (JSON.parse(localStorage.getItem('factorySim.records.v1') || '[]').some(r => r && Number.isFinite(r.score))) { this.markSpecUnlocked(); return true; } } catch (e) {}   // 古い記録だけがある場合は、専用の印に移す
+      return false;
     },
+    markSpecUnlocked() { try { localStorage.setItem('factorySim.specUnlocked.v1', '1'); } catch (e) {} },
     specSelectable(id) { const sp = this.specs()[id]; if (!sp) return false; if (sp.ready) return true; try { return /[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1'; } catch (e) { return false; } },
     applySpec(id) {
       id = id || null;
@@ -90,6 +93,7 @@
     // セーブを読んだ直後に呼ぶ。品目が増えても古いセーブでNaNが出ないよう、欠けた品目の在庫・出荷見送り・相場を補う
     // （buy / capacity などは s.inventory[k] が数値であることを前提にしている）
     normalize(s) {
+      if (s.specUnlocked || (s.goal && s.goal.rank)) { this.markSpecUnlocked(); s.specUnlocked = true; } else if (this.specUnlocked()) s.specUnlocked = true;   // クリア済みのセーブ（goal がある）を読み込んでも解禁する   // 特化の解禁は、セーブにも持たせる（別の端末へ持ち出しても残る）
       this.applySpec(s.spec || null);   // 特化のデータをセーブに合わせる（null＝1周目と同じ。同じ特化が当たっていれば何もしない）
       for (const k in D().resources) {
         if (s.inventory[k] === undefined) s.inventory[k] = 0;

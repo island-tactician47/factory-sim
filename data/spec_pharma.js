@@ -186,7 +186,7 @@ GAME_DATA.specs.pharma.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 8420.0,
+   "basePrice": 8440.0,
    "volatility": 0.03,
    "marketDepth": 1530,
    "color": "#e0b0d0"
@@ -200,7 +200,7 @@ GAME_DATA.specs.pharma.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 7060.0,
+   "basePrice": 7090.0,
    "volatility": 0.025,
    "marketDepth": 2550,
    "color": "#c0d0e0"
@@ -230,7 +230,7 @@ GAME_DATA.specs.pharma.overlay = {
    "storage": "bulk",
    "basePrice": 9000,
    "volatility": 0.05,
-   "marketDepth": 680,
+   "marketDepth": 992,
    "color": "#80d0a0"
   },
   "mAb": {
@@ -258,7 +258,7 @@ GAME_DATA.specs.pharma.overlay = {
    "storage": "bulk",
    "basePrice": 16000,
    "volatility": 0.035,
-   "marketDepth": 680,
+   "marketDepth": 837,
    "color": "#e0e0a0"
   },
   "biologic": {
@@ -290,13 +290,13 @@ GAME_DATA.specs.pharma.overlay = {
    "color": "#d9a0c9",
    "lot": 200
   },
-  "glass": {
-   "tier": 3,
-   "marketDepth": 36000
-  },
   "plastic": {
    "tier": 3,
    "marketDepth": 20000
+  },
+  "glass": {
+   "tier": 3,
+   "marketDepth": 36000
   }
  },
  "recipes": {
@@ -308,9 +308,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "apiP": 1
    },
-   "opexPerUnit": 1577.9,
+   "opexPerUnit": 1109.7,
    "energyShare": 0.12,
-   "speed": 0.481
+   "speed": 0.645
   },
   "tablet": {
    "name": "錠剤・カプセル",
@@ -321,9 +321,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "tablet": 1
    },
-   "opexPerUnit": 1020.5,
+   "opexPerUnit": 985.5,
    "energyShare": 0.12,
-   "speed": 0.48
+   "speed": 0.973
   },
   "generic": {
    "name": "ジェネリック錠剤",
@@ -334,9 +334,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "generic": 1
    },
-   "opexPerUnit": 858.3,
+   "opexPerUnit": 820.3,
    "energyShare": 0.12,
-   "speed": 0.334
+   "speed": 0.902
   },
   "inhaler": {
    "name": "吸入剤",
@@ -347,9 +347,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "inhaler": 1
    },
-   "opexPerUnit": 2418.4,
+   "opexPerUnit": 1981.1,
    "energyShare": 0.12,
-   "speed": 1.361
+   "speed": 5.807
   },
   "cellCulture": {
    "name": "抗体原液（培養）",
@@ -359,9 +359,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "cellCulture": 1
    },
-   "opexPerUnit": 4326.7,
+   "opexPerUnit": 3726.4,
    "energyShare": 0.12,
-   "speed": 1.391
+   "speed": 5.876
   },
   "mAb": {
    "name": "抗体医薬の原薬",
@@ -371,9 +371,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "mAb": 1
    },
-   "opexPerUnit": 2877.7,
+   "opexPerUnit": 2115.1,
    "energyShare": 0.12,
-   "speed": 0.944
+   "speed": 3.966
   },
   "injectable": {
    "name": "注射剤",
@@ -384,9 +384,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "injectable": 1
    },
-   "opexPerUnit": 5597.0,
+   "opexPerUnit": 4990.6,
    "energyShare": 0.12,
-   "speed": 1.542
+   "speed": 6.61
   },
   "biologic": {
    "name": "抗体医薬",
@@ -397,9 +397,9 @@ GAME_DATA.specs.pharma.overlay = {
    "outputs": {
     "biologic": 1
    },
-   "opexPerUnit": 6881.2,
+   "opexPerUnit": 5327.2,
    "energyShare": 0.12,
-   "speed": 0.584
+   "speed": 2.503
   }
  },
  "plants": {
@@ -456,38 +456,38 @@ GAME_DATA.specs.pharma.overlay = {
   },
   "pharmaFactory": {
    "retired": false,
-   "cost": 6000000,
-   "fixedPerMonth": 24000,
+   "cost": 9000000,
+   "fixedPerMonth": 36000,
    "tier": 3
   },
   "genericDrugFactory": {
-   "retired": false,
-   "cost": 7000000,
-   "fixedPerMonth": 28000,
-   "tier": 3
-  },
-  "inhalerFactory": {
-   "retired": false,
-   "cost": 12000000,
-   "fixedPerMonth": 48000,
-   "tier": 3
-  },
-  "bioCultureFactory": {
    "retired": false,
    "cost": 14000000,
    "fixedPerMonth": 56000,
    "tier": 3
   },
+  "inhalerFactory": {
+   "retired": false,
+   "cost": 36000000,
+   "fixedPerMonth": 144000,
+   "tier": 3
+  },
+  "bioCultureFactory": {
+   "retired": false,
+   "cost": 42000000,
+   "fixedPerMonth": 168000,
+   "tier": 3
+  },
   "bioPurifyFactory": {
    "retired": false,
-   "cost": 16000000,
-   "fixedPerMonth": 64000,
+   "cost": 48000000,
+   "fixedPerMonth": 192000,
    "tier": 3
   },
   "sterileInjectableFactory": {
    "retired": false,
-   "cost": 18000000,
-   "fixedPerMonth": 72000,
+   "cost": 54000000,
+   "fixedPerMonth": 216000,
    "tier": 3
   }
  },

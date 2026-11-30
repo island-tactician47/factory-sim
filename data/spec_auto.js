@@ -359,7 +359,7 @@ GAME_DATA.specs.auto.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 28690.0,
+   "basePrice": 28730.0,
    "volatility": 0.025,
    "marketDepth": 1530,
    "color": "#e07060"
@@ -373,7 +373,7 @@ GAME_DATA.specs.auto.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 84370.0,
+   "basePrice": 84470.0,
    "volatility": 0.03,
    "marketDepth": 850,
    "color": "#c05080"
@@ -387,26 +387,10 @@ GAME_DATA.specs.auto.overlay = {
    "canSell": true,
    "shipVol": 1,
    "storage": "bulk",
-   "basePrice": 119690.0,
+   "basePrice": 119770.0,
    "volatility": 0.03,
    "marketDepth": 765,
    "color": "#40b0c0"
-  },
-  "tire": {
-   "tier": 3,
-   "marketDepth": 30000
-  },
-  "aluminum": {
-   "tier": 3,
-   "marketDepth": 48000
-  },
-  "glass": {
-   "tier": 3,
-   "marketDepth": 36000
-  },
-  "plastic": {
-   "tier": 3,
-   "marketDepth": 20000
   },
   "steel": {
    "tier": 3,
@@ -416,23 +400,39 @@ GAME_DATA.specs.auto.overlay = {
    "tier": 3,
    "marketDepth": 2000
   },
-  "semiconductor": {
-   "tier": 3,
-   "marketDepth": 10400
-  },
-  "car": {
-   "tier": 3,
-   "basePrice": 20080.0,
-   "marketDepth": 1680
-  },
   "ev": {
    "tier": 3,
-   "basePrice": 42710.0,
+   "basePrice": 42740.0,
    "marketDepth": 1040
   },
   "copper": {
    "tier": 3,
    "marketDepth": 30000
+  },
+  "tire": {
+   "tier": 3,
+   "marketDepth": 30000
+  },
+  "semiconductor": {
+   "tier": 3,
+   "marketDepth": 10400
+  },
+  "glass": {
+   "tier": 3,
+   "marketDepth": 36000
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
+  },
+  "car": {
+   "tier": 3,
+   "basePrice": 20120.0,
+   "marketDepth": 1680
+  },
+  "aluminum": {
+   "tier": 3,
+   "marketDepth": 48000
   }
  },
  "recipes": {
@@ -444,9 +444,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "castParts": 1
    },
-   "opexPerUnit": 478.9,
+   "opexPerUnit": 457.2,
    "energyShare": 0.12,
-   "speed": 0.316
+   "speed": 0.285
   },
   "plasticParts": {
    "name": "樹脂部品",
@@ -456,9 +456,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "plasticParts": 1
    },
-   "opexPerUnit": 351.5,
+   "opexPerUnit": 238.1,
    "energyShare": 0.12,
-   "speed": 0.31
+   "speed": 0.28
   },
   "motorInv": {
    "name": "モーター・インバーター",
@@ -470,9 +470,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "motorInv": 1
    },
-   "opexPerUnit": 2119.6,
+   "opexPerUnit": 2051.7,
    "energyShare": 0.12,
-   "speed": 0.537
+   "speed": 0.482
   },
   "cellBattery": {
    "name": "バッテリーセル",
@@ -484,9 +484,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "cellBattery": 1
    },
-   "opexPerUnit": 1426.7,
+   "opexPerUnit": 1076.0,
    "energyShare": 0.12,
-   "speed": 1.175
+   "speed": 1.593
   },
   "bodyUnit": {
    "name": "車体",
@@ -497,9 +497,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "bodyUnit": 1
    },
-   "opexPerUnit": 1487.2,
+   "opexPerUnit": 1447.0,
    "energyShare": 0.12,
-   "speed": 1.622
+   "speed": 1.973
   },
   "powertrain": {
    "name": "パワートレイン",
@@ -510,9 +510,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "powertrain": 1
    },
-   "opexPerUnit": 953.0,
+   "opexPerUnit": 947.4,
    "energyShare": 0.12,
-   "speed": 1.449
+   "speed": 1.763
   },
   "ePowertrain": {
    "name": "電動パワートレイン",
@@ -523,9 +523,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "ePowertrain": 1
    },
-   "opexPerUnit": 1231.7,
+   "opexPerUnit": 1204.1,
    "energyShare": 0.12,
-   "speed": 1.57
+   "speed": 2.125
   },
   "ecuSensor": {
    "name": "電装・センサー",
@@ -537,9 +537,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "ecuSensor": 1
    },
-   "opexPerUnit": 2442.9,
+   "opexPerUnit": 2371.2,
    "energyShare": 0.12,
-   "speed": 1.651
+   "speed": 2.237
   },
   "car": {
    "name": "内燃車",
@@ -553,9 +553,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "car": 1
    },
-   "opexPerUnit": 2377.3,
+   "opexPerUnit": 2329.7,
    "energyShare": 0.12,
-   "speed": 0.842
+   "speed": 1.209
   },
   "hev": {
    "name": "HEV",
@@ -570,9 +570,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "hev": 1
    },
-   "opexPerUnit": 3440.2,
+   "opexPerUnit": 3387.5,
    "energyShare": 0.12,
-   "speed": 0.588
+   "speed": 0.843
   },
   "adHev": {
    "name": "自動運転HEV",
@@ -583,9 +583,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "adHev": 1
    },
-   "opexPerUnit": 10286.4,
+   "opexPerUnit": 10187.6,
    "energyShare": 0.12,
-   "speed": 0.199
+   "speed": 0.286
   },
   "ev": {
    "name": "EV",
@@ -599,9 +599,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "ev": 1
    },
-   "opexPerUnit": 5044.4,
+   "opexPerUnit": 4918.5,
    "energyShare": 0.12,
-   "speed": 0.832
+   "speed": 1.196
   },
   "adEv": {
    "name": "自動運転EV",
@@ -612,9 +612,9 @@ GAME_DATA.specs.auto.overlay = {
    "outputs": {
     "adEv": 1
    },
-   "opexPerUnit": 14557.5,
+   "opexPerUnit": 14397.0,
    "energyShare": 0.12,
-   "speed": 0.295
+   "speed": 0.423
   }
  },
  "plants": {
@@ -703,44 +703,44 @@ GAME_DATA.specs.auto.overlay = {
   },
   "batteryCellFactory": {
    "retired": false,
-   "cost": 9000000,
-   "fixedPerMonth": 36000,
+   "cost": 13500000,
+   "fixedPerMonth": 54000,
    "tier": 3
   },
   "bodyFactory": {
    "retired": false,
-   "cost": 6000000,
-   "fixedPerMonth": 24000,
+   "cost": 8100000,
+   "fixedPerMonth": 32400,
    "tier": 3
   },
   "powertrainFactory": {
    "retired": false,
-   "cost": 7000000,
-   "fixedPerMonth": 28000,
+   "cost": 9450000,
+   "fixedPerMonth": 37800,
    "tier": 3
   },
   "ePowertrainFactory": {
    "retired": false,
-   "cost": 14000000,
-   "fixedPerMonth": 56000,
+   "cost": 21000000,
+   "fixedPerMonth": 84000,
    "tier": 3
   },
   "electronicsSensorFactory": {
    "retired": false,
-   "cost": 9000000,
-   "fixedPerMonth": 36000,
+   "cost": 13500000,
+   "fixedPerMonth": 54000,
    "tier": 3
   },
   "carFactory": {
    "retired": false,
-   "cost": 25000000,
-   "fixedPerMonth": 100000,
+   "cost": 40000000,
+   "fixedPerMonth": 160000,
    "tier": 3
   },
   "evFactory": {
    "retired": false,
-   "cost": 35000000,
-   "fixedPerMonth": 140000,
+   "cost": 56000000,
+   "fixedPerMonth": 224000,
    "tier": 3
   }
  },
