@@ -201,7 +201,12 @@ GAME_DATA.specs.comm.overlay = {
    "basePrice": 4890.0,
    "volatility": 0.03,
    "marketDepth": 2550,
-   "color": "#5aa9c9"
+   "color": "#5aa9c9",
+   "cycle": {
+    "period": 7,
+    "amp": 0.2,
+    "phase": 0.8
+   }
   },
   "opticCable": {
    "name": "光ケーブル",
@@ -215,7 +220,12 @@ GAME_DATA.specs.comm.overlay = {
    "basePrice": 12940.0,
    "volatility": 0.03,
    "marketDepth": 2550,
-   "color": "#4a90b0"
+   "color": "#4a90b0",
+   "cycle": {
+    "period": 7,
+    "amp": 0.25,
+    "phase": 0.8
+   }
   },
   "opticParts": {
    "name": "光部品",
@@ -229,7 +239,12 @@ GAME_DATA.specs.comm.overlay = {
    "basePrice": 6500,
    "volatility": 0.045,
    "marketDepth": 1256,
-   "color": "#7ab0e0"
+   "color": "#7ab0e0",
+   "cycle": {
+    "period": 7,
+    "amp": 0.25,
+    "phase": 0.8
+   }
   },
   "baseStation": {
    "name": "基地局",
@@ -257,7 +272,12 @@ GAME_DATA.specs.comm.overlay = {
      "research": "comm_6g",
      "mul": 1.0
     }
-   ]
+   ],
+   "cycle": {
+    "period": 7,
+    "amp": 0.35,
+    "phase": 0.0
+   }
   },
   "netService": {
    "name": "通信網の運用",
@@ -295,13 +315,13 @@ GAME_DATA.specs.comm.overlay = {
    "tier": 3,
    "marketDepth": 20000000
   },
-  "plastic": {
-   "tier": 3,
-   "marketDepth": 20000
-  },
   "copper": {
    "tier": 3,
    "marketDepth": 30000
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
   }
  },
  "recipes": {

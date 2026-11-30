@@ -2020,7 +2020,12 @@ GAME_DATA.specs.grand.overlay = {
      "research": "comm_6g",
      "mul": 1.0
     }
-   ]
+   ],
+   "cycle": {
+    "period": 7,
+    "amp": 0.35,
+    "phase": 0.0
+   }
   },
   "bauxite": {
    "tier": 3
@@ -2183,7 +2188,12 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 51430.0,
    "volatility": 0.05,
    "marketDepth": 765,
-   "color": "#404060"
+   "color": "#404060",
+   "cycle": {
+    "period": 4,
+    "amp": 0.3,
+    "phase": 0.0
+   }
   },
   "chipG1": {
    "name": "第1世代チップ（1μm級）",
@@ -2197,7 +2207,18 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 19570.0,
    "volatility": 0.05,
    "marketDepth": 1530,
-   "color": "#7a7a90"
+   "color": "#7a7a90",
+   "cycle": {
+    "period": 4,
+    "amp": 0.4,
+    "phase": 0.0
+   },
+   "obsolete": {
+    "year": 1985,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第2世代"
+   }
   },
   "chipG2": {
    "name": "第2世代チップ（サブミクロン）",
@@ -2211,7 +2232,18 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 21570.0,
    "volatility": 0.05,
    "marketDepth": 1360,
-   "color": "#707096"
+   "color": "#707096",
+   "cycle": {
+    "period": 4,
+    "amp": 0.25,
+    "phase": 1.0
+   },
+   "obsolete": {
+    "year": 1995,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第3世代"
+   }
   },
   "chipG3": {
    "name": "第3世代チップ（130〜45nm）",
@@ -2225,7 +2257,18 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 23570.0,
    "volatility": 0.05,
    "marketDepth": 1190,
-   "color": "#6a6aa0"
+   "color": "#6a6aa0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.4,
+    "phase": 0.0
+   },
+   "obsolete": {
+    "year": 2005,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第4世代"
+   }
   },
   "chipG4": {
    "name": "第4世代チップ（32〜14nm）",
@@ -2239,7 +2282,18 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 25560.0,
    "volatility": 0.05,
    "marketDepth": 935,
-   "color": "#6464aa"
+   "color": "#6464aa",
+   "cycle": {
+    "period": 4,
+    "amp": 0.25,
+    "phase": 1.0
+   },
+   "obsolete": {
+    "year": 2015,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第5世代"
+   }
   },
   "chipG5": {
    "name": "第5世代チップ（10〜3nm・EUV）",
@@ -2253,7 +2307,18 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 30000,
    "volatility": 0.05,
    "marketDepth": 765,
-   "color": "#5a5ab0"
+   "color": "#5a5ab0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.4,
+    "phase": 0.0
+   },
+   "obsolete": {
+    "year": 2028,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第6世代"
+   }
   },
   "chipG6": {
    "name": "第6世代チップ（2nm以下・GAA）",
@@ -2267,7 +2332,12 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 42000,
    "volatility": 0.05,
    "marketDepth": 595,
-   "color": "#4c4cc0"
+   "color": "#4c4cc0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.25,
+    "phase": 1.0
+   }
   },
   "clothing": {
    "basePrice": 4800,
@@ -2642,7 +2712,12 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 6050.0,
    "volatility": 0.04,
    "marketDepth": 2550,
-   "color": "#c4ccd4"
+   "color": "#c4ccd4",
+   "cycle": {
+    "period": 4,
+    "amp": 0.2,
+    "phase": 0.0
+   }
   },
   "hullBlock": {
    "name": "船体ブロック",
@@ -2817,7 +2892,12 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 12940.0,
    "volatility": 0.03,
    "marketDepth": 2550,
-   "color": "#4a90b0"
+   "color": "#4a90b0",
+   "cycle": {
+    "period": 7,
+    "amp": 0.25,
+    "phase": 0.8
+   }
   },
   "opticFiber": {
    "name": "光ファイバー",
@@ -2831,7 +2911,12 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 4890.0,
    "volatility": 0.03,
    "marketDepth": 2550,
-   "color": "#5aa9c9"
+   "color": "#5aa9c9",
+   "cycle": {
+    "period": 7,
+    "amp": 0.2,
+    "phase": 0.8
+   }
   },
   "opticParts": {
    "name": "光部品",
@@ -2845,7 +2930,12 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 6500,
    "volatility": 0.045,
    "marketDepth": 1256,
-   "color": "#7ab0e0"
+   "color": "#7ab0e0",
+   "cycle": {
+    "period": 7,
+    "amp": 0.25,
+    "phase": 0.8
+   }
   },
   "phenol": {
    "name": "フェノール",
@@ -3267,7 +3357,12 @@ GAME_DATA.specs.grand.overlay = {
    "basePrice": 15240.0,
    "volatility": 0.045,
    "marketDepth": 2040,
-   "color": "#b0b8c0"
+   "color": "#b0b8c0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.2,
+    "phase": 0.0
+   }
   },
   "weapon": {
    "tier": 3,
@@ -6285,6 +6380,252 @@ GAME_DATA.specs.grand.overlay = {
   ],
   "specGoal": true,
   "target": 8000000000
+ },
+ "events": [
+  {
+   "id": "drug_price_cut",
+   "segment": "drug",
+   "weight": 2,
+   "title": "薬価の引き下げ",
+   "text": "国が公定価格（薬価）を引き下げた。錠剤・ジェネリック・注射剤の売値が下がる。",
+   "effects": {
+    "tablet": 0.82,
+    "generic": 0.8,
+    "injectable": 0.88,
+    "inhaler": 0.9
+   },
+   "months": 24
+  },
+  {
+   "id": "drug_recall",
+   "segment": "drug",
+   "weight": 1,
+   "title": "副作用による回収",
+   "text": "ある薬に重い副作用が見つかり、製品の回収が広がった。剤形全体の信頼が落ち、売値が下がる。",
+   "effects": {
+    "tablet": 0.78,
+    "inhaler": 0.8,
+    "injectable": 0.8,
+    "biologic": 0.85
+   },
+   "months": 14
+  },
+  {
+   "id": "drug_rival",
+   "segment": "drug",
+   "weight": 2,
+   "title": "競合薬の先行",
+   "text": "競合が先に画期的な新薬を出した。バイオ医薬と注射剤の売値が落ちる。",
+   "effects": {
+    "biologic": 0.8,
+    "injectable": 0.88
+   },
+   "months": 18
+  },
+  {
+   "id": "drug_aging",
+   "segment": "drug",
+   "weight": 1,
+   "title": "高齢化で需要が伸びる",
+   "text": "高齢化で医薬品の需要が伸びている。",
+   "effects": {
+    "tablet": 1.1,
+    "generic": 1.1,
+    "injectable": 1.1,
+    "biologic": 1.1
+   },
+   "months": 18
+  }
+ ],
+ "orders": {
+  "maxOffers": 4,
+  "maxActive": 5,
+  "every": 2,
+  "life": 6,
+  "advance": 0.2,
+  "penalty": 0.3,
+  "items": {
+   "gasTurbine": {
+    "w": 2,
+    "months": [
+     8,
+     18
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "marineEngine": {
+    "w": 2,
+    "months": [
+     8,
+     18
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "aeroEngine": {
+    "w": 2,
+    "months": [
+     10,
+     24
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "rocketEngine": {
+    "w": 1,
+    "months": [
+     12,
+     30
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.15,
+     1.4
+    ]
+   },
+   "airframe": {
+    "w": 2,
+    "months": [
+     10,
+     24
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "weapon": {
+    "w": 2,
+    "months": [
+     6,
+     14
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.15,
+     1.35
+    ]
+   },
+   "powerEquip": {
+    "w": 2,
+    "months": [
+     12,
+     30
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "ship": {
+    "w": 2,
+    "months": [
+     18,
+     42
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.12,
+     1.35
+    ]
+   },
+   "aircraft": {
+    "w": 2,
+    "months": [
+     18,
+     36
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.12,
+     1.35
+    ]
+   },
+   "rocket": {
+    "w": 1,
+    "months": [
+     24,
+     48
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.2,
+     1.5
+    ]
+   },
+   "offshore": {
+    "w": 1,
+    "months": [
+     24,
+     48
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.2,
+     1.5
+    ]
+   },
+   "aiDefense": {
+    "w": 1,
+    "months": [
+     24,
+     60
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.2,
+     1.5
+    ]
+   }
+  }
  },
  "pipeline": {
   "forms": {

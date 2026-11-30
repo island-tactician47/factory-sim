@@ -374,76 +374,76 @@ GAME_DATA.specs.heavy.overlay = {
    "color": "#404048",
    "lot": 200
   },
-  "coal": {
-   "tier": 3
-  },
   "ironore": {
    "tier": 3
-  },
-  "aluminum": {
-   "tier": 3,
-   "marketDepth": 48000
-  },
-  "explosive": {
-   "tier": 3,
-   "marketDepth": 8000
-  },
-  "alloy": {
-   "tier": 3,
-   "basePrice": 900.0,
-   "marketDepth": 800
-  },
-  "weapon": {
-   "tier": 3,
-   "basePrice": 8720.0,
-   "marketDepth": 900
-  },
-  "copper": {
-   "tier": 3,
-   "marketDepth": 30000
-  },
-  "offshore": {
-   "tier": 3,
-   "basePrice": 24000000.0,
-   "marketDepth": 20
   },
   "powerEquip": {
    "tier": 3,
    "basePrice": 76910.0,
    "marketDepth": 150
   },
-  "commGear": {
+  "aiDefense": {
    "tier": 3,
-   "marketDepth": 18000
+   "basePrice": 120000000.0,
+   "marketDepth": 20
   },
-  "semiconductor": {
+  "copper": {
    "tier": 3,
-   "marketDepth": 10400
+   "marketDepth": 30000
   },
-  "steel": {
+  "explosive": {
    "tier": 3,
-   "basePrice": 110.0,
    "marketDepth": 8000
-  },
-  "ship": {
-   "tier": 3,
-   "basePrice": 2859390.0,
-   "marketDepth": 1
   },
   "rocket": {
    "tier": 3,
    "basePrice": 2400000.0,
    "marketDepth": 2
   },
-  "aiDefense": {
+  "weapon": {
    "tier": 3,
-   "basePrice": 120000000.0,
+   "basePrice": 8720.0,
+   "marketDepth": 900
+  },
+  "aluminum": {
+   "tier": 3,
+   "marketDepth": 48000
+  },
+  "offshore": {
+   "tier": 3,
+   "basePrice": 24000000.0,
    "marketDepth": 20
+  },
+  "alloy": {
+   "tier": 3,
+   "basePrice": 900.0,
+   "marketDepth": 800
+  },
+  "semiconductor": {
+   "tier": 3,
+   "marketDepth": 10400
   },
   "aircraft": {
    "tier": 3,
    "basePrice": 1500000.0,
    "marketDepth": 3
+  },
+  "ship": {
+   "tier": 3,
+   "basePrice": 2859390.0,
+   "marketDepth": 1
+  },
+  "steel": {
+   "tier": 3,
+   "basePrice": 110.0,
+   "marketDepth": 8000
+  },
+  "coal": {
+   "tier": 3
+  },
+  "commGear": {
+   "tier": 3,
+   "marketDepth": 18000
   }
  },
  "recipes": {
@@ -1023,5 +1023,195 @@ GAME_DATA.specs.heavy.overlay = {
    "aiDefense"
   ],
   "specGoal": true
+ },
+ "orders": {
+  "maxOffers": 4,
+  "maxActive": 5,
+  "every": 2,
+  "life": 6,
+  "advance": 0.2,
+  "penalty": 0.3,
+  "items": {
+   "gasTurbine": {
+    "w": 2,
+    "months": [
+     8,
+     18
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "marineEngine": {
+    "w": 2,
+    "months": [
+     8,
+     18
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "aeroEngine": {
+    "w": 2,
+    "months": [
+     10,
+     24
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "rocketEngine": {
+    "w": 1,
+    "months": [
+     12,
+     30
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.15,
+     1.4
+    ]
+   },
+   "airframe": {
+    "w": 2,
+    "months": [
+     10,
+     24
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "weapon": {
+    "w": 2,
+    "months": [
+     6,
+     14
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.15,
+     1.35
+    ]
+   },
+   "powerEquip": {
+    "w": 2,
+    "months": [
+     12,
+     30
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.1,
+     1.3
+    ]
+   },
+   "ship": {
+    "w": 2,
+    "months": [
+     18,
+     42
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.12,
+     1.35
+    ]
+   },
+   "aircraft": {
+    "w": 2,
+    "months": [
+     18,
+     36
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.12,
+     1.35
+    ]
+   },
+   "rocket": {
+    "w": 1,
+    "months": [
+     24,
+     48
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.2,
+     1.5
+    ]
+   },
+   "offshore": {
+    "w": 1,
+    "months": [
+     24,
+     48
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.2,
+     1.5
+    ]
+   },
+   "aiDefense": {
+    "w": 1,
+    "months": [
+     24,
+     60
+    ],
+    "share": [
+     0.4,
+     0.7
+    ],
+    "premium": [
+     1.2,
+     1.5
+    ]
+   }
+  }
  }
 };

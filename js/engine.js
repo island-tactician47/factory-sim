@@ -88,9 +88,9 @@
       const G = D(), sp = id && this.specs()[id];
       if (id && !sp) id = null;
       const cl = o => JSON.parse(JSON.stringify(o));
-      if (!this._specBase) this._specBase = { tree: cl(G.tree), recipes: cl(G.recipes), plants: cl(G.plants), resources: cl(G.resources), buildings: cl(G.buildings), productOrder: cl(G.productOrder), goal: cl(G.goal), research: cl(G.research || {}), pipeline: cl(G.pipeline || null), segments: cl(G.segments), segmentOrder: cl(G.segmentOrder), segmentOf: cl(G.segmentOf) };
+      if (!this._specBase) this._specBase = { tree: cl(G.tree), recipes: cl(G.recipes), plants: cl(G.plants), resources: cl(G.resources), buildings: cl(G.buildings), productOrder: cl(G.productOrder), goal: cl(G.goal), research: cl(G.research || {}), pipeline: cl(G.pipeline || null), events: cl(G.events || { list: [] }), segments: cl(G.segments), segmentOrder: cl(G.segmentOrder), segmentOf: cl(G.segmentOf) };
       const B = this._specBase;
-      G.tree = cl(B.tree); G.recipes = cl(B.recipes); G.plants = cl(B.plants); G.resources = cl(B.resources); G.buildings = cl(B.buildings); G.productOrder = cl(B.productOrder); G.goal = cl(B.goal); G.research = cl(B.research || {}); G.pipeline = B.pipeline ? cl(B.pipeline) : null; G.researchSlots = 1; G.segments = cl(B.segments); G.segmentOrder = cl(B.segmentOrder); G.segmentOf = cl(B.segmentOf);
+      G.tree = cl(B.tree); G.recipes = cl(B.recipes); G.plants = cl(B.plants); G.resources = cl(B.resources); G.buildings = cl(B.buildings); G.productOrder = cl(B.productOrder); G.goal = cl(B.goal); G.research = cl(B.research || {}); G.pipeline = B.pipeline ? cl(B.pipeline) : null; G.researchSlots = 1; G.orders = null; G.events = cl(B.events); G.segments = cl(B.segments); G.segmentOrder = cl(B.segmentOrder); G.segmentOf = cl(B.segmentOf);
       const ov = sp && sp.overlay;
       if (ov) {
         const T = ov.tree || {};
@@ -106,6 +106,8 @@
         if (ov.segments) { const SG = ov.segments; G.segments = Object.assign(cl(B.segments), cl(SG.segments)); G.segmentOrder = cl(SG.order); G.segmentOf = { resources: cl(SG.resources), buildings: cl(SG.buildings) }; }   // 本部（画面の分類）を、特化用に作り直す
         for (const k in ov.recipes || {}) G.recipes[k] = cl(ov.recipes[k]);
         for (const k in ov.research || {}) (G.research = G.research || {})[k] = cl(ov.research[k]);
+        if (ov.orders) G.orders = cl(ov.orders);   // 案件（重工特化の受注生産）
+        if (ov.events) G.events.list = G.events.list.concat(cl(ov.events));   // 特化のイベント（製薬の公定価格・回収など）
         if (ov.researchSlots) G.researchSlots = ov.researchSlots;   // 同時に進められる研究の数（既定1。大統合は増やす）
         if (ov.pipeline) G.pipeline = cl(ov.pipeline);   // 創薬のパイプライン（製薬特化）   // 特化の研究（研究費と月数。完了でレシピが解放され、市場の大きさが変わる）
         for (const k in ov.plants || {}) G.plants[k] = cl(ov.plants[k]);
@@ -158,7 +160,7 @@
       if (s.specCleared && typeof s.specCleared === 'object') for (const k in s.specCleared) if (s.specCleared[k]) this.markSpecCleared(k);
       { const c = this.clearedSpecs(); if (Object.keys(c).length) s.specCleared = c; }   // クリアした特化も、セーブに持たせる
       if (s.specUnlocked || (s.goal && s.goal.rank)) { this.markSpecUnlocked(); s.specUnlocked = true; } else if (this.specUnlocked()) s.specUnlocked = true;   // クリア済みのセーブ（goal がある）を読み込んでも解禁する   // 特化の解禁は、セーブにも持たせる（別の端末へ持ち出しても残る）
-      this.applySpec(s.spec || null);   // 特化のデータをセーブに合わせる（null＝1周目と同じ。同じ特化が当たっていれば何もしない）
+      this.applySpec(s.spec || null); if (s.orders && !D().orders) delete s.orders;   // 特化のデータをセーブに合わせる（null＝1周目と同じ。同じ特化が当たっていれば何もしない）
       for (const k in D().resources) {
         if (s.inventory[k] === undefined) s.inventory[k] = 0;
         if (s.hold[k] === undefined) s.hold[k] = false;
@@ -1319,6 +1321,53 @@
     },
     dropCandidate(s, candId) { const rd = this.pipeState(s); rd.cands = rd.cands.filter(x => x.id !== candId); return { ok: true }; },
     cancelPipeline(s, candId) { const rd = this.pipeState(s), pr = rd.proj.find(x => x.cand.id === candId); if (!pr) return { ok: false, msg: '無い' }; rd.proj = rd.proj.filter(x => x !== pr); this.log(s, `💊 創薬を中止：${pr.cand.name}（ここまでの研究費は戻らない）`); return { ok: true }; },
+    // ---------- 案件（受注生産。重工特化。GAME_DATA.orders）：案件の一覧が届く（品目・数量・納期・単価・前払い・違約金が毎回ランダム）。受けると、前払い（代金の adv）が入り、納期までに、出荷のたびに先に納める（市場より先）。納期に足りない分は、前払いを返し、違約金（単価×足りない数×penalty）を払う。
+    orderCfg() { return D().orders || null; },
+    orderState(s) { return s.orders || (s.orders = { offers: [], active: [], seq: 0, tick: 0 }); },
+    orderMonthlyCap(s, k) { let c = 0; for (const p of s.plants || []) { const rec = D().recipes[p.recipe], def = this.plantDef(p); if (rec && def && rec.outputs && rec.outputs[k]) c += this.plantCapOf(p) * (p.runRate === undefined ? 1 : p.runRate) * rec.outputs[k] * DAYS_PER_MONTH; } return c; },
+    orderNewOffer(s) {
+      const c = this.orderCfg(), st = this.orderState(s), cand = Object.keys(c.items).filter(k => D().resources[k] && this.orderMonthlyCap(s, k) > 0);
+      if (!cand.length) return;
+      let tot = 0; for (const k of cand) tot += c.items[k].w || 1;
+      let x = Math.random() * tot, k = cand[0]; for (const q of cand) { x -= c.items[q].w || 1; if (x <= 0) { k = q; break; } }
+      const it = c.items[k], u = (a, b) => a + (b - a) * Math.random(), months = Math.round(u(it.months[0], it.months[1]));
+      const qty = Math.floor(this.orderMonthlyCap(s, k) * months * u(it.share[0], it.share[1]) + 1e-9); if (qty < 1) return;
+      st.offers.push({ id: ++st.seq, item: k, qty, months, unit: Market.priceNoSat(s, k) * u(it.premium[0], it.premium[1]), adv: c.advance, penalty: c.penalty, life: c.life });
+    },
+    acceptOrder(s, id) {
+      const c = this.orderCfg(); if (!c) return { ok: false, msg: '案件の仕組みがない' };
+      const st = this.orderState(s), o = st.offers.find(x => x.id === id); if (!o) return { ok: false, msg: '案件が無い（期限切れ）' };
+      if (st.active.length >= c.maxActive) return { ok: false, msg: `同時に受けられるのは${c.maxActive}件まで` };
+      st.offers = st.offers.filter(x => x !== o);
+      st.active.push({ ...o, delivered: 0, due: Math.ceil(s.day / DAYS_PER_MONTH) * DAYS_PER_MONTH + o.months * DAYS_PER_MONTH });
+      const adv = o.adv * o.qty * o.unit; s.cash += adv;
+      this.log(s, `📋 案件を受注：${D().resources[o.item].name} ${o.qty}${D().resources[o.item].unit}（納期${o.months}か月、前払い ${this.fmtMoney(adv)}）`); return { ok: true };
+    },
+    declineOrder(s, id) { const st = this.orderState(s); st.offers = st.offers.filter(x => x.id !== id); return { ok: true }; },
+    ordersMonth(s) {
+      const c = this.orderCfg(); if (!c) return;
+      const st = this.orderState(s), m = s.month; st.tick++;
+      for (const o of st.offers) o.life--;
+      st.offers = st.offers.filter(o => o.life > 0);
+      if (st.tick % c.every === 0 && st.offers.length < c.maxOffers) this.orderNewOffer(s);
+      for (const o of st.active.slice()) {
+        if (s.day < o.due) continue;
+        const R = D().resources[o.item], remain = o.qty - o.delivered;
+        if (remain > 0) {
+          const pen = remain * o.unit * o.penalty, back = remain * o.unit * o.adv;
+          s.cash -= pen + back; m.penalty = (m.penalty || 0) + pen; this.pl(s, this.segmentOfItem(o.item), 'penalty', pen);
+          this.log(s, `⚠️ 案件の納期に遅れた：${R.name} ${o.delivered}/${o.qty}${R.unit} → 前払いの返還 ${this.fmtMoney(back)}＋違約金 ${this.fmtMoney(pen)}`);
+          s.pendingEvents.push({ title: '⚠️ 案件の納期に遅れた', text: `${R.name} ${o.qty}${R.unit}の案件で、${remain}${R.unit}が納期に間に合わなかった。前払いの返還 ${this.fmtMoney(back)}と、違約金 ${this.fmtMoney(pen)}を払った。` });
+        }
+        st.active = st.active.filter(x => x !== o);
+      }
+    },
+    // 競合の技術時計（半導体）：競合が次の世代に着いた年に、一度だけ知らせる
+    compClockMonth(s) {
+      const yr = D().startYear + Math.floor(s.day / DAYS_PER_YEAR);
+      for (const k in D().resources) { const o = D().resources[k].obsolete; if (!o || yr < o.year) continue; s.flags = s.flags || {}; const f = 'obs_' + k; if (s.flags[f]) continue; s.flags[f] = true;
+        this.log(s, `🏁 競合が次の世代に到達：${D().resources[k].name}の需要が下がっていく`); s.pendingEvents.push({ title: '🏁 競合が次の世代に到達', text: `競合が${o.note || '次の世代'}に到達した。${D().resources[k].name}の需要は、これから${o.years}年かけて、約${Math.round(o.floor * 100)}%まで下がる。次の世代の研究を進めよう。` }); }
+    },
     pipelineMonth(s) {
       const c = this.pipeCfg(); if (!c) return;
       const rd = this.pipeState(s); rd.tick++;
@@ -2263,6 +2312,17 @@
         s.stats.totalRevenue += rev; total += rev; s.stats.refinedRevenue = (s.stats.refinedRevenue || 0) + rev;
         lines.push({ k, qty, rev, contract: true });
       }
+      if (s.orders && s.orders.active.length) {   // 案件の納品（取引先の次。市場より先）
+        for (const o of s.orders.active.slice()) {
+          const k = o.item; let qty = Math.min(Math.max(0, s.inventory[k] - (reserve[k] || 0)), o.qty - o.delivered, Math.max(0, room) / sv(k)); qty = Math.floor(qty + 1e-9);
+          if (qty >= 1) {
+            const rev = qty * o.unit; s.inventory[k] -= qty; s.cash += rev * (1 - o.adv); room -= qty * sv(k); o.delivered += qty;
+            add(s.month.revenue, k, rev); add(s.month.sold, k, qty); this.pl(s, this.segmentOfItem(k), 'rev', rev);
+            s.stats.totalRevenue += rev; total += rev; s.stats.refinedRevenue = (s.stats.refinedRevenue || 0) + rev; lines.push({ k, qty, rev, order: true });
+          }
+          if (o.delivered >= o.qty) { s.orders.active = s.orders.active.filter(x => x !== o); this.log(s, `✅ 案件を納品し終えた：${R[k].name} ${o.qty}${R[k].unit}`); }
+        }
+      }
       for (const k of order) {
         if (s.hold[k] || room <= 0) continue;
         const sellable = s.inventory[k] - (reserve[k] || 0);
@@ -2469,7 +2529,7 @@
       const odi = s.overdraft * D().overdraftRate / 12;
       s.cash -= odi; m.interest += odi;
       this.researchMonth(s);
-      this.pipelineMonth(s);   // 創薬のパイプライン（製薬特化）
+      this.pipelineMonth(s); this.compClockMonth(s); this.ordersMonth(s);   // 創薬のパイプライン（製薬特化）
       if (s.contracts) this.contractMonth(s);   // 違約金は当座貸越の判定より前
       // 法人税：12月の決算で、その年の分をまとめて払う（税引き前の月の結果を先に出す）。払ったあとの現金で、当座貸越を判定する
       const revenue = Object.values(m.revenue).reduce((a, b) => a + b, 0);

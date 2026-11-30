@@ -212,7 +212,12 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 6050.0,
    "volatility": 0.04,
    "marketDepth": 2550,
-   "color": "#c4ccd4"
+   "color": "#c4ccd4",
+   "cycle": {
+    "period": 4,
+    "amp": 0.2,
+    "phase": 0.0
+   }
   },
   "wafer": {
    "name": "ウエハ",
@@ -226,7 +231,12 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 15240.0,
    "volatility": 0.045,
    "marketDepth": 2040,
-   "color": "#b0b8c0"
+   "color": "#b0b8c0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.2,
+    "phase": 0.0
+   }
   },
   "chipG1": {
    "name": "第1世代チップ（1μm級）",
@@ -240,7 +250,18 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 19570.0,
    "volatility": 0.05,
    "marketDepth": 1530,
-   "color": "#7a7a90"
+   "color": "#7a7a90",
+   "cycle": {
+    "period": 4,
+    "amp": 0.4,
+    "phase": 0.0
+   },
+   "obsolete": {
+    "year": 1985,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第2世代"
+   }
   },
   "chipG2": {
    "name": "第2世代チップ（サブミクロン）",
@@ -254,7 +275,18 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 21570.0,
    "volatility": 0.05,
    "marketDepth": 1360,
-   "color": "#707096"
+   "color": "#707096",
+   "cycle": {
+    "period": 4,
+    "amp": 0.25,
+    "phase": 1.0
+   },
+   "obsolete": {
+    "year": 1995,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第3世代"
+   }
   },
   "chipG3": {
    "name": "第3世代チップ（130〜45nm）",
@@ -268,7 +300,18 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 23570.0,
    "volatility": 0.05,
    "marketDepth": 1190,
-   "color": "#6a6aa0"
+   "color": "#6a6aa0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.4,
+    "phase": 0.0
+   },
+   "obsolete": {
+    "year": 2005,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第4世代"
+   }
   },
   "chipG4": {
    "name": "第4世代チップ（32〜14nm）",
@@ -282,7 +325,18 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 25560.0,
    "volatility": 0.05,
    "marketDepth": 935,
-   "color": "#6464aa"
+   "color": "#6464aa",
+   "cycle": {
+    "period": 4,
+    "amp": 0.25,
+    "phase": 1.0
+   },
+   "obsolete": {
+    "year": 2015,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第5世代"
+   }
   },
   "chipG5": {
    "name": "第5世代チップ（10〜3nm・EUV）",
@@ -296,7 +350,18 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 30000,
    "volatility": 0.05,
    "marketDepth": 765,
-   "color": "#5a5ab0"
+   "color": "#5a5ab0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.4,
+    "phase": 0.0
+   },
+   "obsolete": {
+    "year": 2028,
+    "years": 10,
+    "floor": 0.35,
+    "note": "第6世代"
+   }
   },
   "chipG6": {
    "name": "第6世代チップ（2nm以下・GAA）",
@@ -310,7 +375,12 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 42000,
    "volatility": 0.05,
    "marketDepth": 595,
-   "color": "#4c4cc0"
+   "color": "#4c4cc0",
+   "cycle": {
+    "period": 4,
+    "amp": 0.25,
+    "phase": 1.0
+   }
   },
   "chip": {
    "name": "パッケージ済みチップ",
@@ -324,7 +394,12 @@ GAME_DATA.specs.semi.overlay = {
    "basePrice": 51430.0,
    "volatility": 0.05,
    "marketDepth": 765,
-   "color": "#404060"
+   "color": "#404060",
+   "cycle": {
+    "period": 4,
+    "amp": 0.3,
+    "phase": 0.0
+   }
   },
   "supercomp": {
    "name": "スーパーコンピュータ",

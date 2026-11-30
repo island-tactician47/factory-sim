@@ -290,13 +290,13 @@ GAME_DATA.specs.pharma.overlay = {
    "color": "#d9a0c9",
    "lot": 200
   },
-  "glass": {
-   "tier": 3,
-   "marketDepth": 36000
-  },
   "plastic": {
    "tier": 3,
    "marketDepth": 20000
+  },
+  "glass": {
+   "tier": 3,
+   "marketDepth": 36000
   }
  },
  "recipes": {
@@ -659,6 +659,62 @@ GAME_DATA.specs.pharma.overlay = {
    "label": "ブロックバスター（年商3億ドル以上の薬）を累計3個"
   }
  },
+ "events": [
+  {
+   "id": "drug_price_cut",
+   "segment": "drug",
+   "weight": 2,
+   "title": "薬価の引き下げ",
+   "text": "国が公定価格（薬価）を引き下げた。錠剤・ジェネリック・注射剤の売値が下がる。",
+   "effects": {
+    "tablet": 0.82,
+    "generic": 0.8,
+    "injectable": 0.88,
+    "inhaler": 0.9
+   },
+   "months": 24
+  },
+  {
+   "id": "drug_recall",
+   "segment": "drug",
+   "weight": 1,
+   "title": "副作用による回収",
+   "text": "ある薬に重い副作用が見つかり、製品の回収が広がった。剤形全体の信頼が落ち、売値が下がる。",
+   "effects": {
+    "tablet": 0.78,
+    "inhaler": 0.8,
+    "injectable": 0.8,
+    "biologic": 0.85
+   },
+   "months": 14
+  },
+  {
+   "id": "drug_rival",
+   "segment": "drug",
+   "weight": 2,
+   "title": "競合薬の先行",
+   "text": "競合が先に画期的な新薬を出した。バイオ医薬と注射剤の売値が落ちる。",
+   "effects": {
+    "biologic": 0.8,
+    "injectable": 0.88
+   },
+   "months": 18
+  },
+  {
+   "id": "drug_aging",
+   "segment": "drug",
+   "weight": 1,
+   "title": "高齢化で需要が伸びる",
+   "text": "高齢化で医薬品の需要が伸びている。",
+   "effects": {
+    "tablet": 1.1,
+    "generic": 1.1,
+    "injectable": 1.1,
+    "biologic": 1.1
+   },
+   "months": 18
+  }
+ ],
  "pipeline": {
   "forms": {
    "tablet": {

@@ -68,7 +68,11 @@
       let add = 0; for (const d of rd.drugs) if (d.item === k) add += d.size * ((state.day - d.day) / 360 < d.patent ? 1 : c.afterPatent);
       return 1 + add;
     },
-    depth(state, k) { return D().resources[k].marketDepth * this.growth(state) * this.researchMul(state, k) * this.drugMul(state, k); },
+    // 景気の波（特化：resources[k].cycle＝{ period（年）, amp, phase }）。平均は変わらない（1±amp）。日付だけで決まる（セーブに持たない）
+    cycleMul(state, k) { const c = D().resources[k].cycle; return c ? 1 + c.amp * Math.sin(2 * Math.PI * (state.day / 360) / c.period + (c.phase || 0)) : 1; },
+    // 競合の技術時計（半導体：resources[k].obsolete＝{ year（競合が次の世代に着く年）, years（値崩れにかかる年数）, floor（最小の倍率） }）：その年から、需要が floor まで下がっていく
+    obsoleteMul(state, k) { const o = D().resources[k].obsolete; if (!o) return 1; const y = (D().startYear || 1950) + state.day / 360; return y <= o.year ? 1 : 1 - (1 - o.floor) * Math.min(1, (y - o.year) / o.years); },
+    depth(state, k) { return D().resources[k].marketDepth * this.growth(state) * this.researchMul(state, k) * this.drugMul(state, k) * this.cycleMul(state, k) * this.obsoleteMul(state, k); },
     // 街の発展による売値の上がり（+倍率。売るときだけ。s.town が無ければ 0。画面には出さない）
     townMul(state, k) { return 1 + (state.town && window.Engine && Engine.townDemand ? Engine.townDemand(state, k) : 0); },
     priceIndex(state) { return Math.pow(1 + D().inflationPerYear, state.day / 360); },

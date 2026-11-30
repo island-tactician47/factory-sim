@@ -29,6 +29,7 @@
     <div class="sub">月次の利益（研究費・利息込み）</div><canvas class="chart" id="profChart"></canvas>
   </div>
   <div id="deals"></div>
+  <div id="orders"></div>
   <h2>本部別</h2>
   <div id="segs"></div>
   <div id="goalcard"></div>
@@ -233,6 +234,17 @@ function dealBody(s) {
     return `<div class="card" style="margin:6px 0"><div class="row"><b>${R.name}</b><span class="sub">契約単価 <b>${pstr}</b>/${R.unit}（市場の中値+${Math.round(cfg.premium * 100)}%・手数料と値崩れなし）</span></div>${body}</div>`;
   }).join('');
 }
+// 案件（重工特化の受注生産）：届いた案件を受けるか見送るか。受けると前払いが入り、納期までに出荷のたびに先に納める（足りないと前払いの返還＋違約金）
+function renderOrders(s) {
+  const c = G.orders; if (!c) { UI.html('orders', ''); return; }
+  const st = s.orders || { offers: [], active: [] }, R = G.resources, price = o => o.unit >= 100 ? M(o.unit) : '$' + o.unit.toFixed(2);
+  const act = st.active.map(o => { const left = Math.max(0, Math.ceil((o.due - s.day) / 30)), late = o.qty - o.delivered > 0 && left <= 2;
+    return `<div class="card" style="margin:6px 0"><div class="row"><b>${R[o.item].name}</b><span class="sub">単価 ${price(o)}／${R[o.item].unit}</span></div><div class="row"><span>納品 <b>${E.fmtNum(o.delivered)}</b> / ${E.fmtNum(o.qty)}${R[o.item].unit}</span><span class="${late ? 'bad' : 'sub'}">納期まで ${left}か月</span></div>${late ? `<div class="sub bad">足りないと、前払いの返還＋違約金 ${M((o.qty - o.delivered) * o.unit * (o.adv + o.penalty))}</div>` : ''}</div>`; }).join('');
+  const off = st.offers.map(o => `<div class="card" style="margin:6px 0"><div class="row"><b>${R[o.item].name} ${E.fmtNum(o.qty)}${R[o.item].unit}</b><span class="sub">納期 ${o.months}か月・あと${o.life}か月で見送り</span></div><div class="row"><span class="sub">単価 ${price(o)}（総額 ${M(o.qty * o.unit)}）・前払い ${Math.round(o.adv * 100)}%・違約金 ${Math.round(o.penalty * 100)}%</span><span class="btns"><button class="btn small" onclick="UI.act(s=>Engine.acceptOrder(s,${o.id}))">受ける</button> <button class="btn small" onclick="UI.act(s=>Engine.declineOrder(s,${o.id}))">見送る</button></span></div></div>`).join('');
+  UI.html('orders', UI.fold('f-orders', `<span><b>📋 案件（受注生産）</b><div class="sub">受注中 ${st.active.length}/${c.maxActive}件・届いている案件 ${st.offers.length}件</div></span>`,
+    `<div class="sub">案件を受けると前払いが入り、納期までに出荷のたびに先に納めます（市場より高い単価）。足りない分は前払いを返し、違約金を払います。工場の産出に見合う案件だけが届きます。</div>` +
+    (act ? '<h3 style="margin-top:8px">受注中</h3>' + act : '') + (off ? '<h3 style="margin-top:8px">届いている案件</h3>' + off : '<div class="sub" style="margin-top:8px">新しい案件を待っている（2か月ごと）。</div>'), false));
+}
 function renderDeals(s) {
   const n = s.contracts ? Object.keys(s.contracts).length : 0;
   UI.html('deals', UI.fold('f-deals', `<span><b>🤝 取引先（契約）</b><div class="sub">${n ? `契約中 ${n}件` : '契約すると、市場より高く自動で納品できる'}</div></span>`,
@@ -265,7 +277,7 @@ function renderTrend(s) {
 }
 
 function render(s) {
-  renderSummary(s); renderDeals(s); renderSegs(s); renderInvest(s); renderTrend(s);
+  renderSummary(s); renderDeals(s); renderOrders(s); renderSegs(s); renderInvest(s); renderTrend(s);
   const h = s.history.slice(-36);
   UI.spark($('revChart'), h.map(x => x.revenue), '#2f6f8f', { labels: true, fmt: M });
   UI.spark($('profChart'), h.map(x => x.profit), '#2e7d4f', { zero: true, labels: true, fmt: M });
