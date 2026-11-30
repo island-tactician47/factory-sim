@@ -45,6 +45,7 @@
 <script src="../data/events.js"></script>
 <script src="../data/eras.js"></script>
 <script src="../data/tree.js"></script>
+<script src="../data/tree_pre.js"></script>
 <script src="../data/specs.js"></script>
 <script src="../data/spec_auto.js"></script>
 <script src="../data/spec_chem.js"></script>
@@ -52,6 +53,7 @@
 <script src="../data/spec_heavy.js"></script>
 <script src="../data/spec_metal.js"></script>
 <script src="../data/spec_pharma.js"></script>
+<script src="../data/spec_pre.js"></script>
 <script src="../data/spec_semi.js"></script>
 <script src="../data/recipes.js"></script>
 <script src="../data/research.js"></script>
@@ -243,7 +245,8 @@ function renderInvest(s) {
       ${g.limit && !g.reached ? `<div class="row" style="margin-top:6px"><span class="sub">⏳ 期限：創業から ${Math.min(g.years, 999).toFixed(1)}年 ／ ${g.limit}年（${g.limitYear}年まで。残り ${Math.max(0, g.limit - g.years).toFixed(1)}年）</span><b class="num">${Math.min(100, g.limitRatio * 100).toFixed(0)}%</b></div>
       <div class="bar${g.limitRatio >= 1 ? ' full' : ''}"><i style="width:${Math.max(0, Math.min(100, g.limitRatio * 100))}%;${g.limitRatio >= 0.8 && g.limitRatio < 1 ? 'background:#c77d1e' : ''}"></i></div>` : ''}
       <div class="sub">${g.reached ? '' : '直近12か月の純利益 ' + M(g.profit12) + '　'}${(E.goalCfg().projects || []).map(k => g.built.includes(k) ? '<b class="good">✔ ' + E.projectLabel(s, k) + 'を完成</b>' : '<b class="bad">・ ' + E.projectLabel(s, k) + 'をまだ1基も完成させていない</b>').join('　')}${g.reached ? '<b class="good">達成済み：創業から ' + s.goal.years.toFixed(1) + '年（' + Math.floor(G.startYear + s.goal.years) + '年）／ 年間の純利益 ' + M(s.goal.profit) + '</b>' : ''}</div>
-      ${s.goal ? '' : '<div class="sub">12月の決算で、その年の純利益が目標以上で、' + (E.goalCfg().projects || []).map(k => E.projectLabel(s, k)).join('と') + 'を1基ずつ完成させていれば達成。目標は年間の純利益 ' + M(E.goalTarget(s)) + '（税引き後）。届くとスコア（早さ・自己資本比率・営業利益率）とランクが出る。</div>'}${s.failed && !s.goal ? '<div class="sub bad"><b>創業から' + E.goalCfg().limitYears + '年（' + (G.startYear + E.goalCfg().limitYears) + '年）が過ぎても、目標に届かなかった。</b>ゲームオーバーだが、続けて遊べる。</div>' : ''}${s.goal ? '' : '<div class="sub">噂では、目標を達成した社長には、二周目に、新しい道が開けるという。</div>'}</div>` : ''); }
+      ${g.extra && g.extra.parts.length && !g.reached ? '<div class="sub">' + g.extra.parts.map(p => (p.ok ? '<b class="good">✔ ' : '<b class="bad">・ ') + p.label + '：' + (p.pct ? (p.cur * 100).toFixed(0) + '% / ' + (p.need * 100).toFixed(0) + '%（今年）' : p.cur + ' / ' + p.need + '個') + '</b>').join('　') + '</div>' : ''}
+      ${s.goal ? '' : '<div class="sub">12月の決算で、その年の純利益が目標以上で、' + (E.goalCfg().specGoal ? E.goalDesc(s).join('、') : (E.goalCfg().projects || []).map(k => E.projectLabel(s, k)).join('と') + 'を1基ずつ完成させていれば達成') + '。目標は年間の純利益 ' + M(E.goalTarget(s)) + '（税引き後）。届くとスコア（早さ・自己資本比率・営業利益率）とランクが出る。</div>'}${s.failed && !s.goal ? '<div class="sub bad"><b>創業から' + E.goalCfg().limitYears + '年（' + (G.startYear + E.goalCfg().limitYears) + '年）が過ぎても、目標に届かなかった。</b>ゲームオーバーだが、続けて遊べる。</div>' : ''}${s.goal ? '' : '<div class="sub">噂では、目標を達成した社長には、二周目に、新しい道が開けるという。</div>'}</div>` : ''); }
   UI.html('invest', false ? `<div class="card sub">🔬 研究中：${E.researchName(s.research.active.id)}（月 ${M(E.researchMonthly(s, s.research.active.id))}）</div>` : '');
 }
 

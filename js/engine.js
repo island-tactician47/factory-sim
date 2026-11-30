@@ -27,6 +27,53 @@
     },
     markSpecUnlocked() { try { localStorage.setItem('factorySim.specUnlocked.v1', '1'); } catch (e) {} },
     specSelectable(id) { const sp = this.specs()[id]; if (!sp) return false; if (sp.ready) return true; try { return /[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1'; } catch (e) { return false; } },
+    // ---------- プレイ中に特化へ切り替える（入口の条件・強制売却・確認画面の内容） ----------
+    // 入口の条件：data/specs.js の entry＝{ nodes: 1周目のツリーのノード, min: 何枚以上開いているか }。特化をすでに選んでいたら選べない
+    specEntry(s, id) {
+      const sp = this.specs()[id]; if (!sp || sp.hidden) return { ok: false, reason: '不明な特化' };
+      if (s.spec && s.spec !== 'pre') return { ok: false, reason: s.spec === id ? '選んでいる特化' : '特化は1つだけ（すでに選んでいる）' };
+      if (!sp.ready) return { ok: false, reason: '準備中' };
+      if (s.spec !== 'pre') return { ok: false, reason: '特化モードで始めると選べる' };
+      const keys = Object.keys(this.treeNodes()).filter(n => this.nodeDef(n).specKey === id);   // その特化のキー工場（どれを選んでも同じ特化）
+      if (!keys.length) return { ok: false, reason: '入口がない' };
+      let best = null;
+      for (const k of keys) { const miss = (this.nodeDef(k).needs || []).filter(n => !this.nodeUnlocked(s, n)); if (!best || miss.length < best.miss.length) best = { k, miss }; if (!miss.length) return { ok: true, key: k, keys, reason: null }; }
+      return { ok: false, keys, reason: `先に「${best.miss.map(n => this.nodeName(n)).join('・')}」を開く` };
+    },
+    // 強制売却の計画：その特化で建てられなくなる工場（overlay.removeBuildings）の、完成済み・建設中・増設モジュール。時価（いまの建設費×物価指数）で売る
+    specSalePlan(s, id) {
+      const sp = this.specs()[id], ov = sp && sp.overlay, B = D().buildings, idx = this.priceIndex(s), rm = new Set((ov && ov.removeBuildings) || []);
+      const items = {}; let total = 0;
+      const add = (t, n, mod, building) => { if (!B[t]) return; const v = Math.round(B[t].cost * idx * (n + (building ? 0 : 0)) + B[t].cost * (this.moduleCfg().costMul || 0) * mod * idx); const it = items[t] || (items[t] = { type: t, name: B[t].name, n: 0, modules: 0, constructing: 0, value: 0 }); it.n += n; it.modules += mod; it.value += v; total += v; };
+      for (const t of rm) { const n = s.buildings[t] || 0; if (n > 0) add(t, n, s.plants.filter(p => p.type === t).reduce((a, p) => a + (p.modules || 0), 0)); }
+      for (const c of s.construction) if (rm.has(c.type)) { const it = items[c.type] || (items[c.type] = { type: c.type, name: B[c.type] ? B[c.type].name : c.type, n: 0, modules: 0, constructing: 0, value: 0 }); it.constructing++; const v = Math.round(((B[c.type] && B[c.type].cost) || 0) * idx); it.value += v; total += v; }
+      return { items: Object.values(items), total, count: Object.values(items).reduce((a, i) => a + i.n + i.constructing, 0) };
+    },
+    // 特化を選ぶ：選ぶ直前のセーブを別のキーに残す→特化外の工場を強制売却→特化のデータに切り替える。{ ok, msg, sold:{count,total} }
+    chooseSpec(s, id) {
+      const en = this.specEntry(s, id); if (!en.ok) return { ok: false, msg: en.reason };
+      try { localStorage.setItem('factorySim.preSpec.v1', JSON.stringify(s)); } catch (e) {}   // やり直し用（容量が足りなければ残さない）
+      const plan = this.specSalePlan(s, id), rm = new Set(this.specs()[id].overlay.removeBuildings || []);
+      this.ensureMap(s); const m = s.map;
+      for (const p of s.plants.filter(q => rm.has(q.type))) {   // 置かれた建物と、その増設モジュールを地図から外す
+        const kids = Object.keys(m.placed).filter(k => m.placed[k].parent === p.key); for (const k of kids) delete m.placed[k];
+        delete m.placed[p.key];
+      }
+      for (const c of s.construction.filter(q => rm.has(q.type))) { if (c.key) delete m.placed[c.key]; }
+      s.plants = s.plants.filter(p => !rm.has(p.type));
+      s.construction = s.construction.filter(c => !rm.has(c.type));
+      for (const t of rm) delete s.buildings[t];
+      s.cash += plan.total; s.month.construction -= plan.total;
+      // 1周目のツリーの解放は消える（特化のツリーに替わる）。解放権は使った分を戻す。残った工場のレシピは normalize が合わせる
+      s.nodes = {}; s.tickets = { earned: this.ticketsEarned(s), spent: 0 };
+      s.spec = id; this.applySpec(id);
+      for (const k of Object.keys(s.contracts || {})) if (!(this.contractCapacity(s, k) > 0)) delete s.contracts[k];   // もう作れない品目の契約は、違約金なしで終える
+      this.normalize(s);
+      const sp = this.specs()[id], msg = `${sp.icon || ''} ${sp.name}を選んだ。特化の外の工場${plan.count}件を売却（${this.fmtMoney(plan.total)}）`;
+      this.log(s, msg); this.chronicleAdd(s, msg, 'goal');
+      s.pendingEvents.push({ title: `${sp.icon || ''} ${sp.name}`, text: `${sp.line || ''}<br><br>特化の外の工場${plan.count}件を売却して、${this.fmtMoney(plan.total)}が入った。<br>技術ツリーが、${sp.name}のものに替わった。` });
+      return { ok: true, msg, sold: { count: plan.count, total: plan.total } };
+    },
     applySpec(id) {
       id = id || null;
       if (id === this._specNow) return;
@@ -39,10 +86,12 @@
       const ov = sp && sp.overlay;
       if (ov) {
         const T = ov.tree || {};
+        const lanes0 = T.lanes;
         if (T.keep) { const keep = {}; for (const nid of T.keep) if (G.tree.nodes[nid]) keep[nid] = G.tree.nodes[nid]; G.tree.nodes = keep; delete G.tree.lanes; }   // keep：元のノードのうち残すもの（あとは捨てる）
         for (const nid of T.remove || []) delete G.tree.nodes[nid];
         for (const nid in T.nodes || {}) G.tree.nodes[nid] = cl(T.nodes[nid]);
         Object.assign(G.tree.config, cl(T.config || {}));
+        if (lanes0) G.tree.lanes = cl(lanes0);   // 図の幹のレーン（tools/layout_tree.py が計算）
         for (const k in ov.resources || {}) G.resources[k] = Object.assign(G.resources[k] || {}, cl(ov.resources[k]));   // 元にあれば上書き（一部だけ）、無ければ追加
         for (const k of ov.productOrder || []) if (!G.productOrder.includes(k)) G.productOrder.push(k);
         if (ov.goal) Object.assign(G.goal, cl(ov.goal));
@@ -51,6 +100,7 @@
         for (const k in ov.plants || {}) G.plants[k] = cl(ov.plants[k]);
         for (const k in ov.buildings || {}) G.buildings[k] = Object.assign(G.buildings[k] || {}, cl(ov.buildings[k]));
         for (const k of ov.removeBuildings || []) if (G.buildings[k]) G.buildings[k].retired = true;
+        for (const nid in sp.xs || {}) if (G.tree.nodes[nid]) G.tree.nodes[nid].x = sp.xs[nid];   // 残した元のノードの、図での横の位置
       }
       this._specNow = id;
       this._costCache = null;
@@ -774,6 +824,35 @@
       return v;
     },
     // ゴールの金額：コロニーとAI防衛システム（goal.projects）の、各1基の年間利益の和の profitMultiplier 倍（名目。物価指数で増える）
+    // ---------- 特化の目標条件（goal.share＝売上の割合、goal.units＝販売台数の割合、goal.bb＝ブロックバスター）。12月の決算で、その年の分を判定する ----------
+    goalTrackKeys(cfg) { cfg = cfg || this.goalCfg(); if (!cfg) return []; const k = new Set(); for (const x of ((cfg.share && cfg.share.items) || [])) k.add(x); for (const x of ((cfg.bb && cfg.bb.items) || [])) k.add(x); return [...k]; },
+    goalTrackRow(m) { const ks = this.goalTrackKeys(); if (!ks.length) return {}; const g = {}; for (const k of ks) { const v = (m.revenue && m.revenue[k]) || 0; if (v) g[k] = Math.round(v); } return { gRev: g }; },
+    // その年（year）の分：売上の割合・台数の割合・品目別の年商
+    goalYearStats(s, year) {
+      const h = (s.history || []).filter(x => x.y === year), cfg = this.goalCfg() || {}, rev = {}, sold = {}; let total = 0;
+      for (const x of h) { total += x.revenue || 0; for (const k in (x.gRev || {})) rev[k] = (rev[k] || 0) + x.gRev[k]; for (const k in (x.sold || {})) sold[k] = (sold[k] || 0) + x.sold[k]; }
+      const sh = cfg.share ? (total > 0 ? cfg.share.items.reduce((a, k) => a + (rev[k] || 0), 0) / total : 0) : null;
+      const un = cfg.units ? (() => { const d = cfg.units.den.reduce((a, k) => a + (sold[k] || 0), 0); return d > 0 ? cfg.units.num.reduce((a, k) => a + (sold[k] || 0), 0) / d : 0; })() : null;
+      return { total, rev, sold, share: sh, units: un, months: h.length };
+    },
+    // 今年（12月の決算の年）の特化の条件を満たすか。条件が無ければ true。bb（ブロックバスター）は、決算のたびに、その年に年商が基準以上だった品目を累計に足す
+    goalExtra(s, year, record) {
+      const cfg = this.goalCfg(); if (!cfg || (!cfg.share && !cfg.units && !cfg.bb)) return { ok: true, parts: [] };
+      const st = this.goalYearStats(s, year), parts = [];
+      if (cfg.share) parts.push({ label: cfg.share.label, cur: st.share, need: cfg.share.min, ok: st.share >= cfg.share.min, pct: true });
+      if (cfg.units) parts.push({ label: cfg.units.label, cur: st.units, need: cfg.units.min, ok: st.units >= cfg.units.min, pct: true });
+      if (cfg.bb) {
+        const bb = (s.stats && s.stats.blockbusters) || {}, now = { ...bb };
+        for (const k of cfg.bb.items) if ((st.rev[k] || 0) >= cfg.bb.revenue) now[k] = true;
+        if (record) { s.stats = s.stats || {}; s.stats.blockbusters = now; }
+        const n = Object.keys(now).length; parts.push({ label: cfg.bb.label, cur: n, need: cfg.bb.count, ok: n >= cfg.bb.count, pct: false, names: Object.keys(now) });
+      }
+      return { ok: parts.every(p => p.ok), parts };
+    },
+    goalDesc(s) {   // 目標の文：特化の条件＋最終プロジェクト
+      const cfg = this.goalCfg() || {}, ps = (cfg.projects || []).map(k => this.projectLabel(s, k)), ex = [cfg.share && cfg.share.label, cfg.units && cfg.units.label, cfg.bb && cfg.bb.label].filter(Boolean);
+      return [...ex, ...(ps.length ? [ps.join('と') + 'を1基ずつ完成させる'] : [])];
+    },
     goalBase1950() { const cfg = this.goalCfg(); return cfg ? (cfg.projects || ['colony']).reduce((a, k) => a + this.chainProfit1950(k), 0) : 0; },
     goalTarget(s) { const cfg = this.goalCfg(); return cfg ? (cfg.target ? cfg.target : cfg.profitMultiplier * this.goalBase1950() * this.priceIndex(s)) : 0; },
     // ゴールの条件の最終プロジェクト（goal.projects＝コロニーとAI防衛システム）のうち、1基でも完成させたもの。すべて完成させたら colonyBuilt が true（洋上プラットフォームは数えない）
@@ -781,12 +860,12 @@
     colonyBuilt(s) { const cfg = this.goalCfg(), ps = (cfg && cfg.projects) || ['colony']; return this.projectsBuilt(s).length === ps.length; },
     // 進み具合：{ profit12（直近12か月の純利益）, target, ratio, colonyBuilt（コロニーを1基完成させたか）, eq（純資産。スコア用）, reached }
     // 最終プロジェクトの名前：技術ツリーに現れるまでは伏せ字（コロニー・AI防衛システム）
-    projectLabel(s, k) { return this.nodeVisible(s, k) ? D().resources[k].name : '？？？'; },
+    projectLabel(s, k) { return this.nodeVisible(s, this.nodeOfResource(k) || k) ? D().resources[k].name : '？？？'; },
     goalProgress(s) {
       const cfg = this.goalCfg(); if (!cfg) return null;
       const target = this.goalTarget(s), p12 = this.profit12(s);
       const years = s.day / DAYS_PER_YEAR, limit = cfg.limitYears || 0;   // 期限：創業からの年数（経営タブの目標カードに、進捗ゲージの下の期限ゲージとして出す）
-      return { profit12: p12, target, ratio: target > 0 ? p12 / target : 0, colonyBuilt: this.colonyBuilt(s), built: this.projectsBuilt(s), eq: this.equity(s), reached: !!s.goal, years, limit, limitRatio: limit > 0 ? years / limit : 0, limitYear: limit > 0 ? D().startYear + limit : 0 };
+      return { profit12: p12, target, ratio: target > 0 ? p12 / target : 0, colonyBuilt: this.colonyBuilt(s), built: this.projectsBuilt(s), eq: this.equity(s), reached: !!s.goal, extra: this.goalExtra(s, D().startYear + Math.floor(Math.max(0, s.day - 1) / DAYS_PER_YEAR), false), years, limit, limitRatio: limit > 0 ? years / limit : 0, limitYear: limit > 0 ? D().startYear + limit : 0 };
     },
     // 直近12か月の営業利益率（営業利益＝売上−原料−操業費−維持費−研究費−違約金）
     operatingMargin12(s) {
@@ -856,7 +935,7 @@
       this.log(s, `💀 ゲームオーバー：創業から${cfg.limitYears}年。目標を達成できなかった`);
       s.pendingEvents.push({
         title: '💀 ゲームオーバー', modal: true,
-        text: `創業から<b>${cfg.limitYears}年</b>（${D().startYear + cfg.limitYears}年）が過ぎた。<b>${this.companyName(s)}</b>は、目標（年間の純利益 ${this.fmtMoney(this.goalTarget(s))}と、コロニー・AI防衛システムの完成）に届かなかった。<br><br>ゲームオーバーだが、このまま続けて遊べる。経営タブの目的には、達成できなかったと残る。<br><br>噂では、目標を達成した社長には、二周目に、新しい道が開けるという。`
+        text: `創業から<b>${cfg.limitYears}年</b>（${D().startYear + cfg.limitYears}年）が過ぎた。<b>${this.companyName(s)}</b>は、目標（年間の純利益 ${this.fmtMoney(this.goalTarget(s))}${this.goalCfg().specGoal ? '。' + this.goalDesc(s).join('、') : 'と、コロニー・AI防衛システムの完成'}）に届かなかった。<br><br>ゲームオーバーだが、このまま続けて遊べる。経営タブの目的には、達成できなかったと残る。<br><br>噂では、目標を達成した社長には、二周目に、新しい道が開けるという。`
       });
       return true;
     },
@@ -866,7 +945,8 @@
       const h = s.history || [], last = h[h.length - 1];
       if (!last || last.m !== 12) return false;
       let yp = 0; for (const x of h) if (x.y === last.y) yp += x.profit || 0;
-      if (yp < this.goalTarget(s) || !this.colonyBuilt(s)) return false;
+      const ex = this.goalExtra(s, last.y, true);   // 特化の条件（売上の割合など）。ブロックバスターの累計は、利益が届かない年も記録する
+      if (yp < this.goalTarget(s) || !this.colonyBuilt(s) || !ex.ok) return false;
       const sc = this.calcScore(s), name = this.companyName(s), adv = this.scoreAdvice(sc, s);
       this.chronicleAdd(s, `🏆 目標達成（年間の純利益 ${this.fmtMoney(yp)}）`, 'goal');
       const chron = this.chronicleView(s, 40);
@@ -875,7 +955,7 @@
       const f = v => v.toFixed(0);
       s.pendingEvents.push({
         title: '🏆 目標達成', modal: true,
-        text: `<b>${name}</b>は創業から <b>${sc.years.toFixed(1)}年</b>で、年間の純利益 <b>${this.fmtMoney(yp)}</b>（目標の${this.fmtMoney(this.goalTarget(s))}）に届き、コロニーとAI防衛システムを完成させた。<br><br>ランク <b>${sc.rank}「${sc.title}」</b>・スコア <b>${s.goal.score}点</b><br>早さ ${f(sc.speed)}／自己資本比率 ${f(sc.equityRatio)}／営業利益率 ${f(sc.margin)}${sc.penalty ? '／減点 −' + f(sc.penalty) : ''}<br><br><b>次は</b><br>${adv.tip}<br><br><b>社史</b><br><span class="sub">${chron.map(e => `${e.y}年${e.m}月　${e.t}`).join('<br>')}</span><br><br>このまま続けて遊べる。記録（社史つき）はランチャーに残る。<br>二周目には、新しい道が開けるらしい。`,
+        text: `<b>${name}</b>は創業から <b>${sc.years.toFixed(1)}年</b>で、年間の純利益 <b>${this.fmtMoney(yp)}</b>（目標の${this.fmtMoney(this.goalTarget(s))}）に届き、${this.goalCfg().specGoal ? this.goalDesc(s).join('、') + 'を満たした' : 'コロニーとAI防衛システムを完成させた'}。<br><br>ランク <b>${sc.rank}「${sc.title}」</b>・スコア <b>${s.goal.score}点</b><br>早さ ${f(sc.speed)}／自己資本比率 ${f(sc.equityRatio)}／営業利益率 ${f(sc.margin)}${sc.penalty ? '／減点 −' + f(sc.penalty) : ''}<br><br><b>次は</b><br>${adv.tip}<br><br><b>社史</b><br><span class="sub">${chron.map(e => `${e.y}年${e.m}月　${e.t}`).join('<br>')}</span><br><br>このまま続けて遊べる。記録（社史つき）はランチャーに残る。<br>二周目には、新しい道が開けるらしい。`,
         goal: { v: 1, spec: s.spec || null, company: name, diff: s.difficulty, years: Math.round(sc.years * 10) / 10, score: s.goal.score, rank: sc.rank, title: sc.title, profit: Math.round(yp), at: Date.now(),
           parts: { speed: Math.round(sc.speed), equity: Math.round(sc.equityRatio), margin: Math.round(sc.margin), penalty: Math.round(sc.penalty) }, next: adv.next, tip: adv.tip, chron: chron.map(e => [e.y, e.m, e.t]) }
       });
@@ -1095,6 +1175,7 @@
     // ノードを選んで開く（解放権を使う）
     selectNode(s, id) {
       const d = this.nodeDef(id); if (!d) return { ok: false, msg: '不明なノード' };
+      if (d.specKey) return { ok: false, msg: 'キー工場は、「この道を選ぶ」から（長押し）' };
       const st = this.nodeState(s, id);
       if (st.unlocked) return { ok: false, msg: 'もう開いている' };
       if (!st.canUnlock) return { ok: false, msg: st.reason || '開けない' };
@@ -2331,7 +2412,7 @@
         prices, revenue, cost, profit: revenue - cost, capex: m.construction, principal: m.principal, borrowed: m.borrowed,
         cash: s.cash, debt: this.totalDebt(s),
         bs: { inv: this.inventoryValue(s), fixed: this.assetValue(s), loans: Object.values(s.loans).reduce((a, l) => a + l.principal, 0), od: s.overdraft || 0 }, odDraw: m.odDraw || 0,   // 財務三表用：棚卸資産・設備の評価額・借入金・当座貸越（月末）／当座貸越の借り増し
-        produced: { ...m.produced }, ...(m.noSupply ? {} : { consumed: { ...(m.consumed || {}) } }), sold: { ...m.sold }, lostCrude: m.lostCrude, refined: m.refined,
+        produced: { ...m.produced }, ...(m.noSupply ? {} : { consumed: { ...(m.consumed || {}) } }), sold: { ...m.sold }, ...this.goalTrackRow(m), lostCrude: m.lostCrude, refined: m.refined,
         costs: { purchase: m.purchase, opex: m.opex, fixed: m.fixed, interest: m.interest, research: m.research || 0, refund: m.refund || 0, ...(m.penalty ? { penalty: m.penalty } : {}), ...(tax > 0 ? { tax } : {}) }, segPL: this.roundSegPL(m.seg)
       });
       if (s.history.length > 600) s.history.shift();

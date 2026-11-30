@@ -1619,6 +1619,25 @@ GAME_DATA.specs.chem.overlay = {
   "evFactory"
  ],
  "goal": {
-  "projects": []
+  "projects": [],
+  "specGoal": true,
+  "share": {
+   "items": [
+    "fineChem",
+    "photoresist",
+    "hpChem",
+    "cmp",
+    "etchGas",
+    "specialGas",
+    "cathode",
+    "anode",
+    "electrolyte",
+    "carbonFiber",
+    "api",
+    "agrochem"
+   ],
+   "min": 0.6,
+   "label": "機能性材料・ライフサイエンス・アグリの売上が全体の6割以上"
+  }
  }
 };

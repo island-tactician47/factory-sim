@@ -469,24 +469,26 @@ GAME_DATA.specs.metal.overlay = {
    "marketDepth": 12024,
    "color": "#9aaab0"
   },
+  "coal": {
+   "tier": 3
+  },
+  "lithiumOre": {
+   "tier": 3
+  },
   "copperore": {
    "tier": 3
   },
-  "ironore": {
-   "tier": 3
-  },
-  "rareMetal": {
-   "tier": 3
+  "aluminum": {
+   "tier": 3,
+   "basePrice": 354.0,
+   "marketDepth": 4159
   },
   "cable": {
    "tier": 3,
    "basePrice": 4060.0,
    "marketDepth": 3000
   },
-  "bauxite": {
-   "tier": 3
-  },
-  "lithiumOre": {
+  "rareMetal": {
    "tier": 3
   },
   "copper": {
@@ -494,13 +496,11 @@ GAME_DATA.specs.metal.overlay = {
    "basePrice": 710.0,
    "marketDepth": 1500
   },
-  "coal": {
+  "bauxite": {
    "tier": 3
   },
-  "aluminum": {
-   "tier": 3,
-   "basePrice": 354.0,
-   "marketDepth": 4159
+  "ironore": {
+   "tier": 3
   }
  },
  "recipes": {
@@ -1036,6 +1036,18 @@ GAME_DATA.specs.metal.overlay = {
   "evFactory"
  ],
  "goal": {
-  "projects": []
+  "projects": [],
+  "specGoal": true,
+  "share": {
+   "items": [
+    "specialSteel",
+    "highAlloy",
+    "refinedRare",
+    "copperRefined",
+    "lithiumCmp"
+   ],
+   "min": 0.6,
+   "label": "高付加価値品（特殊鋼・高機能合金・高純度金属・リチウム化合物）の売上が全体の6割以上"
+  }
  }
 };

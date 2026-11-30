@@ -370,36 +370,15 @@ GAME_DATA.specs.heavy.overlay = {
    "color": "#404048",
    "lot": 200
   },
-  "aiDefense": {
-   "tier": 3,
-   "basePrice": 120000000.0,
-   "marketDepth": 20
-  },
-  "semiconductor": {
-   "tier": 3,
-   "marketDepth": 10400
-  },
-  "commGear": {
-   "tier": 3,
-   "marketDepth": 18000
-  },
-  "ironore": {
-   "tier": 3
-  },
   "alloy": {
    "tier": 3,
    "basePrice": 900.0,
    "marketDepth": 800
   },
-  "offshore": {
+  "aircraft": {
    "tier": 3,
-   "basePrice": 24000000.0,
-   "marketDepth": 20
-  },
-  "weapon": {
-   "tier": 3,
-   "basePrice": 8720.0,
-   "marketDepth": 900
+   "basePrice": 1500000.0,
+   "marketDepth": 3
   },
   "aluminum": {
    "tier": 3,
@@ -409,37 +388,58 @@ GAME_DATA.specs.heavy.overlay = {
    "tier": 3,
    "marketDepth": 30000
   },
-  "steel": {
-   "tier": 3,
-   "basePrice": 110.0,
-   "marketDepth": 8000
-  },
-  "ship": {
-   "tier": 3,
-   "basePrice": 2859390.0,
-   "marketDepth": 1
-  },
-  "explosive": {
-   "tier": 3,
-   "marketDepth": 8000
-  },
-  "coal": {
+  "ironore": {
    "tier": 3
+  },
+  "aiDefense": {
+   "tier": 3,
+   "basePrice": 120000000.0,
+   "marketDepth": 20
   },
   "rocket": {
    "tier": 3,
    "basePrice": 2400000.0,
    "marketDepth": 2
   },
+  "explosive": {
+   "tier": 3,
+   "marketDepth": 8000
+  },
+  "steel": {
+   "tier": 3,
+   "basePrice": 110.0,
+   "marketDepth": 8000
+  },
+  "semiconductor": {
+   "tier": 3,
+   "marketDepth": 10400
+  },
+  "commGear": {
+   "tier": 3,
+   "marketDepth": 18000
+  },
+  "ship": {
+   "tier": 3,
+   "basePrice": 2859390.0,
+   "marketDepth": 1
+  },
+  "weapon": {
+   "tier": 3,
+   "basePrice": 8720.0,
+   "marketDepth": 900
+  },
   "powerEquip": {
    "tier": 3,
    "basePrice": 76910.0,
    "marketDepth": 150
   },
-  "aircraft": {
+  "offshore": {
    "tier": 3,
-   "basePrice": 1500000.0,
-   "marketDepth": 3
+   "basePrice": 24000000.0,
+   "marketDepth": 20
+  },
+  "coal": {
+   "tier": 3
   }
  },
  "recipes": {
@@ -977,6 +977,10 @@ GAME_DATA.specs.heavy.overlay = {
   "evFactory"
  ],
  "goal": {
-  "projects": []
+  "projects": [
+   "offshore",
+   "aiDefense"
+  ],
+  "specGoal": true
  }
 };

@@ -259,21 +259,21 @@ GAME_DATA.specs.comm.overlay = {
    "marketDepth": 1020,
    "color": "#8070d0"
   },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
+  },
   "semiconductor": {
    "tier": 3,
    "marketDepth": 10400
-  },
-  "silica": {
-   "tier": 3,
-   "marketDepth": 20000000
   },
   "copper": {
    "tier": 3,
    "marketDepth": 30000
   },
-  "plastic": {
+  "silica": {
    "tier": 3,
-   "marketDepth": 20000
+   "marketDepth": 20000000
   }
  },
  "recipes": {
@@ -601,6 +601,14 @@ GAME_DATA.specs.comm.overlay = {
   "evFactory"
  ],
  "goal": {
-  "projects": []
+  "projects": [],
+  "specGoal": true,
+  "share": {
+   "items": [
+    "netService"
+   ],
+   "min": 0.6,
+   "label": "通信網の運用収入が売上の6割以上"
+  }
  }
 };

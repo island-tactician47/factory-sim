@@ -643,6 +643,19 @@ GAME_DATA.specs.pharma.overlay = {
   "evFactory"
  ],
  "goal": {
-  "projects": []
+  "projects": [],
+  "specGoal": true,
+  "bb": {
+   "items": [
+    "tablet",
+    "generic",
+    "inhaler",
+    "injectable",
+    "biologic"
+   ],
+   "revenue": 300000000,
+   "count": 3,
+   "label": "ブロックバスター（年商3億ドル以上の薬）を累計3個"
+  }
  }
 };

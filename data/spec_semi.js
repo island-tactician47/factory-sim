@@ -662,6 +662,9 @@ GAME_DATA.specs.semi.overlay = {
   "evFactory"
  ],
  "goal": {
-  "projects": []
+  "projects": [
+   "supercomp"
+  ],
+  "specGoal": true
  }
 };

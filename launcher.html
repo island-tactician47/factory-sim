@@ -66,6 +66,7 @@
 <script src="data/events.js"></script>
 <script src="data/eras.js"></script>
 <script src="data/tree.js"></script>
+<script src="data/tree_pre.js"></script>
 <script src="data/specs.js"></script>
 <script src="data/spec_auto.js"></script>
 <script src="data/spec_chem.js"></script>
@@ -73,6 +74,7 @@
 <script src="data/spec_heavy.js"></script>
 <script src="data/spec_metal.js"></script>
 <script src="data/spec_pharma.js"></script>
+<script src="data/spec_pre.js"></script>
 <script src="data/spec_semi.js"></script>
 <script src="data/recipes.js"></script>
 <script src="data/research.js"></script>
@@ -99,25 +101,29 @@ let chosenSpec = null;   // 特化（null＝1周目と同じ）
 function renderSpecs() {
   const el = $('specs'), sp = Engine.specs();
   if (!Object.keys(sp).length) { el.innerHTML = ''; return; }
+  const dev = (() => { try { return /[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1'; } catch (e) { return false; } })();
   if (!Engine.specUnlocked()) { el.innerHTML = '<div class="card"><h3>🔒 特化モード</h3><div class="sub">一度目標を達成すると、2周目から選べる。</div></div>'; chosenSpec = null; updateStart(); return; }
   const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  el.innerHTML = '<h2>特化（2周目〜）</h2>' + `<div class="card diff ${chosenSpec === null ? 'on' : ''}" onclick="chooseSpec(null)"><div class="row"><h3>🏭 特化しない</h3></div><div class="sub">1周目と同じ技術ツリー。</div></div>` +
-    Object.entries(sp).map(([k, d]) => { const ok = Engine.specSelectable(k);
-      return `<div class="card diff ${chosenSpec === k ? 'on' : ''}" style="${ok ? '' : 'opacity:.5'}" onclick="chooseSpec('${k}')"><div class="row"><h3>${d.icon} ${esc(d.name)}</h3>${ok ? '' : '<span class="num">準備中</span>'}</div><div class="sub">${esc(d.line)}</div>${chosenSpec === k ? '<ul class="sub" style="margin:6px 0 0 16px">' + d.confirm.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}</div>`; }).join('');
+  // 通常（1周目と同じ）／特化モード（特化前のツリーから始めて、キー工場を選ぶと特化が決まる）。開発用だけ、特化を直接選べる
+  el.innerHTML = '<h2>モード（2周目〜）</h2>' + `<div class="card diff ${chosenSpec === null ? 'on' : ''}" onclick="chooseSpec(null)"><div class="row"><h3>🏭 通常</h3></div><div class="sub">1周目と同じ技術ツリー。</div></div>` +
+    `<div class="card diff ${chosenSpec === 'pre' ? 'on' : ''}" onclick="chooseSpec('pre')"><div class="row"><h3>🧭 特化モード</h3></div><div class="sub">共通の根（精製所・窯業・鉱山）から始めて、キー工場を選ぶと、7つの特化（化学深・金属深・半導体・通信・製薬・自動車・重工）のどれかが決まる。決めると後戻りできない。</div></div>` +
+    (dev ? '<h2>開発用：特化を直接選ぶ</h2>' + Object.entries(sp).filter(([k, d]) => !d.hidden).map(([k, d]) => { const ok = Engine.specSelectable(k);
+      return `<div class="card diff ${chosenSpec === k ? 'on' : ''}" style="${ok ? '' : 'opacity:.5'}" onclick="chooseSpec('${k}')"><div class="row"><h3>${d.icon} ${esc(d.name)}</h3>${ok ? '' : '<span class="num">準備中</span>'}</div><div class="sub">${esc(d.line)}</div></div>`; }).join('') : '');
   updateStart();
 }
 function chooseSpec(k) { if (k && !Engine.specSelectable(k)) return; chosenSpec = k; renderSpecs(); }
+const needHold = () => chosenSpec && chosenSpec !== 'pre';   // 特化を直接選ぶ（開発用）ときだけ長押し。特化モード（pre）は、始めるだけなので普通に押す
 function updateStart() {
   const b = $('startBtn'), h = $('startHint'); if (!b) return;
-  b.textContent = chosenSpec ? `${Engine.specs()[chosenSpec].icon} ${Engine.specs()[chosenSpec].name}で創業する（長押し2秒）` : 'この難易度で創業する';
-  h.textContent = chosenSpec ? '特化は一度選ぶと後戻りできない。誤タップ防止のため、ボタンを2秒押し続ける。' : '';
+  b.textContent = chosenSpec === 'pre' ? '🧭 特化モードで創業する' : needHold() ? `${Engine.specs()[chosenSpec].icon} ${Engine.specs()[chosenSpec].name}で創業する（長押し2秒）` : 'この難易度で創業する';
+  h.textContent = chosenSpec === 'pre' ? '特化前のツリーから始める。キー工場を選ぶと、特化が決まる（後戻りできない）。' : needHold() ? '開発用：特化を直接選ぶ。誤タップ防止のため、ボタンを2秒押し続ける。' : '';
 }
 // 特化を選んだときは長押し（2秒）で創業
 let holdT = null;
-function startClick() { if (!chosenSpec) newGame(); }
+function startClick() { if (!needHold()) newGame(); }
 (function () {
   const b = $('startBtn'); if (!b) return;
-  const begin = ev => { if (!chosenSpec) return; ev.preventDefault(); clearTimeout(holdT); b.style.background = 'linear-gradient(90deg,var(--accent) 0%,var(--accent) 0%)'; b.style.transition = 'none'; b.dataset.h = '1'; const t0 = Date.now(); const tick = () => { if (b.dataset.h !== '1') return; const k = Math.min(1, (Date.now() - t0) / 2000); b.style.background = `linear-gradient(90deg,#d9a441 ${k * 100}%,var(--accent) ${k * 100}%)`; if (k >= 1) { b.dataset.h = '0'; newGame(); } else holdT = setTimeout(tick, 40); }; tick(); };
+  const begin = ev => { if (!needHold()) return; ev.preventDefault(); clearTimeout(holdT); b.style.background = 'linear-gradient(90deg,var(--accent) 0%,var(--accent) 0%)'; b.style.transition = 'none'; b.dataset.h = '1'; const t0 = Date.now(); const tick = () => { if (b.dataset.h !== '1') return; const k = Math.min(1, (Date.now() - t0) / 2000); b.style.background = `linear-gradient(90deg,#d9a441 ${k * 100}%,var(--accent) ${k * 100}%)`; if (k >= 1) { b.dataset.h = '0'; newGame(); } else holdT = setTimeout(tick, 40); }; tick(); };
   const end = () => { b.dataset.h = '0'; clearTimeout(holdT); b.style.background = ''; };
   b.addEventListener('pointerdown', begin); b.addEventListener('pointerup', end); b.addEventListener('pointerleave', end); b.addEventListener('pointercancel', end);
 })();

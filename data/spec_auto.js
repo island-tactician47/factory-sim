@@ -396,26 +396,14 @@ GAME_DATA.specs.auto.overlay = {
    "tier": 3,
    "marketDepth": 160000
   },
-  "lithium": {
+  "aluminum": {
    "tier": 3,
-   "marketDepth": 2000
+   "marketDepth": 48000
   },
-  "ev": {
+  "car": {
    "tier": 3,
-   "basePrice": 42740.0,
-   "marketDepth": 1040
-  },
-  "copper": {
-   "tier": 3,
-   "marketDepth": 30000
-  },
-  "tire": {
-   "tier": 3,
-   "marketDepth": 30000
-  },
-  "semiconductor": {
-   "tier": 3,
-   "marketDepth": 10400
+   "basePrice": 20120.0,
+   "marketDepth": 1680
   },
   "glass": {
    "tier": 3,
@@ -425,14 +413,26 @@ GAME_DATA.specs.auto.overlay = {
    "tier": 3,
    "marketDepth": 20000
   },
-  "car": {
+  "semiconductor": {
    "tier": 3,
-   "basePrice": 20120.0,
-   "marketDepth": 1680
+   "marketDepth": 10400
   },
-  "aluminum": {
+  "ev": {
    "tier": 3,
-   "marketDepth": 48000
+   "basePrice": 42740.0,
+   "marketDepth": 1040
+  },
+  "lithium": {
+   "tier": 3,
+   "marketDepth": 2000
+  },
+  "copper": {
+   "tier": 3,
+   "marketDepth": 30000
+  },
+  "tire": {
+   "tier": 3,
+   "marketDepth": 30000
   }
  },
  "recipes": {
@@ -906,6 +906,22 @@ GAME_DATA.specs.auto.overlay = {
   "satelliteFactory"
  ],
  "goal": {
-  "projects": []
+  "projects": [],
+  "specGoal": true,
+  "units": {
+   "num": [
+    "adHev",
+    "adEv"
+   ],
+   "den": [
+    "car",
+    "hev",
+    "adHev",
+    "ev",
+    "adEv"
+   ],
+   "min": 0.7,
+   "label": "自動運転車が販売台数の7割以上"
+  }
  }
 };
