@@ -6435,16 +6435,16 @@ window.GAME_DATA.spritesBL = {
  },
  "polysiliconFactory": {
   "fw": 6,
-  "fd": 5,
+  "fd": 6,
   "r": [
    {
     "file": "../assets/bl/polysiliconFactory_r0.png",
-    "w": 363.0,
-    "h": 210.5,
-    "ax": 181.5,
+    "w": 395.0,
+    "h": 218.0,
+    "ax": 197.5,
     "ay": 126.6,
     "fw": 6,
-    "fd": 5,
+    "fd": 6,
     "fx": [
      {
       "k": "smoke",
@@ -6462,11 +6462,11 @@ window.GAME_DATA.spritesBL = {
    },
    {
     "file": "../assets/bl/polysiliconFactory_r1.png",
-    "w": 363.0,
-    "h": 204.5,
-    "ax": 181.5,
-    "ay": 120.6,
-    "fw": 5,
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
     "fd": 6,
     "fx": [
      {
@@ -6485,12 +6485,12 @@ window.GAME_DATA.spritesBL = {
    },
    {
     "file": "../assets/bl/polysiliconFactory_r2.png",
-    "w": 363.0,
-    "h": 215.5,
-    "ax": 181.5,
+    "w": 395.0,
+    "h": 223.0,
+    "ax": 197.5,
     "ay": 131.6,
     "fw": 6,
-    "fd": 5,
+    "fd": 6,
     "fx": [
      {
       "k": "smoke",
@@ -6508,11 +6508,11 @@ window.GAME_DATA.spritesBL = {
    },
    {
     "file": "../assets/bl/polysiliconFactory_r3.png",
-    "w": 363.0,
-    "h": 230.5,
-    "ax": 181.5,
+    "w": 395.0,
+    "h": 238.0,
+    "ax": 197.5,
     "ay": 146.6,
-    "fw": 5,
+    "fw": 6,
     "fd": 6,
     "fx": [
      {
@@ -6528,6 +6528,3702 @@ window.GAME_DATA.spritesBL = {
       "s": 1.3
      }
     ]
+   }
+  ]
+ },
+ "ethylenePlant": {
+  "fw": 12,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/ethylenePlant_r0.png",
+    "w": 587.0,
+    "h": 402.0,
+    "ax": 293.5,
+    "ay": 267.6,
+    "fw": 12,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/ethylenePlant_r1.png",
+    "w": 587.0,
+    "h": 346.5,
+    "ax": 293.5,
+    "ay": 212.1,
+    "fw": 6,
+    "fd": 12
+   },
+   {
+    "file": "../assets/bl/ethylenePlant_r2.png",
+    "w": 587.0,
+    "h": 348.0,
+    "ax": 293.5,
+    "ay": 213.6,
+    "fw": 12,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/ethylenePlant_r3.png",
+    "w": 587.0,
+    "h": 419.0,
+    "ax": 293.5,
+    "ay": 285.1,
+    "fw": 6,
+    "fd": 12
+   }
+  ]
+ },
+ "module_ethylenePlant": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_ethylenePlant_r0.png",
+    "w": 235.0,
+    "h": 206.5,
+    "ax": 117.5,
+    "ay": 151.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_ethylenePlant_r1.png",
+    "w": 235.5,
+    "h": 182.0,
+    "ax": 117.5,
+    "ay": 126.6,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_ethylenePlant_r2.png",
+    "w": 235.0,
+    "h": 192.0,
+    "ax": 117.5,
+    "ay": 136.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_ethylenePlant_r3.png",
+    "w": 235.5,
+    "h": 216.5,
+    "ax": 117.5,
+    "ay": 161.1,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "aromaticsPlant": {
+  "fw": 6,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/aromaticsPlant_r0.png",
+    "w": 395.0,
+    "h": 290.0,
+    "ax": 197.5,
+    "ay": 198.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/aromaticsPlant_r1.png",
+    "w": 395.0,
+    "h": 227.0,
+    "ax": 197.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/aromaticsPlant_r2.png",
+    "w": 395.0,
+    "h": 279.0,
+    "ax": 197.5,
+    "ay": 187.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/aromaticsPlant_r3.png",
+    "w": 395.0,
+    "h": 351.5,
+    "ax": 197.5,
+    "ay": 260.1,
+    "fw": 6,
+    "fd": 6
+   }
+  ]
+ },
+ "module_aromaticsPlant": {
+  "fw": 3,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_aromaticsPlant_r0.png",
+    "w": 203.0,
+    "h": 179.5,
+    "ax": 101.5,
+    "ay": 131.1,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_aromaticsPlant_r1.png",
+    "w": 203.0,
+    "h": 177.5,
+    "ax": 101.5,
+    "ay": 129.1,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_aromaticsPlant_r2.png",
+    "w": 203.0,
+    "h": 186.5,
+    "ax": 101.5,
+    "ay": 138.1,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_aromaticsPlant_r3.png",
+    "w": 203.0,
+    "h": 212.0,
+    "ax": 101.5,
+    "ay": 163.6,
+    "fw": 3,
+    "fd": 3
+   }
+  ]
+ },
+ "c1Plant": {
+  "fw": 6,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/c1Plant_r0.png",
+    "w": 459.0,
+    "h": 357.5,
+    "ax": 229.5,
+    "ay": 252.1,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/c1Plant_r1.png",
+    "w": 459.0,
+    "h": 278.5,
+    "ax": 229.5,
+    "ay": 173.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/c1Plant_r2.png",
+    "w": 459.0,
+    "h": 273.5,
+    "ax": 229.5,
+    "ay": 168.1,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/c1Plant_r3.png",
+    "w": 459.0,
+    "h": 366.5,
+    "ax": 229.5,
+    "ay": 261.1,
+    "fw": 8,
+    "fd": 6
+   }
+  ]
+ },
+ "module_c1Plant": {
+  "fw": 2,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_c1Plant_r0.png",
+    "w": 203.0,
+    "h": 205.0,
+    "ax": 101.5,
+    "ay": 156.6,
+    "fw": 2,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_c1Plant_r1.png",
+    "w": 203.0,
+    "h": 165.0,
+    "ax": 101.5,
+    "ay": 116.6,
+    "fw": 4,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_c1Plant_r2.png",
+    "w": 203.0,
+    "h": 172.0,
+    "ax": 101.5,
+    "ay": 123.6,
+    "fw": 2,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_c1Plant_r3.png",
+    "w": 203.0,
+    "h": 219.0,
+    "ax": 101.5,
+    "ay": 170.6,
+    "fw": 4,
+    "fd": 2
+   }
+  ]
+ },
+ "batteryMaterialsFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/batteryMaterialsFactory_r0.png",
+    "w": 331.0,
+    "h": 221.5,
+    "ax": 165.5,
+    "ay": 144.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/batteryMaterialsFactory_r1.png",
+    "w": 331.0,
+    "h": 231.5,
+    "ax": 165.5,
+    "ay": 154.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/batteryMaterialsFactory_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/batteryMaterialsFactory_r3.png",
+    "w": 331.0,
+    "h": 211.0,
+    "ax": 165.5,
+    "ay": 134.1,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_batteryMaterialsFactory": {
+  "fw": 3,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_batteryMaterialsFactory_r0.png",
+    "w": 171.0,
+    "h": 141.5,
+    "ax": 85.5,
+    "ay": 100.1,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_batteryMaterialsFactory_r1.png",
+    "w": 171.0,
+    "h": 126.0,
+    "ax": 85.5,
+    "ay": 84.6,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_batteryMaterialsFactory_r2.png",
+    "w": 171.0,
+    "h": 116.0,
+    "ax": 85.5,
+    "ay": 74.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_batteryMaterialsFactory_r3.png",
+    "w": 171.0,
+    "h": 132.0,
+    "ax": 85.5,
+    "ay": 90.6,
+    "fw": 2,
+    "fd": 3
+   }
+  ]
+ },
+ "carbonFiberFactory": {
+  "fw": 8,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/carbonFiberFactory_r0.png",
+    "w": 395.5,
+    "h": 226.0,
+    "ax": 197.5,
+    "ay": 134.6,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/carbonFiberFactory_r1.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 4,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/carbonFiberFactory_r2.png",
+    "w": 395.5,
+    "h": 220.5,
+    "ax": 197.5,
+    "ay": 129.1,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/carbonFiberFactory_r3.png",
+    "w": 395.0,
+    "h": 246.5,
+    "ax": 197.5,
+    "ay": 155.1,
+    "fw": 4,
+    "fd": 8
+   }
+  ]
+ },
+ "module_carbonFiberFactory": {
+  "fw": 4,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_carbonFiberFactory_r0.png",
+    "w": 203.0,
+    "h": 137.0,
+    "ax": 101.5,
+    "ay": 88.6,
+    "fw": 4,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_carbonFiberFactory_r1.png",
+    "w": 203.0,
+    "h": 137.5,
+    "ax": 101.5,
+    "ay": 89.1,
+    "fw": 2,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_carbonFiberFactory_r2.png",
+    "w": 203.0,
+    "h": 136.0,
+    "ax": 101.5,
+    "ay": 87.6,
+    "fw": 4,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_carbonFiberFactory_r3.png",
+    "w": 203.0,
+    "h": 133.5,
+    "ax": 101.5,
+    "ay": 85.1,
+    "fw": 2,
+    "fd": 4
+   }
+  ]
+ },
+ "fluorineGasFactory": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/fluorineGasFactory_r0.png",
+    "w": 267.0,
+    "h": 194.5,
+    "ax": 133.5,
+    "ay": 131.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/fluorineGasFactory_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/fluorineGasFactory_r2.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/fluorineGasFactory_r3.png",
+    "w": 267.0,
+    "h": 195.0,
+    "ax": 133.5,
+    "ay": 132.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "module_fluorineGasFactory": {
+  "fw": 2,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_fluorineGasFactory_r0.png",
+    "w": 139.0,
+    "h": 146.0,
+    "ax": 69.5,
+    "ay": 112.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_fluorineGasFactory_r1.png",
+    "w": 139.0,
+    "h": 122.5,
+    "ax": 69.5,
+    "ay": 88.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_fluorineGasFactory_r2.png",
+    "w": 139.0,
+    "h": 135.5,
+    "ax": 69.5,
+    "ay": 101.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_fluorineGasFactory_r3.png",
+    "w": 139.0,
+    "h": 158.5,
+    "ax": 69.5,
+    "ay": 124.6,
+    "fw": 2,
+    "fd": 2
+   }
+  ]
+ },
+ "activeIngredientFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/activeIngredientFactory_r0.png",
+    "w": 331.0,
+    "h": 252.5,
+    "ax": 165.5,
+    "ay": 175.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/activeIngredientFactory_r1.png",
+    "w": 331.0,
+    "h": 226.5,
+    "ax": 165.5,
+    "ay": 149.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/activeIngredientFactory_r2.png",
+    "w": 331.0,
+    "h": 229.5,
+    "ax": 165.5,
+    "ay": 152.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/activeIngredientFactory_r3.png",
+    "w": 331.0,
+    "h": 261.5,
+    "ax": 165.5,
+    "ay": 184.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_activeIngredientFactory": {
+  "fw": 2,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_activeIngredientFactory_r0.png",
+    "w": 139.0,
+    "h": 159.0,
+    "ax": 69.5,
+    "ay": 125.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_activeIngredientFactory_r1.png",
+    "w": 139.0,
+    "h": 147.5,
+    "ax": 69.5,
+    "ay": 113.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_activeIngredientFactory_r2.png",
+    "w": 139.0,
+    "h": 147.5,
+    "ax": 69.5,
+    "ay": 113.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_activeIngredientFactory_r3.png",
+    "w": 139.0,
+    "h": 159.0,
+    "ax": 69.5,
+    "ay": 125.1,
+    "fw": 2,
+    "fd": 2
+   }
+  ]
+ },
+ "eafMill": {
+  "fw": 8,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/eafMill_r0.png",
+    "w": 523.0,
+    "h": 302.0,
+    "ax": 261.5,
+    "ay": 182.1,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/eafMill_r1.png",
+    "w": 523.0,
+    "h": 273.5,
+    "ax": 261.5,
+    "ay": 153.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/eafMill_r2.png",
+    "w": 523.0,
+    "h": 301.0,
+    "ax": 261.5,
+    "ay": 181.1,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/eafMill_r3.png",
+    "w": 523.0,
+    "h": 324.0,
+    "ax": 261.5,
+    "ay": 204.1,
+    "fw": 8,
+    "fd": 8
+   }
+  ]
+ },
+ "module_eafMill": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_eafMill_r0.png",
+    "w": 267.0,
+    "h": 179.0,
+    "ax": 133.5,
+    "ay": 116.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_eafMill_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_eafMill_r2.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_eafMill_r3.png",
+    "w": 267.0,
+    "h": 171.0,
+    "ax": 133.5,
+    "ay": 108.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "hydrogenSteelMill": {
+  "fw": 12,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/hydrogenSteelMill_r0.png",
+    "w": 651.5,
+    "h": 435.0,
+    "ax": 325.5,
+    "ay": 286.6,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/hydrogenSteelMill_r1.png",
+    "w": 651.0,
+    "h": 355.5,
+    "ax": 325.5,
+    "ay": 206.6,
+    "fw": 8,
+    "fd": 12
+   },
+   {
+    "file": "../assets/bl/hydrogenSteelMill_r2.png",
+    "w": 651.5,
+    "h": 343.5,
+    "ax": 325.5,
+    "ay": 195.1,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/hydrogenSteelMill_r3.png",
+    "w": 651.0,
+    "h": 424.0,
+    "ax": 325.5,
+    "ay": 275.1,
+    "fw": 8,
+    "fd": 12
+   }
+  ]
+ },
+ "module_hydrogenSteelMill": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_hydrogenSteelMill_r0.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_hydrogenSteelMill_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/module_hydrogenSteelMill_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_hydrogenSteelMill_r3.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "specialSteelFactory": {
+  "fw": 8,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/specialSteelFactory_r0.png",
+    "w": 459.0,
+    "h": 265.5,
+    "ax": 229.5,
+    "ay": 160.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/specialSteelFactory_r1.png",
+    "w": 459.0,
+    "h": 241.0,
+    "ax": 229.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/specialSteelFactory_r2.png",
+    "w": 459.0,
+    "h": 271.5,
+    "ax": 229.5,
+    "ay": 166.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/specialSteelFactory_r3.png",
+    "w": 459.0,
+    "h": 326.5,
+    "ax": 229.5,
+    "ay": 221.1,
+    "fw": 6,
+    "fd": 8
+   }
+  ]
+ },
+ "module_specialSteelFactory": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_specialSteelFactory_r0.png",
+    "w": 235.0,
+    "h": 181.0,
+    "ax": 117.5,
+    "ay": 125.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_specialSteelFactory_r1.png",
+    "w": 235.5,
+    "h": 158.0,
+    "ax": 117.5,
+    "ay": 102.6,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_specialSteelFactory_r2.png",
+    "w": 235.0,
+    "h": 192.5,
+    "ax": 117.5,
+    "ay": 137.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_specialSteelFactory_r3.png",
+    "w": 235.5,
+    "h": 216.0,
+    "ax": 117.5,
+    "ay": 160.6,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "aluminaRefinery": {
+  "fw": 8,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/aluminaRefinery_r0.png",
+    "w": 459.0,
+    "h": 250.5,
+    "ax": 229.5,
+    "ay": 145.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/aluminaRefinery_r1.png",
+    "w": 459.0,
+    "h": 241.0,
+    "ax": 229.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/aluminaRefinery_r2.png",
+    "w": 459.0,
+    "h": 257.5,
+    "ax": 229.5,
+    "ay": 152.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/aluminaRefinery_r3.png",
+    "w": 459.0,
+    "h": 320.5,
+    "ax": 229.5,
+    "ay": 215.1,
+    "fw": 6,
+    "fd": 8
+   }
+  ]
+ },
+ "module_aluminaRefinery": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_aluminaRefinery_r0.png",
+    "w": 235.0,
+    "h": 154.5,
+    "ax": 117.5,
+    "ay": 99.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_aluminaRefinery_r1.png",
+    "w": 235.5,
+    "h": 140.5,
+    "ax": 117.5,
+    "ay": 85.1,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_aluminaRefinery_r2.png",
+    "w": 235.0,
+    "h": 143.5,
+    "ax": 117.5,
+    "ay": 88.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_aluminaRefinery_r3.png",
+    "w": 235.5,
+    "h": 170.5,
+    "ax": 117.5,
+    "ay": 115.1,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "rareMetalRefinery": {
+  "fw": 8,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/rareMetalRefinery_r0.png",
+    "w": 395.5,
+    "h": 214.5,
+    "ax": 197.5,
+    "ay": 123.1,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/rareMetalRefinery_r1.png",
+    "w": 395.0,
+    "h": 213.0,
+    "ax": 197.5,
+    "ay": 121.6,
+    "fw": 4,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/rareMetalRefinery_r2.png",
+    "w": 395.5,
+    "h": 246.5,
+    "ax": 197.5,
+    "ay": 155.1,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/rareMetalRefinery_r3.png",
+    "w": 395.0,
+    "h": 288.5,
+    "ax": 197.5,
+    "ay": 197.1,
+    "fw": 4,
+    "fd": 8
+   }
+  ]
+ },
+ "module_rareMetalRefinery": {
+  "fw": 4,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_rareMetalRefinery_r0.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 4,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_rareMetalRefinery_r1.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 2,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_rareMetalRefinery_r2.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 4,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_rareMetalRefinery_r3.png",
+    "w": 203.0,
+    "h": 140.0,
+    "ax": 101.5,
+    "ay": 91.6,
+    "fw": 2,
+    "fd": 4
+   }
+  ]
+ },
+ "recyclingFactory": {
+  "fw": 6,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/recyclingFactory_r0.png",
+    "w": 395.0,
+    "h": 229.0,
+    "ax": 197.5,
+    "ay": 137.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/recyclingFactory_r1.png",
+    "w": 395.0,
+    "h": 233.0,
+    "ax": 197.5,
+    "ay": 141.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/recyclingFactory_r2.png",
+    "w": 395.0,
+    "h": 215.5,
+    "ax": 197.5,
+    "ay": 124.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/recyclingFactory_r3.png",
+    "w": 395.0,
+    "h": 229.0,
+    "ax": 197.5,
+    "ay": 137.6,
+    "fw": 6,
+    "fd": 6
+   }
+  ]
+ },
+ "module_recyclingFactory": {
+  "fw": 3,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_recyclingFactory_r0.png",
+    "w": 203.0,
+    "h": 136.0,
+    "ax": 101.5,
+    "ay": 87.6,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_recyclingFactory_r1.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_recyclingFactory_r2.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_recyclingFactory_r3.png",
+    "w": 203.0,
+    "h": 150.5,
+    "ax": 101.5,
+    "ay": 102.1,
+    "fw": 3,
+    "fd": 3
+   }
+  ]
+ },
+ "waferFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/waferFactory_r0.png",
+    "w": 331.0,
+    "h": 274.0,
+    "ax": 165.5,
+    "ay": 196.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/waferFactory_r1.png",
+    "w": 331.0,
+    "h": 232.0,
+    "ax": 165.5,
+    "ay": 155.1,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/waferFactory_r2.png",
+    "w": 331.0,
+    "h": 206.0,
+    "ax": 165.5,
+    "ay": 128.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/waferFactory_r3.png",
+    "w": 331.0,
+    "h": 247.0,
+    "ax": 165.5,
+    "ay": 170.1,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_waferFactory": {
+  "fw": 3,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_waferFactory_r0.png",
+    "w": 171.0,
+    "h": 166.0,
+    "ax": 85.5,
+    "ay": 124.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_waferFactory_r1.png",
+    "w": 171.0,
+    "h": 156.0,
+    "ax": 85.5,
+    "ay": 114.6,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_waferFactory_r2.png",
+    "w": 171.0,
+    "h": 155.5,
+    "ax": 85.5,
+    "ay": 114.1,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_waferFactory_r3.png",
+    "w": 171.0,
+    "h": 166.0,
+    "ax": 85.5,
+    "ay": 124.6,
+    "fw": 2,
+    "fd": 3
+   }
+  ]
+ },
+ "fab1": {
+  "fw": 8,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/fab1_r0.png",
+    "w": 459.0,
+    "h": 255.5,
+    "ax": 229.5,
+    "ay": 150.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/fab1_r1.png",
+    "w": 459.0,
+    "h": 241.0,
+    "ax": 229.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/fab1_r2.png",
+    "w": 459.0,
+    "h": 240.5,
+    "ax": 229.5,
+    "ay": 135.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/fab1_r3.png",
+    "w": 459.0,
+    "h": 247.0,
+    "ax": 229.5,
+    "ay": 141.6,
+    "fw": 6,
+    "fd": 8
+   }
+  ]
+ },
+ "module_fab1": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_fab1_r0.png",
+    "w": 235.0,
+    "h": 154.5,
+    "ax": 117.5,
+    "ay": 99.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_fab1_r1.png",
+    "w": 235.5,
+    "h": 143.0,
+    "ax": 117.5,
+    "ay": 87.6,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_fab1_r2.png",
+    "w": 235.0,
+    "h": 143.0,
+    "ax": 117.5,
+    "ay": 87.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_fab1_r3.png",
+    "w": 235.5,
+    "h": 154.5,
+    "ax": 117.5,
+    "ay": 99.1,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "fab2": {
+  "fw": 8,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/fab2_r0.png",
+    "w": 523.0,
+    "h": 289.0,
+    "ax": 261.5,
+    "ay": 169.1,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/fab2_r1.png",
+    "w": 523.0,
+    "h": 269.5,
+    "ax": 261.5,
+    "ay": 149.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/fab2_r2.png",
+    "w": 523.0,
+    "h": 277.5,
+    "ax": 261.5,
+    "ay": 157.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/fab2_r3.png",
+    "w": 523.0,
+    "h": 383.5,
+    "ax": 261.5,
+    "ay": 263.6,
+    "fw": 8,
+    "fd": 8
+   }
+  ]
+ },
+ "module_fab2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_fab2_r0.png",
+    "w": 267.0,
+    "h": 181.0,
+    "ax": 133.5,
+    "ay": 118.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_fab2_r1.png",
+    "w": 267.0,
+    "h": 164.0,
+    "ax": 133.5,
+    "ay": 101.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_fab2_r2.png",
+    "w": 267.0,
+    "h": 168.5,
+    "ax": 133.5,
+    "ay": 105.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_fab2_r3.png",
+    "w": 267.0,
+    "h": 193.0,
+    "ax": 133.5,
+    "ay": 130.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "fab3": {
+  "fw": 12,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/fab3_r0.png",
+    "w": 651.5,
+    "h": 362.0,
+    "ax": 325.5,
+    "ay": 213.6,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/fab3_r1.png",
+    "w": 651.0,
+    "h": 327.0,
+    "ax": 325.5,
+    "ay": 178.1,
+    "fw": 8,
+    "fd": 12
+   },
+   {
+    "file": "../assets/bl/fab3_r2.png",
+    "w": 651.5,
+    "h": 345.0,
+    "ax": 325.5,
+    "ay": 196.6,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/fab3_r3.png",
+    "w": 651.0,
+    "h": 448.5,
+    "ax": 325.5,
+    "ay": 299.6,
+    "fw": 8,
+    "fd": 12
+   }
+  ]
+ },
+ "module_fab3": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_fab3_r0.png",
+    "w": 331.0,
+    "h": 215.5,
+    "ax": 165.5,
+    "ay": 138.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_fab3_r1.png",
+    "w": 331.0,
+    "h": 203.5,
+    "ax": 165.5,
+    "ay": 126.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/module_fab3_r2.png",
+    "w": 331.0,
+    "h": 211.0,
+    "ax": 165.5,
+    "ay": 133.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_fab3_r3.png",
+    "w": 331.0,
+    "h": 222.0,
+    "ax": 165.5,
+    "ay": 145.1,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "backendFactory": {
+  "fw": 6,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/backendFactory_r0.png",
+    "w": 395.0,
+    "h": 217.0,
+    "ax": 197.5,
+    "ay": 125.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/backendFactory_r1.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/backendFactory_r2.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/backendFactory_r3.png",
+    "w": 395.0,
+    "h": 251.0,
+    "ax": 197.5,
+    "ay": 159.6,
+    "fw": 6,
+    "fd": 6
+   }
+  ]
+ },
+ "module_backendFactory": {
+  "fw": 2,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_backendFactory_r0.png",
+    "w": 171.0,
+    "h": 117.0,
+    "ax": 85.5,
+    "ay": 75.6,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_backendFactory_r1.png",
+    "w": 171.0,
+    "h": 112.0,
+    "ax": 85.5,
+    "ay": 70.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_backendFactory_r2.png",
+    "w": 171.0,
+    "h": 115.5,
+    "ax": 85.5,
+    "ay": 74.1,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_backendFactory_r3.png",
+    "w": 171.0,
+    "h": 125.0,
+    "ax": 85.5,
+    "ay": 83.6,
+    "fw": 3,
+    "fd": 2
+   }
+  ]
+ },
+ "supercomputerCenter": {
+  "fw": 8,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/supercomputerCenter_r0.png",
+    "w": 459.0,
+    "h": 255.5,
+    "ax": 229.5,
+    "ay": 150.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/supercomputerCenter_r1.png",
+    "w": 459.0,
+    "h": 241.0,
+    "ax": 229.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/supercomputerCenter_r2.png",
+    "w": 459.0,
+    "h": 240.5,
+    "ax": 229.5,
+    "ay": 135.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/supercomputerCenter_r3.png",
+    "w": 459.0,
+    "h": 241.0,
+    "ax": 229.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 8
+   }
+  ]
+ },
+ "genericDrugFactory": {
+  "fw": 8,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/genericDrugFactory_r0.png",
+    "w": 459.0,
+    "h": 334.5,
+    "ax": 229.5,
+    "ay": 229.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/genericDrugFactory_r1.png",
+    "w": 459.0,
+    "h": 277.5,
+    "ax": 229.5,
+    "ay": 172.1,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/genericDrugFactory_r2.png",
+    "w": 459.0,
+    "h": 283.0,
+    "ax": 229.5,
+    "ay": 177.6,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/genericDrugFactory_r3.png",
+    "w": 459.0,
+    "h": 280.5,
+    "ax": 229.5,
+    "ay": 175.1,
+    "fw": 6,
+    "fd": 8
+   }
+  ]
+ },
+ "module_genericDrugFactory": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_genericDrugFactory_r0.png",
+    "w": 235.0,
+    "h": 148.5,
+    "ax": 117.5,
+    "ay": 93.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_genericDrugFactory_r1.png",
+    "w": 235.5,
+    "h": 140.5,
+    "ax": 117.5,
+    "ay": 85.1,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_genericDrugFactory_r2.png",
+    "w": 235.0,
+    "h": 140.5,
+    "ax": 117.5,
+    "ay": 85.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_genericDrugFactory_r3.png",
+    "w": 235.5,
+    "h": 160.0,
+    "ax": 117.5,
+    "ay": 104.6,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "bioCultureFactory": {
+  "fw": 6,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/bioCultureFactory_r0.png",
+    "w": 395.0,
+    "h": 269.5,
+    "ax": 197.5,
+    "ay": 178.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/bioCultureFactory_r1.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/bioCultureFactory_r2.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/bioCultureFactory_r3.png",
+    "w": 395.0,
+    "h": 269.5,
+    "ax": 197.5,
+    "ay": 178.1,
+    "fw": 6,
+    "fd": 6
+   }
+  ]
+ },
+ "module_bioCultureFactory": {
+  "fw": 3,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_bioCultureFactory_r0.png",
+    "w": 203.0,
+    "h": 188.0,
+    "ax": 101.5,
+    "ay": 139.6,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_bioCultureFactory_r1.png",
+    "w": 203.0,
+    "h": 165.0,
+    "ax": 101.5,
+    "ay": 116.6,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_bioCultureFactory_r2.png",
+    "w": 203.0,
+    "h": 165.0,
+    "ax": 101.5,
+    "ay": 116.6,
+    "fw": 3,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_bioCultureFactory_r3.png",
+    "w": 203.0,
+    "h": 188.0,
+    "ax": 101.5,
+    "ay": 139.6,
+    "fw": 3,
+    "fd": 3
+   }
+  ]
+ },
+ "bioPurifyFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/bioPurifyFactory_r0.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/bioPurifyFactory_r1.png",
+    "w": 331.0,
+    "h": 204.0,
+    "ax": 165.5,
+    "ay": 127.1,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/bioPurifyFactory_r2.png",
+    "w": 331.0,
+    "h": 196.0,
+    "ax": 165.5,
+    "ay": 118.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/bioPurifyFactory_r3.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_bioPurifyFactory": {
+  "fw": 3,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_bioPurifyFactory_r0.png",
+    "w": 171.0,
+    "h": 138.5,
+    "ax": 85.5,
+    "ay": 97.1,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_bioPurifyFactory_r1.png",
+    "w": 171.0,
+    "h": 141.5,
+    "ax": 85.5,
+    "ay": 100.1,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_bioPurifyFactory_r2.png",
+    "w": 171.0,
+    "h": 141.5,
+    "ax": 85.5,
+    "ay": 100.1,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_bioPurifyFactory_r3.png",
+    "w": 171.0,
+    "h": 138.5,
+    "ax": 85.5,
+    "ay": 97.1,
+    "fw": 2,
+    "fd": 3
+   }
+  ]
+ },
+ "inhalerFactory": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/inhalerFactory_r0.png",
+    "w": 267.0,
+    "h": 157.0,
+    "ax": 133.5,
+    "ay": 94.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/inhalerFactory_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/inhalerFactory_r2.png",
+    "w": 267.0,
+    "h": 156.5,
+    "ax": 133.5,
+    "ay": 93.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/inhalerFactory_r3.png",
+    "w": 267.0,
+    "h": 161.0,
+    "ax": 133.5,
+    "ay": 98.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "module_inhalerFactory": {
+  "fw": 2,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_inhalerFactory_r0.png",
+    "w": 139.0,
+    "h": 104.5,
+    "ax": 69.5,
+    "ay": 70.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_inhalerFactory_r1.png",
+    "w": 139.0,
+    "h": 97.5,
+    "ax": 69.5,
+    "ay": 63.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_inhalerFactory_r2.png",
+    "w": 139.0,
+    "h": 101.0,
+    "ax": 69.5,
+    "ay": 67.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_inhalerFactory_r3.png",
+    "w": 139.0,
+    "h": 118.0,
+    "ax": 69.5,
+    "ay": 84.1,
+    "fw": 2,
+    "fd": 2
+   }
+  ]
+ },
+ "sterileInjectableFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/sterileInjectableFactory_r0.png",
+    "w": 331.0,
+    "h": 191.5,
+    "ax": 165.5,
+    "ay": 114.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/sterileInjectableFactory_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/sterileInjectableFactory_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/sterileInjectableFactory_r3.png",
+    "w": 331.0,
+    "h": 208.0,
+    "ax": 165.5,
+    "ay": 131.1,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_sterileInjectableFactory": {
+  "fw": 2,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_sterileInjectableFactory_r0.png",
+    "w": 139.0,
+    "h": 97.5,
+    "ax": 69.5,
+    "ay": 63.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_sterileInjectableFactory_r1.png",
+    "w": 139.0,
+    "h": 104.5,
+    "ax": 69.5,
+    "ay": 70.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_sterileInjectableFactory_r2.png",
+    "w": 139.0,
+    "h": 105.0,
+    "ax": 69.5,
+    "ay": 71.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_sterileInjectableFactory_r3.png",
+    "w": 139.0,
+    "h": 97.5,
+    "ax": 69.5,
+    "ay": 63.6,
+    "fw": 2,
+    "fd": 2
+   }
+  ]
+ },
+ "castingForgingFactory": {
+  "fw": 8,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/castingForgingFactory_r0.png",
+    "w": 459.0,
+    "h": 250.5,
+    "ax": 229.5,
+    "ay": 145.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/castingForgingFactory_r1.png",
+    "w": 459.0,
+    "h": 241.0,
+    "ax": 229.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/castingForgingFactory_r2.png",
+    "w": 459.0,
+    "h": 255.0,
+    "ax": 229.5,
+    "ay": 149.6,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/castingForgingFactory_r3.png",
+    "w": 459.0,
+    "h": 306.5,
+    "ax": 229.5,
+    "ay": 201.1,
+    "fw": 6,
+    "fd": 8
+   }
+  ]
+ },
+ "module_castingForgingFactory": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_castingForgingFactory_r0.png",
+    "w": 235.0,
+    "h": 155.0,
+    "ax": 117.5,
+    "ay": 99.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_castingForgingFactory_r1.png",
+    "w": 235.5,
+    "h": 140.5,
+    "ax": 117.5,
+    "ay": 85.1,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_castingForgingFactory_r2.png",
+    "w": 235.0,
+    "h": 178.0,
+    "ax": 117.5,
+    "ay": 122.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_castingForgingFactory_r3.png",
+    "w": 235.5,
+    "h": 198.0,
+    "ax": 117.5,
+    "ay": 142.6,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "resinMoldingFactory": {
+  "fw": 6,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/resinMoldingFactory_r0.png",
+    "w": 395.0,
+    "h": 247.0,
+    "ax": 197.5,
+    "ay": 155.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/resinMoldingFactory_r1.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/resinMoldingFactory_r2.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/resinMoldingFactory_r3.png",
+    "w": 395.0,
+    "h": 229.0,
+    "ax": 197.5,
+    "ay": 137.6,
+    "fw": 6,
+    "fd": 6
+   }
+  ]
+ },
+ "module_resinMoldingFactory": {
+  "fw": 2,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_resinMoldingFactory_r0.png",
+    "w": 171.0,
+    "h": 141.5,
+    "ax": 85.5,
+    "ay": 100.1,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_resinMoldingFactory_r1.png",
+    "w": 171.0,
+    "h": 119.5,
+    "ax": 85.5,
+    "ay": 78.1,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_resinMoldingFactory_r2.png",
+    "w": 171.0,
+    "h": 119.5,
+    "ax": 85.5,
+    "ay": 78.1,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_resinMoldingFactory_r3.png",
+    "w": 171.0,
+    "h": 143.0,
+    "ax": 85.5,
+    "ay": 101.6,
+    "fw": 3,
+    "fd": 2
+   }
+  ]
+ },
+ "motorInverterFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/motorInverterFactory_r0.png",
+    "w": 331.0,
+    "h": 186.0,
+    "ax": 165.5,
+    "ay": 108.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/motorInverterFactory_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/motorInverterFactory_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/motorInverterFactory_r3.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_motorInverterFactory": {
+  "fw": 3,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_motorInverterFactory_r0.png",
+    "w": 171.0,
+    "h": 117.0,
+    "ax": 85.5,
+    "ay": 75.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_motorInverterFactory_r1.png",
+    "w": 171.0,
+    "h": 114.0,
+    "ax": 85.5,
+    "ay": 72.6,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_motorInverterFactory_r2.png",
+    "w": 171.0,
+    "h": 114.0,
+    "ax": 85.5,
+    "ay": 72.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_motorInverterFactory_r3.png",
+    "w": 171.0,
+    "h": 129.5,
+    "ax": 85.5,
+    "ay": 88.1,
+    "fw": 2,
+    "fd": 3
+   }
+  ]
+ },
+ "batteryCellFactory": {
+  "fw": 12,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/batteryCellFactory_r0.png",
+    "w": 587.0,
+    "h": 303.5,
+    "ax": 293.5,
+    "ay": 169.1,
+    "fw": 12,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/batteryCellFactory_r1.png",
+    "w": 587.0,
+    "h": 298.5,
+    "ax": 293.5,
+    "ay": 164.1,
+    "fw": 6,
+    "fd": 12
+   },
+   {
+    "file": "../assets/bl/batteryCellFactory_r2.png",
+    "w": 587.0,
+    "h": 321.5,
+    "ax": 293.5,
+    "ay": 187.1,
+    "fw": 12,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/batteryCellFactory_r3.png",
+    "w": 587.0,
+    "h": 371.0,
+    "ax": 293.5,
+    "ay": 237.1,
+    "fw": 6,
+    "fd": 12
+   }
+  ]
+ },
+ "module_batteryCellFactory": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_batteryCellFactory_r0.png",
+    "w": 235.0,
+    "h": 154.0,
+    "ax": 117.5,
+    "ay": 98.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_batteryCellFactory_r1.png",
+    "w": 235.5,
+    "h": 181.0,
+    "ax": 117.5,
+    "ay": 125.6,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_batteryCellFactory_r2.png",
+    "w": 235.0,
+    "h": 181.0,
+    "ax": 117.5,
+    "ay": 125.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_batteryCellFactory_r3.png",
+    "w": 235.5,
+    "h": 153.5,
+    "ax": 117.5,
+    "ay": 98.1,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "harnessFactory": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/harnessFactory_r0.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/harnessFactory_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/harnessFactory_r2.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/harnessFactory_r3.png",
+    "w": 267.0,
+    "h": 167.0,
+    "ax": 133.5,
+    "ay": 104.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "module_harnessFactory": {
+  "fw": 2,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_harnessFactory_r0.png",
+    "w": 139.0,
+    "h": 97.5,
+    "ax": 69.5,
+    "ay": 63.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_harnessFactory_r1.png",
+    "w": 139.0,
+    "h": 97.5,
+    "ax": 69.5,
+    "ay": 63.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_harnessFactory_r2.png",
+    "w": 139.0,
+    "h": 97.5,
+    "ax": 69.5,
+    "ay": 63.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_harnessFactory_r3.png",
+    "w": 139.0,
+    "h": 111.0,
+    "ax": 69.5,
+    "ay": 77.1,
+    "fw": 2,
+    "fd": 2
+   }
+  ]
+ },
+ "bodyFactory": {
+  "fw": 12,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/bodyFactory_r0.png",
+    "w": 651.5,
+    "h": 375.5,
+    "ax": 325.5,
+    "ay": 227.1,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/bodyFactory_r1.png",
+    "w": 651.0,
+    "h": 327.0,
+    "ax": 325.5,
+    "ay": 178.1,
+    "fw": 8,
+    "fd": 12
+   },
+   {
+    "file": "../assets/bl/bodyFactory_r2.png",
+    "w": 651.5,
+    "h": 329.0,
+    "ax": 325.5,
+    "ay": 180.6,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/bodyFactory_r3.png",
+    "w": 651.0,
+    "h": 344.0,
+    "ax": 325.5,
+    "ay": 195.1,
+    "fw": 8,
+    "fd": 12
+   }
+  ]
+ },
+ "module_bodyFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_bodyFactory_r0.png",
+    "w": 331.0,
+    "h": 200.5,
+    "ax": 165.5,
+    "ay": 123.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_bodyFactory_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/module_bodyFactory_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_bodyFactory_r3.png",
+    "w": 331.0,
+    "h": 199.5,
+    "ax": 165.5,
+    "ay": 122.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "powertrainFactory": {
+  "fw": 8,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/powertrainFactory_r0.png",
+    "w": 523.0,
+    "h": 349.0,
+    "ax": 261.5,
+    "ay": 229.1,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/powertrainFactory_r1.png",
+    "w": 523.0,
+    "h": 269.5,
+    "ax": 261.5,
+    "ay": 149.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/powertrainFactory_r2.png",
+    "w": 523.0,
+    "h": 269.5,
+    "ax": 261.5,
+    "ay": 149.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/powertrainFactory_r3.png",
+    "w": 523.0,
+    "h": 331.5,
+    "ax": 261.5,
+    "ay": 211.6,
+    "fw": 8,
+    "fd": 8
+   }
+  ]
+ },
+ "module_powertrainFactory": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_powertrainFactory_r0.png",
+    "w": 267.0,
+    "h": 219.0,
+    "ax": 133.5,
+    "ay": 156.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_powertrainFactory_r1.png",
+    "w": 267.0,
+    "h": 187.5,
+    "ax": 133.5,
+    "ay": 124.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_powertrainFactory_r2.png",
+    "w": 267.0,
+    "h": 187.5,
+    "ax": 133.5,
+    "ay": 124.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_powertrainFactory_r3.png",
+    "w": 267.0,
+    "h": 219.0,
+    "ax": 133.5,
+    "ay": 156.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "ePowertrainFactory": {
+  "fw": 8,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/ePowertrainFactory_r0.png",
+    "w": 459.0,
+    "h": 255.5,
+    "ax": 229.5,
+    "ay": 150.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/ePowertrainFactory_r1.png",
+    "w": 459.0,
+    "h": 241.0,
+    "ax": 229.5,
+    "ay": 135.6,
+    "fw": 6,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/ePowertrainFactory_r2.png",
+    "w": 459.0,
+    "h": 240.5,
+    "ax": 229.5,
+    "ay": 135.1,
+    "fw": 8,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/ePowertrainFactory_r3.png",
+    "w": 459.0,
+    "h": 244.0,
+    "ax": 229.5,
+    "ay": 138.6,
+    "fw": 6,
+    "fd": 8
+   }
+  ]
+ },
+ "module_ePowertrainFactory": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_ePowertrainFactory_r0.png",
+    "w": 235.0,
+    "h": 156.5,
+    "ax": 117.5,
+    "ay": 101.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_ePowertrainFactory_r1.png",
+    "w": 235.5,
+    "h": 143.5,
+    "ax": 117.5,
+    "ay": 88.1,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_ePowertrainFactory_r2.png",
+    "w": 235.0,
+    "h": 143.5,
+    "ax": 117.5,
+    "ay": 88.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_ePowertrainFactory_r3.png",
+    "w": 235.5,
+    "h": 157.0,
+    "ax": 117.5,
+    "ay": 101.6,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "electronicsSensorFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/electronicsSensorFactory_r0.png",
+    "w": 331.0,
+    "h": 186.5,
+    "ax": 165.5,
+    "ay": 109.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/electronicsSensorFactory_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/electronicsSensorFactory_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/electronicsSensorFactory_r3.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_electronicsSensorFactory": {
+  "fw": 2,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_electronicsSensorFactory_r0.png",
+    "w": 139.0,
+    "h": 100.5,
+    "ax": 69.5,
+    "ay": 66.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_electronicsSensorFactory_r1.png",
+    "w": 139.0,
+    "h": 98.0,
+    "ax": 69.5,
+    "ay": 64.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_electronicsSensorFactory_r2.png",
+    "w": 139.0,
+    "h": 98.0,
+    "ax": 69.5,
+    "ay": 64.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_electronicsSensorFactory_r3.png",
+    "w": 139.0,
+    "h": 100.5,
+    "ax": 69.5,
+    "ay": 66.6,
+    "fw": 2,
+    "fd": 2
+   }
+  ]
+ },
+ "hullBlockFactory": {
+  "fw": 12,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/hullBlockFactory_r0.png",
+    "w": 587.0,
+    "h": 344.0,
+    "ax": 293.5,
+    "ay": 209.6,
+    "fw": 12,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/hullBlockFactory_r1.png",
+    "w": 587.0,
+    "h": 302.0,
+    "ax": 293.5,
+    "ay": 167.6,
+    "fw": 6,
+    "fd": 12
+   },
+   {
+    "file": "../assets/bl/hullBlockFactory_r2.png",
+    "w": 587.0,
+    "h": 378.5,
+    "ax": 293.5,
+    "ay": 244.1,
+    "fw": 12,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/hullBlockFactory_r3.png",
+    "w": 587.0,
+    "h": 389.0,
+    "ax": 293.5,
+    "ay": 255.1,
+    "fw": 6,
+    "fd": 12
+   }
+  ]
+ },
+ "module_hullBlockFactory": {
+  "fw": 4,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_hullBlockFactory_r0.png",
+    "w": 235.0,
+    "h": 168.0,
+    "ax": 117.5,
+    "ay": 112.6,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_hullBlockFactory_r1.png",
+    "w": 235.5,
+    "h": 145.0,
+    "ax": 117.5,
+    "ay": 89.6,
+    "fw": 3,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_hullBlockFactory_r2.png",
+    "w": 235.0,
+    "h": 140.5,
+    "ax": 117.5,
+    "ay": 85.1,
+    "fw": 4,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_hullBlockFactory_r3.png",
+    "w": 235.5,
+    "h": 162.0,
+    "ax": 117.5,
+    "ay": 106.6,
+    "fw": 3,
+    "fd": 4
+   }
+  ]
+ },
+ "engineTurbineFactory": {
+  "fw": 8,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/engineTurbineFactory_r0.png",
+    "w": 523.0,
+    "h": 294.5,
+    "ax": 261.5,
+    "ay": 174.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/engineTurbineFactory_r1.png",
+    "w": 523.0,
+    "h": 270.5,
+    "ax": 261.5,
+    "ay": 150.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/engineTurbineFactory_r2.png",
+    "w": 523.0,
+    "h": 287.5,
+    "ax": 261.5,
+    "ay": 167.6,
+    "fw": 8,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/engineTurbineFactory_r3.png",
+    "w": 523.0,
+    "h": 356.0,
+    "ax": 261.5,
+    "ay": 236.1,
+    "fw": 8,
+    "fd": 8
+   }
+  ]
+ },
+ "module_engineTurbineFactory": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_engineTurbineFactory_r0.png",
+    "w": 267.0,
+    "h": 180.0,
+    "ax": 133.5,
+    "ay": 117.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_engineTurbineFactory_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_engineTurbineFactory_r2.png",
+    "w": 267.0,
+    "h": 187.0,
+    "ax": 133.5,
+    "ay": 124.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_engineTurbineFactory_r3.png",
+    "w": 267.0,
+    "h": 218.0,
+    "ax": 133.5,
+    "ay": 155.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "airframeFactory": {
+  "fw": 12,
+  "fd": 8,
+  "r": [
+   {
+    "file": "../assets/bl/airframeFactory_r0.png",
+    "w": 651.5,
+    "h": 346.0,
+    "ax": 325.5,
+    "ay": 197.6,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/airframeFactory_r1.png",
+    "w": 651.0,
+    "h": 327.0,
+    "ax": 325.5,
+    "ay": 178.1,
+    "fw": 8,
+    "fd": 12
+   },
+   {
+    "file": "../assets/bl/airframeFactory_r2.png",
+    "w": 651.5,
+    "h": 329.5,
+    "ax": 325.5,
+    "ay": 181.1,
+    "fw": 12,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/airframeFactory_r3.png",
+    "w": 651.0,
+    "h": 327.0,
+    "ax": 325.5,
+    "ay": 178.1,
+    "fw": 8,
+    "fd": 12
+   }
+  ]
+ },
+ "module_airframeFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/module_airframeFactory_r0.png",
+    "w": 331.0,
+    "h": 208.0,
+    "ax": 165.5,
+    "ay": 130.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_airframeFactory_r1.png",
+    "w": 331.0,
+    "h": 184.5,
+    "ax": 165.5,
+    "ay": 107.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/module_airframeFactory_r2.png",
+    "w": 331.0,
+    "h": 185.0,
+    "ax": 165.5,
+    "ay": 107.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_airframeFactory_r3.png",
+    "w": 331.0,
+    "h": 207.5,
+    "ax": 165.5,
+    "ay": 130.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "guidanceElectronicsFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/guidanceElectronicsFactory_r0.png",
+    "w": 331.0,
+    "h": 191.5,
+    "ax": 165.5,
+    "ay": 114.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/guidanceElectronicsFactory_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/guidanceElectronicsFactory_r2.png",
+    "w": 331.0,
+    "h": 204.5,
+    "ax": 165.5,
+    "ay": 127.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/guidanceElectronicsFactory_r3.png",
+    "w": 331.0,
+    "h": 235.5,
+    "ax": 165.5,
+    "ay": 158.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_guidanceElectronicsFactory": {
+  "fw": 3,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_guidanceElectronicsFactory_r0.png",
+    "w": 171.0,
+    "h": 120.0,
+    "ax": 85.5,
+    "ay": 78.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_guidanceElectronicsFactory_r1.png",
+    "w": 171.0,
+    "h": 116.5,
+    "ax": 85.5,
+    "ay": 75.1,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_guidanceElectronicsFactory_r2.png",
+    "w": 171.0,
+    "h": 112.0,
+    "ax": 85.5,
+    "ay": 70.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_guidanceElectronicsFactory_r3.png",
+    "w": 171.0,
+    "h": 112.0,
+    "ax": 85.5,
+    "ay": 70.6,
+    "fw": 2,
+    "fd": 3
+   }
+  ]
+ },
+ "preformFactory": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/preformFactory_r0.png",
+    "w": 267.0,
+    "h": 252.5,
+    "ax": 133.5,
+    "ay": 189.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/preformFactory_r1.png",
+    "w": 267.0,
+    "h": 223.5,
+    "ax": 133.5,
+    "ay": 160.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/preformFactory_r2.png",
+    "w": 267.0,
+    "h": 195.0,
+    "ax": 133.5,
+    "ay": 132.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/preformFactory_r3.png",
+    "w": 267.0,
+    "h": 223.5,
+    "ax": 133.5,
+    "ay": 160.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "module_preformFactory": {
+  "fw": 2,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_preformFactory_r0.png",
+    "w": 139.0,
+    "h": 162.0,
+    "ax": 69.5,
+    "ay": 128.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_preformFactory_r1.png",
+    "w": 139.0,
+    "h": 162.5,
+    "ax": 69.5,
+    "ay": 128.6,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_preformFactory_r2.png",
+    "w": 139.0,
+    "h": 162.0,
+    "ax": 69.5,
+    "ay": 128.1,
+    "fw": 2,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_preformFactory_r3.png",
+    "w": 139.0,
+    "h": 162.5,
+    "ax": 69.5,
+    "ay": 128.6,
+    "fw": 2,
+    "fd": 2
+   }
+  ]
+ },
+ "opticalCableFactory": {
+  "fw": 8,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/opticalCableFactory_r0.png",
+    "w": 395.5,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/opticalCableFactory_r1.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 4,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/opticalCableFactory_r2.png",
+    "w": 395.5,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/opticalCableFactory_r3.png",
+    "w": 395.0,
+    "h": 221.5,
+    "ax": 197.5,
+    "ay": 130.1,
+    "fw": 4,
+    "fd": 8
+   }
+  ]
+ },
+ "module_opticalCableFactory": {
+  "fw": 4,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_opticalCableFactory_r0.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 4,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_opticalCableFactory_r1.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 2,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/module_opticalCableFactory_r2.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 4,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_opticalCableFactory_r3.png",
+    "w": 203.0,
+    "h": 126.5,
+    "ax": 101.5,
+    "ay": 78.1,
+    "fw": 2,
+    "fd": 4
+   }
+  ]
+ },
+ "opticalPartsFactory": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/opticalPartsFactory_r0.png",
+    "w": 331.0,
+    "h": 192.0,
+    "ax": 165.5,
+    "ay": 114.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/opticalPartsFactory_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/opticalPartsFactory_r2.png",
+    "w": 331.0,
+    "h": 185.0,
+    "ax": 165.5,
+    "ay": 107.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/opticalPartsFactory_r3.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "module_opticalPartsFactory": {
+  "fw": 3,
+  "fd": 2,
+  "r": [
+   {
+    "file": "../assets/bl/module_opticalPartsFactory_r0.png",
+    "w": 171.0,
+    "h": 119.5,
+    "ax": 85.5,
+    "ay": 78.1,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_opticalPartsFactory_r1.png",
+    "w": 171.0,
+    "h": 118.0,
+    "ax": 85.5,
+    "ay": 76.6,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_opticalPartsFactory_r2.png",
+    "w": 171.0,
+    "h": 118.0,
+    "ax": 85.5,
+    "ay": 76.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_opticalPartsFactory_r3.png",
+    "w": 171.0,
+    "h": 118.0,
+    "ax": 85.5,
+    "ay": 76.6,
+    "fw": 2,
+    "fd": 3
+   }
+  ]
+ },
+ "baseStationFactory": {
+  "fw": 6,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/baseStationFactory_r0.png",
+    "w": 395.0,
+    "h": 223.5,
+    "ax": 197.5,
+    "ay": 132.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/baseStationFactory_r1.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/baseStationFactory_r2.png",
+    "w": 395.0,
+    "h": 245.0,
+    "ax": 197.5,
+    "ay": 153.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/baseStationFactory_r3.png",
+    "w": 395.0,
+    "h": 286.0,
+    "ax": 197.5,
+    "ay": 194.6,
+    "fw": 6,
+    "fd": 6
+   }
+  ]
+ },
+ "module_baseStationFactory": {
+  "fw": 2,
+  "fd": 3,
+  "r": [
+   {
+    "file": "../assets/bl/module_baseStationFactory_r0.png",
+    "w": 171.0,
+    "h": 136.5,
+    "ax": 85.5,
+    "ay": 95.1,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_baseStationFactory_r1.png",
+    "w": 171.0,
+    "h": 125.0,
+    "ax": 85.5,
+    "ay": 83.6,
+    "fw": 3,
+    "fd": 2
+   },
+   {
+    "file": "../assets/bl/module_baseStationFactory_r2.png",
+    "w": 171.0,
+    "h": 145.0,
+    "ax": 85.5,
+    "ay": 103.6,
+    "fw": 2,
+    "fd": 3
+   },
+   {
+    "file": "../assets/bl/module_baseStationFactory_r3.png",
+    "w": 171.0,
+    "h": 157.0,
+    "ax": 85.5,
+    "ay": 115.6,
+    "fw": 3,
+    "fd": 2
+   }
+  ]
+ },
+ "networkOpsCenter": {
+  "fw": 6,
+  "fd": 6,
+  "r": [
+   {
+    "file": "../assets/bl/networkOpsCenter_r0.png",
+    "w": 395.0,
+    "h": 234.5,
+    "ax": 197.5,
+    "ay": 143.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/networkOpsCenter_r1.png",
+    "w": 395.0,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/networkOpsCenter_r2.png",
+    "w": 395.0,
+    "h": 231.0,
+    "ax": 197.5,
+    "ay": 139.6,
+    "fw": 6,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/networkOpsCenter_r3.png",
+    "w": 395.0,
+    "h": 297.5,
+    "ax": 197.5,
+    "ay": 206.1,
+    "fw": 6,
+    "fd": 6
+   }
+  ]
+ },
+ "trialCenter": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/trialCenter_r0.png",
+    "w": 267.0,
+    "h": 159.0,
+    "ax": 133.5,
+    "ay": 96.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/trialCenter_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/trialCenter_r2.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/trialCenter_r3.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "gmpFacility": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/gmpFacility_r0.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/gmpFacility_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/gmpFacility_r2.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/gmpFacility_r3.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "coldChainCenter": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/coldChainCenter_r0.png",
+    "w": 331.0,
+    "h": 193.5,
+    "ax": 165.5,
+    "ay": 116.1,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/coldChainCenter_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/coldChainCenter_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/coldChainCenter_r3.png",
+    "w": 331.0,
+    "h": 184.5,
+    "ax": 165.5,
+    "ay": 107.6,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "inspectionCenter": {
+  "fw": 6,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/inspectionCenter_r0.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/inspectionCenter_r1.png",
+    "w": 331.0,
+    "h": 183.5,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 6
+   },
+   {
+    "file": "../assets/bl/inspectionCenter_r2.png",
+    "w": 331.0,
+    "h": 184.0,
+    "ax": 165.5,
+    "ay": 106.6,
+    "fw": 6,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/inspectionCenter_r3.png",
+    "w": 331.0,
+    "h": 202.0,
+    "ax": 165.5,
+    "ay": 125.1,
+    "fw": 4,
+    "fd": 6
+   }
+  ]
+ },
+ "vehicleLogistics": {
+  "fw": 8,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/vehicleLogistics_r0.png",
+    "w": 395.5,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/vehicleLogistics_r1.png",
+    "w": 395.0,
+    "h": 219.0,
+    "ax": 197.5,
+    "ay": 127.6,
+    "fw": 4,
+    "fd": 8
+   },
+   {
+    "file": "../assets/bl/vehicleLogistics_r2.png",
+    "w": 395.5,
+    "h": 212.5,
+    "ax": 197.5,
+    "ay": 121.1,
+    "fw": 8,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/vehicleLogistics_r3.png",
+    "w": 395.0,
+    "h": 230.0,
+    "ax": 197.5,
+    "ay": 138.6,
+    "fw": 4,
+    "fd": 8
+   }
+  ]
+ },
+ "dealerNetwork": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/dealerNetwork_r0.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/dealerNetwork_r1.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/dealerNetwork_r2.png",
+    "w": 267.0,
+    "h": 155.5,
+    "ax": 133.5,
+    "ay": 92.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/dealerNetwork_r3.png",
+    "w": 267.0,
+    "h": 155.0,
+    "ax": 133.5,
+    "ay": 92.1,
+    "fw": 4,
+    "fd": 4
    }
   ]
  }

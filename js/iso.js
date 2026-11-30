@@ -404,24 +404,27 @@
     // 建物を描く（e は viewOf 済み＝回したあとの座標）。建設中の足場（進み具合で変わる）はキャッシュしない。alpha＜1 はゴースト用（煙なし）
     let builds = 0; const BUILD_PER_FRAME = 3;   // 1フレームに作るキャッシュの数（初回表示・拡大の段階が変わったときに固まらないように）
     function drawProcedural(e, o) { const sv = I.rotOff; I.rotOff = true; try { window.Sprites.draw(g, e, o); } finally { I.rotOff = sv; } }
+    // 元の絵（PNG）を、そのまま拡大縮小して描く（キャッシュなし）。拡大が大きいとき、およびキャッシュがまだ無いときの代用
+    function drawDirect(e, img, o, alpha) {
+      const im = img.im, m = img.m, q = m.w && im.width ? m.w / im.width : 1, z = I.cam.z, a = ptv(e.x, e.y, 0);
+      ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(im, a[0] - (m.ax - (e.fw - e.fd) / 2 * TW) * z, a[1] - (m.ay - (e.fw + e.fd) / 2 * TH) * z, im.width * q * z, im.height * q * z);
+      ctx.globalAlpha = 1;
+      if (o.running && !alpha) for (const d of fxOf(e, m)) { const w = tiN(e.x + d.x, e.y + d.y, I.view); if (d.k === 'smoke') g.smoke(w[0], w[1], d.z, d.s); else if (d.k === 'flame') g.flame(w[0], w[1], d.z, o.t); else g.glow(w[0], w[1], d.z, 1); }
+    }
     function drawEntity(e, o, alpha) {
       if (e.building) { ctx.globalAlpha = alpha === undefined ? 1 : alpha; drawProcedural(e, o); ctx.globalAlpha = 1; return; }
       const level = pickLevel(I.cam.z), bn = blName(e), bm = bn && BLM[bn] && BLM[bn].r[e.vrot], bim = bm && blImage(bn, e.vrot), ntm = !bm && !e.vrot && NTM[e.type], nim = ntm && ntImage(e.type);
       const img = bim ? { im: bim, m: bm } : nim ? { im: nim, m: ntm } : null;
       const pre = img ? (bim ? 'bl:' + bn + ':' + e.vrot : 'nt:' + e.type) + '|' + e.fw + '|' + e.fd : 'p:' + [e.type, e.parentType || '', o.era, e.fw, e.fd].join('|'), key = pre + '|' + level + '|' + I.dpr;
-      if (img && I.cam.z >= DIRECT_Z) {   // 拡大が大きいときは、キャッシュ（大きな絵を作って溜める）を使わず、元の絵を直接拡大して描く（最大ズームで絵のキャッシュが上限を超え、毎フレーム作り直しになって、灰色の箱がちらつくのを防ぐ）
-        const im = img.im, m = img.m, q = m.w && im.width ? m.w / im.width : 1, z = I.cam.z, a = ptv(e.x, e.y, 0);
-        ctx.globalAlpha = alpha === undefined ? 1 : alpha;
-        ctx.drawImage(im, a[0] - (m.ax - (e.fw - e.fd) / 2 * TW) * z, a[1] - (m.ay - (e.fw + e.fd) / 2 * TH) * z, im.width * q * z, im.height * q * z);
-        ctx.globalAlpha = 1;
-        if (o.running && !alpha) for (const d of fxOf(e, m)) { const w = tiN(e.x + d.x, e.y + d.y, I.view); if (d.k === 'smoke') g.smoke(w[0], w[1], d.z, d.s); else if (d.k === 'flame') g.flame(w[0], w[1], d.z, o.t); else g.glow(w[0], w[1], d.z, 1); }
-        return;
-      }
+      if (img && I.cam.z >= DIRECT_Z) { drawDirect(e, img, o, alpha); return; }   // 拡大が大きいときは、キャッシュ（大きな絵を作って溜める）を使わず、元の絵を直接拡大して描く（最大ズームで絵のキャッシュが上限を超え、毎フレーム作り直しになって、灰色の箱がちらつくのを防ぐ）
       let c = cache.get(key);
       if (c) { cache.delete(key); cache.set(key, c); }
       else if (builds >= BUILD_PER_FRAME && !I.buildAll) {   // 今フレームの構築枠を使い切った：別の段階の絵を拡大縮小して代用。無ければ簡単な箱
         let alt = null; for (const v of cache.values()) if (v.pre === pre && v.cv) { alt = v; break; }
         if (alt) c = alt;
+        else if (img) { drawDirect(e, img, o, alpha); return; }   // 灰色の箱でなく、元の絵をそのまま縮小して描く（ちらつき対策）
         else { ctx.globalAlpha = alpha === undefined ? 1 : alpha; const sv = I.rotOff; I.rotOff = true; g.prism(e.x, e.y, e.fw, e.fd, 1.2, Math.max(8, window.Sprites.height(e.type === 'module' ? 'module' : e.type) * 0.5), '#6f6c66'); I.rotOff = sv; ctx.globalAlpha = 1; return; }
       } else { c = buildCache(e, o, level, key, img); c.pre = pre; builds++; }
       if (!c.cv) return;

@@ -1,0 +1,606 @@
+// comm 特化の overlay（tools/calibrate_spec.py が生成。手で書き換えない。調整は表を直して --write）。設計は docs/特化モード設計.md §2。
+window.GAME_DATA = window.GAME_DATA || {};
+GAME_DATA.specs.comm.ready = true;
+GAME_DATA.specs.comm.botPlan = [];
+GAME_DATA.specs.comm.overlay = {
+ "tree": {
+  "keep": [
+   "refinery"
+  ],
+  "nodes": {
+   "silicaglass": {
+    "x": 1100,
+    "color": "#3a8fb7",
+    "name": "石英ガラス",
+    "icon": "🧱",
+    "tier": 2,
+    "needs": [
+     "refinery"
+    ],
+    "buildings": [
+     "kiln",
+     "warehouse_bulk",
+     "warehouse_goods",
+     "powerPlant"
+    ],
+    "recipes": [
+     "silicaGlass"
+    ],
+    "resources": [
+     "silicaGlass",
+     "silica"
+    ],
+    "auto": true,
+    "legacyTier": 3
+   },
+   "preformn": {
+    "x": 550,
+    "color": "#3a8fb7",
+    "name": "プリフォーム",
+    "icon": "🧪",
+    "tier": 3,
+    "needs": [
+     "silicaglass"
+    ],
+    "buildings": [
+     "preformFactory"
+    ],
+    "recipes": [
+     "preform"
+    ],
+    "resources": [
+     "preform"
+    ],
+    "tickets": 1
+   },
+   "fibern": {
+    "x": 1650,
+    "color": "#3a8fb7",
+    "name": "光ファイバー",
+    "icon": "💡",
+    "tier": 3,
+    "needs": [
+     "preformn"
+    ],
+    "buildings": [
+     "fiberFactory"
+    ],
+    "recipes": [
+     "opticFiber"
+    ],
+    "resources": [
+     "opticFiber"
+    ],
+    "tickets": 1
+   },
+   "cablen": {
+    "x": 550,
+    "color": "#3a8fb7",
+    "name": "光ケーブル",
+    "icon": "🔗",
+    "tier": 4,
+    "needs": [
+     "fibern"
+    ],
+    "buildings": [
+     "opticalCableFactory"
+    ],
+    "recipes": [
+     "opticCable"
+    ],
+    "resources": [
+     "opticCable",
+     "plastic",
+     "copper"
+    ],
+    "tickets": 1
+   },
+   "partsn": {
+    "x": 1650,
+    "color": "#3a8fb7",
+    "name": "光部品",
+    "icon": "🔦",
+    "tier": 4,
+    "needs": [
+     "silicaglass",
+     "fibern"
+    ],
+    "buildings": [
+     "opticalPartsFactory"
+    ],
+    "recipes": [
+     "opticParts"
+    ],
+    "resources": [
+     "opticParts",
+     "semiconductor"
+    ],
+    "tickets": 1
+   },
+   "bsn": {
+    "x": 550,
+    "color": "#3a8fb7",
+    "name": "基地局",
+    "icon": "📡",
+    "tier": 5,
+    "needs": [
+     "cablen",
+     "partsn"
+    ],
+    "buildings": [
+     "baseStationFactory"
+    ],
+    "recipes": [
+     "baseStation"
+    ],
+    "resources": [
+     "baseStation"
+    ],
+    "tickets": 2
+   },
+   "opsn": {
+    "x": 1650,
+    "color": "#3a8fb7",
+    "name": "通信網の運用",
+    "icon": "🛰️",
+    "tier": 5,
+    "needs": [
+     "bsn"
+    ],
+    "buildings": [
+     "networkOpsCenter"
+    ],
+    "recipes": [
+     "netService"
+    ],
+    "resources": [
+     "netService"
+    ],
+    "tickets": 2
+   }
+  }
+ },
+ "resources": {
+  "silicaGlass": {
+   "name": "高純度石英ガラス",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 700,
+   "volatility": 0.03,
+   "marketDepth": 4250,
+   "color": "#c0e0f0"
+  },
+  "preform": {
+   "name": "プリフォーム",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 1940.0,
+   "volatility": 0.03,
+   "marketDepth": 2550,
+   "color": "#a0d0e8"
+  },
+  "opticFiber": {
+   "name": "光ファイバー",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 4890.0,
+   "volatility": 0.03,
+   "marketDepth": 2550,
+   "color": "#5aa9c9"
+  },
+  "opticCable": {
+   "name": "光ケーブル",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 12820.0,
+   "volatility": 0.03,
+   "marketDepth": 2550,
+   "color": "#4a90b0"
+  },
+  "opticParts": {
+   "name": "光部品",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 6500,
+   "volatility": 0.045,
+   "marketDepth": 1190,
+   "color": "#7ab0e0"
+  },
+  "baseStation": {
+   "name": "基地局",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 14000,
+   "volatility": 0.04,
+   "marketDepth": 850,
+   "color": "#6080c0"
+  },
+  "netService": {
+   "name": "通信網の運用",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 53460.0,
+   "volatility": 0.03,
+   "marketDepth": 1020,
+   "color": "#8070d0"
+  },
+  "semiconductor": {
+   "tier": 3,
+   "marketDepth": 10400
+  },
+  "silica": {
+   "tier": 3,
+   "marketDepth": 20000000
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
+  },
+  "copper": {
+   "tier": 3,
+   "marketDepth": 30000
+  }
+ },
+ "recipes": {
+  "silicaGlass": {
+   "name": "高純度石英ガラス",
+   "inputs": {
+    "silica": 1.8
+   },
+   "outputs": {
+    "silicaGlass": 1
+   },
+   "opexPerUnit": 436.9,
+   "energyShare": 0.12,
+   "speed": 0.556
+  },
+  "preform": {
+   "name": "プリフォーム",
+   "inputs": {
+    "silicaGlass": 1.1
+   },
+   "outputs": {
+    "preform": 1
+   },
+   "opexPerUnit": 232.1,
+   "energyShare": 0.12,
+   "speed": 0.791
+  },
+  "opticFiber": {
+   "name": "光ファイバー",
+   "inputs": {
+    "preform": 1.0
+   },
+   "outputs": {
+    "opticFiber": 1
+   },
+   "opexPerUnit": 600.6,
+   "energyShare": 0.12,
+   "speed": 0.238
+  },
+  "opticCable": {
+   "name": "光ケーブル",
+   "inputs": {
+    "opticFiber": 1.0,
+    "plastic": 0.3,
+    "copper": 0.1
+   },
+   "outputs": {
+    "opticCable": 1
+   },
+   "opexPerUnit": 1594.6,
+   "energyShare": 0.12,
+   "speed": 0.081
+  },
+  "opticParts": {
+   "name": "光部品",
+   "inputs": {
+    "silicaGlass": 0.5,
+    "semiconductor": 0.05
+   },
+   "outputs": {
+    "opticParts": 1
+   },
+   "opexPerUnit": 3457.4,
+   "energyShare": 0.12,
+   "speed": 0.946
+  },
+  "baseStation": {
+   "name": "基地局",
+   "inputs": {
+    "opticParts": 0.3,
+    "semiconductor": 0.1,
+    "copper": 0.3,
+    "plastic": 0.2
+   },
+   "outputs": {
+    "baseStation": 1
+   },
+   "opexPerUnit": 5634.1,
+   "energyShare": 0.12,
+   "speed": 1.209
+  },
+  "netService": {
+   "name": "通信網の運用",
+   "inputs": {
+    "opticCable": 1.0,
+    "baseStation": 0.6
+   },
+   "outputs": {
+    "netService": 1
+   },
+   "opexPerUnit": 6527.1,
+   "energyShare": 0.12,
+   "speed": 0.849
+  }
+ },
+ "plants": {
+  "kiln": {
+   "recipes": [
+    "silicaGlass"
+   ],
+   "throughput": 8.0
+  },
+  "preformFactory": {
+   "recipes": [
+    "preform"
+   ],
+   "throughput": 4.0
+  },
+  "fiberFactory": {
+   "recipes": [
+    "opticFiber"
+   ],
+   "throughput": 6.0
+  },
+  "opticalCableFactory": {
+   "recipes": [
+    "opticCable"
+   ],
+   "throughput": 5.0
+  },
+  "opticalPartsFactory": {
+   "recipes": [
+    "opticParts"
+   ],
+   "throughput": 2.0
+  },
+  "baseStationFactory": {
+   "recipes": [
+    "baseStation"
+   ],
+   "throughput": 1.2
+  },
+  "networkOpsCenter": {
+   "recipes": [
+    "netService"
+   ],
+   "throughput": 0.8
+  }
+ },
+ "buildings": {
+  "kiln": {
+   "retired": false,
+   "cost": 2000000,
+   "fixedPerMonth": 8000,
+   "tier": 3
+  },
+  "preformFactory": {
+   "retired": false,
+   "cost": 3500000,
+   "fixedPerMonth": 14000,
+   "tier": 3
+  },
+  "fiberFactory": {
+   "retired": false,
+   "cost": 4000000,
+   "fixedPerMonth": 16000,
+   "tier": 3
+  },
+  "opticalCableFactory": {
+   "retired": false,
+   "cost": 3000000,
+   "fixedPerMonth": 12000,
+   "tier": 3
+  },
+  "opticalPartsFactory": {
+   "retired": false,
+   "cost": 7000000,
+   "fixedPerMonth": 28000,
+   "tier": 3
+  },
+  "baseStationFactory": {
+   "retired": false,
+   "cost": 10000000,
+   "fixedPerMonth": 40000,
+   "tier": 3
+  },
+  "networkOpsCenter": {
+   "retired": false,
+   "cost": 18000000,
+   "fixedPerMonth": 72000,
+   "tier": 3
+  }
+ },
+ "productOrder": [
+  "silicaGlass",
+  "preform",
+  "opticFiber",
+  "opticCable",
+  "opticParts",
+  "baseStation",
+  "netService"
+ ],
+ "segments": {
+  "segments": {
+   "oil": {
+    "name": "石油本部",
+    "icon": "🛢️",
+    "group": "material"
+   },
+   "glass": {
+    "name": "光素材本部",
+    "icon": "💡",
+    "group": "material"
+   },
+   "net": {
+    "name": "通信本部",
+    "icon": "📡",
+    "group": "product"
+   }
+  },
+  "order": [
+   "oil",
+   "glass",
+   "net"
+  ],
+  "resources": {
+   "crude": "oil",
+   "gasoline": "oil",
+   "diesel": "oil",
+   "naphtha": "oil",
+   "heavy": "oil",
+   "naturalGas": "oil",
+   "silica": "glass",
+   "silicaGlass": "glass",
+   "preform": "glass",
+   "opticFiber": "glass",
+   "opticParts": "glass",
+   "opticCable": "net",
+   "baseStation": "net",
+   "netService": "net"
+  },
+  "buildings": {
+   "oilWell": "oil",
+   "crudeTank": "oil",
+   "refinery": "oil",
+   "refineryLarge": "oil",
+   "distillation": "oil",
+   "tank_gasoline": "oil",
+   "tank_diesel": "oil",
+   "tank_naphtha": "oil",
+   "tank_heavy": "oil",
+   "kiln": "glass",
+   "preformFactory": "glass",
+   "fiberFactory": "glass",
+   "opticalPartsFactory": "glass",
+   "opticalCableFactory": "net",
+   "baseStationFactory": "net",
+   "networkOpsCenter": "net"
+  }
+ },
+ "removeBuildings": [
+  "chemPlant",
+  "steelMill",
+  "aluminumSmelter",
+  "copperSmelter",
+  "sawmill",
+  "paperMill",
+  "detergentFactory",
+  "garmentFactory",
+  "batteryFactory",
+  "polysiliconFactory",
+  "ethylenePlant",
+  "aromaticsPlant",
+  "c1Plant",
+  "batteryMaterialsFactory",
+  "carbonFiberFactory",
+  "fluorineGasFactory",
+  "activeIngredientFactory",
+  "eafMill",
+  "hydrogenSteelMill",
+  "specialSteelFactory",
+  "aluminaRefinery",
+  "rareMetalRefinery",
+  "recyclingFactory",
+  "waferFactory",
+  "fab1",
+  "fab2",
+  "fab3",
+  "backendFactory",
+  "supercomputerCenter",
+  "genericDrugFactory",
+  "bioCultureFactory",
+  "bioPurifyFactory",
+  "inhalerFactory",
+  "sterileInjectableFactory",
+  "castingForgingFactory",
+  "resinMoldingFactory",
+  "motorInverterFactory",
+  "batteryCellFactory",
+  "harnessFactory",
+  "bodyFactory",
+  "powertrainFactory",
+  "ePowertrainFactory",
+  "electronicsSensorFactory",
+  "hullBlockFactory",
+  "engineTurbineFactory",
+  "airframeFactory",
+  "guidanceElectronicsFactory",
+  "trialCenter",
+  "gmpFacility",
+  "coldChainCenter",
+  "inspectionCenter",
+  "vehicleLogistics",
+  "dealerNetwork",
+  "tireFactory",
+  "buildmatFactory",
+  "carFactory",
+  "shipyard",
+  "aircraftFactory",
+  "semiconductorFactory",
+  "pcFactory",
+  "pharmaFactory",
+  "rocketFactory",
+  "munitionsFactory",
+  "fineChemPlant",
+  "explosivesFactory",
+  "colonyFactory",
+  "offshoreFactory",
+  "aiDefenseFactory",
+  "cableFactory",
+  "motorFactory",
+  "powerEquipFactory",
+  "commGearFactory",
+  "satelliteFactory",
+  "evFactory"
+ ],
+ "goal": {
+  "projects": []
+ }
+};

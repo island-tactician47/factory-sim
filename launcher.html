@@ -29,8 +29,10 @@
 
   <h2>新しく始める</h2>
   <div id="diffs"></div>
+  <div id="specs"></div>
   <div class="card"><label class="row"><span>会社名<br><span class="sub">〇〇に入る名前（10文字まで）</span></span><span style="display:flex;align-items:center;gap:4px"><input id="cname" type="text" maxlength="10" value="港町" style="width:7em;font-size:16px;padding:4px 6px" oninput="cnamePreview()"><span class="sub">工業株式会社</span></span></label><div class="sub" id="cpreview" style="margin-top:4px"></div></div>
-  <button class="btn" style="width:100%" onclick="newGame()">この難易度で創業する</button>
+  <button class="btn" id="startBtn" style="width:100%;position:relative;overflow:hidden" onclick="startClick()">この難易度で創業する</button>
+  <div class="sub" id="startHint" style="margin-top:4px"></div>
 
   <h2>設定</h2>
   <div class="card">
@@ -64,6 +66,14 @@
 <script src="data/events.js"></script>
 <script src="data/eras.js"></script>
 <script src="data/tree.js"></script>
+<script src="data/specs.js"></script>
+<script src="data/spec_auto.js"></script>
+<script src="data/spec_chem.js"></script>
+<script src="data/spec_comm.js"></script>
+<script src="data/spec_heavy.js"></script>
+<script src="data/spec_metal.js"></script>
+<script src="data/spec_pharma.js"></script>
+<script src="data/spec_semi.js"></script>
 <script src="data/recipes.js"></script>
 <script src="data/research.js"></script>
 <script src="data/segments.js"></script>
@@ -84,6 +94,33 @@ function renderDiffs() {
       <div class="row"><h3>${d.name}</h3><span class="num">資金 <b>${Engine.fmtMoney(d.cash)}</b>${Object.values(d.loans).length ? '　借入 ' + Engine.fmtMoney(Object.values(d.loans).reduce((a, b) => a + b, 0)) : ''}</span></div>
       <div class="sub">${d.desc}</div></div>`).join('');
 }
+
+let chosenSpec = null;   // 特化（null＝1周目と同じ）
+function renderSpecs() {
+  const el = $('specs'), sp = Engine.specs();
+  if (!Object.keys(sp).length) { el.innerHTML = ''; return; }
+  if (!Engine.specUnlocked()) { el.innerHTML = '<div class="card"><h3>🔒 特化モード</h3><div class="sub">一度目標を達成すると、2周目から選べる。</div></div>'; chosenSpec = null; updateStart(); return; }
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  el.innerHTML = '<h2>特化（2周目〜）</h2>' + `<div class="card diff ${chosenSpec === null ? 'on' : ''}" onclick="chooseSpec(null)"><div class="row"><h3>🏭 特化しない</h3></div><div class="sub">1周目と同じ技術ツリー。</div></div>` +
+    Object.entries(sp).map(([k, d]) => { const ok = Engine.specSelectable(k);
+      return `<div class="card diff ${chosenSpec === k ? 'on' : ''}" style="${ok ? '' : 'opacity:.5'}" onclick="chooseSpec('${k}')"><div class="row"><h3>${d.icon} ${esc(d.name)}</h3>${ok ? '' : '<span class="num">準備中</span>'}</div><div class="sub">${esc(d.line)}</div>${chosenSpec === k ? '<ul class="sub" style="margin:6px 0 0 16px">' + d.confirm.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}</div>`; }).join('');
+  updateStart();
+}
+function chooseSpec(k) { if (k && !Engine.specSelectable(k)) return; chosenSpec = k; renderSpecs(); }
+function updateStart() {
+  const b = $('startBtn'), h = $('startHint'); if (!b) return;
+  b.textContent = chosenSpec ? `${Engine.specs()[chosenSpec].icon} ${Engine.specs()[chosenSpec].name}で創業する（長押し2秒）` : 'この難易度で創業する';
+  h.textContent = chosenSpec ? '特化は一度選ぶと後戻りできない。誤タップ防止のため、ボタンを2秒押し続ける。' : '';
+}
+// 特化を選んだときは長押し（2秒）で創業
+let holdT = null;
+function startClick() { if (!chosenSpec) newGame(); }
+(function () {
+  const b = $('startBtn'); if (!b) return;
+  const begin = ev => { if (!chosenSpec) return; ev.preventDefault(); clearTimeout(holdT); b.style.background = 'linear-gradient(90deg,var(--accent) 0%,var(--accent) 0%)'; b.style.transition = 'none'; b.dataset.h = '1'; const t0 = Date.now(); const tick = () => { if (b.dataset.h !== '1') return; const k = Math.min(1, (Date.now() - t0) / 2000); b.style.background = `linear-gradient(90deg,#d9a441 ${k * 100}%,var(--accent) ${k * 100}%)`; if (k >= 1) { b.dataset.h = '0'; newGame(); } else holdT = setTimeout(tick, 40); }; tick(); };
+  const end = () => { b.dataset.h = '0'; clearTimeout(holdT); b.style.background = ''; };
+  b.addEventListener('pointerdown', begin); b.addEventListener('pointerup', end); b.addEventListener('pointerleave', end); b.addEventListener('pointercancel', end);
+})();
 
 function renderCont() {
   if (!saved) {
@@ -170,15 +207,15 @@ function cnamePreview() { const nm = Engine.cleanCompany($('cname').value) || '�
 try { const v = localStorage.getItem('factorySimCompany'); if (v) document.addEventListener('DOMContentLoaded', () => {}); } catch (e) {}
 function newGame() {
   if (saved && !confirm('いまのセーブデータは消えます。新しく始めますか？')) return;
-  const s = Engine.newGame(chosen);
+  const s = Engine.newGame(chosen, chosenSpec);
   s.speed = 0;
   { const nm = Engine.cleanCompany($('cname').value) || '港町'; s.company = { name: nm }; try { localStorage.setItem('factorySimCompany', nm); } catch (e) {} }
-  s.pendingEvents.push({ title: '創業', text: `1950年。${Engine.companyName(s)}の社長として、祖父から北浜鉱区の油井1本と原油タンクを受け継いだ。<br><br>原油はタンクに貯まり、月末に港からまとめて出荷される。油井を増やして稼ぎ、製油所を目指そう。資金が足りなければ財務タブで融資を受けられる。<br><br>上の ▶ で時間が動き出す（1か月≒1分）。` });
+  s.pendingEvents.push({ title: '創業', text: `1950年。${Engine.companyName(s)}の社長として、祖父から北浜鉱区の油井1本と原油タンクを受け継いだ。<br><br>原油はタンクに貯まり、月末に港からまとめて出荷される。油井を増やして稼ぎ、製油所を目指そう。資金が足りなければ財務タブで融資を受けられる。<br><br>🎯 <b>目標</b>：創業から<b>${Engine.goalCfg().limitYears}年（${1950 + Engine.goalCfg().limitYears}年）</b>までに、年末の<b>純利益（税引き後）を ${Engine.fmtMoney(Engine.goalTarget(s))} 以上</b>にして、コロニーとAI防衛システムを1基ずつ完成させる。期限を過ぎるとゲームオーバー（続けて遊べる）。進み具合は、経営タブの目標カードのゲージで見られる。<br><br>上の ▶ で時間が動き出す（1か月≒1分）。` });
   Save.save(s);
   location.href = 'pages/factory.html';
 }
 
-try { if (normErr) throw normErr; renderDiffs(); renderCont();
+try { if (normErr) throw normErr; renderDiffs(); renderSpecs(); renderCont();
 // これまでの記録（目標達成のスコア。ブラウザごと。セーブとは別のキーなので、新しいゲームを始めても残る）
 try {
   const rec = JSON.parse(localStorage.getItem('factorySim.records.v1') || '[]').filter(r => r && Number.isFinite(r.score)).slice(0, 5), el = document.getElementById('records');

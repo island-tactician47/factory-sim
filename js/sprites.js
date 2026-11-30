@@ -40,6 +40,66 @@
     batteryFactory:   { color: '#c8b26a', h: 12 },
     tireFactory:      { color: '#4a4a52', h: 10 },
     polysiliconFactory: { color: '#c4c8d0', h: 24, clean: true },
+    /*SP-SPR*/
+    ethylenePlant: { color: '#b9bec4', h: 33 },
+    aromaticsPlant: { color: '#b9bec4', h: 30 },
+    c1Plant: { color: '#b9bec4', h: 35 },
+    batteryMaterialsFactory: { color: '#b9bec4', h: 20 },
+    carbonFiberFactory: { color: '#b9bec4', h: 19 },
+    fluorineGasFactory: { color: '#b9bec4', h: 24 },
+    activeIngredientFactory: { color: '#b9bec4', h: 24 },
+    eafMill: { color: '#a08070', h: 28 },
+    hydrogenSteelMill: { color: '#a08070', h: 36 },
+    specialSteelFactory: { color: '#a08070', h: 27 },
+    aluminaRefinery: { color: '#a08070', h: 27 },
+    rareMetalRefinery: { color: '#a08070', h: 19 },
+    recyclingFactory: { color: '#a08070', h: 24 },
+    waferFactory: { color: '#c4ccd4', h: 28 },
+    fab1: { color: '#c4ccd4', h: 22 },
+    fab2: { color: '#c4ccd4', h: 27 },
+    fab3: { color: '#c4ccd4', h: 32 },
+    backendFactory: { color: '#c4ccd4', h: 20 },
+    supercomputerCenter: { color: '#c4ccd4', h: 25 },
+    genericDrugFactory: { color: '#dce6e0', h: 27 },
+    bioCultureFactory: { color: '#dce6e0', h: 27 },
+    bioPurifyFactory: { color: '#dce6e0', h: 20 },
+    inhalerFactory: { color: '#dce6e0', h: 19 },
+    sterileInjectableFactory: { color: '#dce6e0', h: 19 },
+    castingForgingFactory: { color: '#b4b8bc', h: 27 },
+    resinMoldingFactory: { color: '#b4b8bc', h: 24 },
+    motorInverterFactory: { color: '#b4b8bc', h: 19 },
+    batteryCellFactory: { color: '#b4b8bc', h: 20 },
+    harnessFactory: { color: '#b4b8bc', h: 17 },
+    bodyFactory: { color: '#b4b8bc', h: 27 },
+    powertrainFactory: { color: '#b4b8bc', h: 25 },
+    ePowertrainFactory: { color: '#b4b8bc', h: 24 },
+    electronicsSensorFactory: { color: '#b4b8bc', h: 19 },
+    hullBlockFactory: { color: '#7c8aa0', h: 33 },
+    engineTurbineFactory: { color: '#7c8aa0', h: 28 },
+    airframeFactory: { color: '#7c8aa0', h: 28 },
+    guidanceElectronicsFactory: { color: '#7c8aa0', h: 24 },
+    preformFactory: { color: '#c4d0dc', h: 30 },
+    opticalCableFactory: { color: '#c4d0dc', h: 19 },
+    opticalPartsFactory: { color: '#c4d0dc', h: 19 },
+    baseStationFactory: { color: '#c4d0dc', h: 27 },
+    networkOpsCenter: { color: '#c4d0dc', h: 28 },
+    trialCenter: { color: '#d4d0c0', h: 19 },
+    gmpFacility: { color: '#d4d0c0', h: 19 },
+    coldChainCenter: { color: '#d4d0c0', h: 17 },
+    inspectionCenter: { color: '#d4d0c0', h: 17 },
+    vehicleLogistics: { color: '#d4d0c0', h: 17 },
+    dealerNetwork: { color: '#d4d0c0', h: 17 },
+    /*SP-SPR-END*/
+
+
+
+
+
+
+
+
+
+
     cableFactory:     { color: '#9aa0a6', h: 8 },
     fiberFactory:     { color: '#cdd8de', h: 22, glass: true, clean: true },
     motorFactory:     { color: '#b99a72', h: 12, glass: true },

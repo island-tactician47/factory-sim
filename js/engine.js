@@ -13,8 +13,49 @@
   const Engine = {
     DAYS_PER_MONTH, DAYS_PER_YEAR, PRODUCTS,
 
+    // ---------- 特化モード（設計は docs/特化モード設計.md） ----------
+    // データ（ツリー・レシピ・設備・品目・建物）は、最初の1回だけ元の形を控え、特化ごとに「元の形＋overlay」を作り直す。null は元の形。
+    _specBase: null, _specNow: null,
+    specs() { return D().specs || {}; },
+    specNow() { return this._specNow; },
+    // 特化を選べるか：クリアの記録（factorySim.records.v1）があるか、?dev= が付いているとき
+    specUnlocked() {
+      try { if (/[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1') return true; } catch (e) {}
+      try { return JSON.parse(localStorage.getItem('factorySim.records.v1') || '[]').some(r => r && Number.isFinite(r.score)); } catch (e) { return false; }
+    },
+    specSelectable(id) { const sp = this.specs()[id]; if (!sp) return false; if (sp.ready) return true; try { return /[?&]dev=/.test(location.search) || localStorage.getItem('factorySim.dev') === '1'; } catch (e) { return false; } },
+    applySpec(id) {
+      id = id || null;
+      if (id === this._specNow) return;
+      const G = D(), sp = id && this.specs()[id];
+      if (id && !sp) id = null;
+      const cl = o => JSON.parse(JSON.stringify(o));
+      if (!this._specBase) this._specBase = { tree: cl(G.tree), recipes: cl(G.recipes), plants: cl(G.plants), resources: cl(G.resources), buildings: cl(G.buildings), productOrder: cl(G.productOrder), goal: cl(G.goal), segments: cl(G.segments), segmentOrder: cl(G.segmentOrder), segmentOf: cl(G.segmentOf) };
+      const B = this._specBase;
+      G.tree = cl(B.tree); G.recipes = cl(B.recipes); G.plants = cl(B.plants); G.resources = cl(B.resources); G.buildings = cl(B.buildings); G.productOrder = cl(B.productOrder); G.goal = cl(B.goal); G.segments = cl(B.segments); G.segmentOrder = cl(B.segmentOrder); G.segmentOf = cl(B.segmentOf);
+      const ov = sp && sp.overlay;
+      if (ov) {
+        const T = ov.tree || {};
+        if (T.keep) { const keep = {}; for (const nid of T.keep) if (G.tree.nodes[nid]) keep[nid] = G.tree.nodes[nid]; G.tree.nodes = keep; delete G.tree.lanes; }   // keep：元のノードのうち残すもの（あとは捨てる）
+        for (const nid of T.remove || []) delete G.tree.nodes[nid];
+        for (const nid in T.nodes || {}) G.tree.nodes[nid] = cl(T.nodes[nid]);
+        Object.assign(G.tree.config, cl(T.config || {}));
+        for (const k in ov.resources || {}) G.resources[k] = Object.assign(G.resources[k] || {}, cl(ov.resources[k]));   // 元にあれば上書き（一部だけ）、無ければ追加
+        for (const k of ov.productOrder || []) if (!G.productOrder.includes(k)) G.productOrder.push(k);
+        if (ov.goal) Object.assign(G.goal, cl(ov.goal));
+        if (ov.segments) { const SG = ov.segments; G.segments = Object.assign(cl(B.segments), cl(SG.segments)); G.segmentOrder = cl(SG.order); G.segmentOf = { resources: cl(SG.resources), buildings: cl(SG.buildings) }; }   // 本部（画面の分類）を、特化用に作り直す
+        for (const k in ov.recipes || {}) G.recipes[k] = cl(ov.recipes[k]);
+        for (const k in ov.plants || {}) G.plants[k] = cl(ov.plants[k]);
+        for (const k in ov.buildings || {}) G.buildings[k] = Object.assign(G.buildings[k] || {}, cl(ov.buildings[k]));
+        for (const k of ov.removeBuildings || []) if (G.buildings[k]) G.buildings[k].retired = true;
+      }
+      this._specNow = id;
+      this._costCache = null;
+    },
+
     // ---------- 新規ゲーム ----------
-    newGame(diffKey) {
+    newGame(diffKey, spec) {
+      this.applySpec(spec || null);   // 特化のデータ（null＝1周目と同じ）。先に当てる
       const diff = D().difficulties[diffKey];
       const s = {
         version: Save.VERSION, difficulty: diffKey, day: 0,
@@ -26,6 +67,7 @@
         stats: { totalRevenue: 0 }, flags: {},
         settings: { offline: false }, pendingEvents: []
       };
+      if (spec) s.spec = spec;
       for (const k in D().resources) { s.inventory[k] = 0; s.hold[k] = false; }
       for (const id in D().leases) {
         const L = D().leases[id];
@@ -48,6 +90,7 @@
     // セーブを読んだ直後に呼ぶ。品目が増えても古いセーブでNaNが出ないよう、欠けた品目の在庫・出荷見送り・相場を補う
     // （buy / capacity などは s.inventory[k] が数値であることを前提にしている）
     normalize(s) {
+      this.applySpec(s.spec || null);   // 特化のデータをセーブに合わせる（null＝1周目と同じ。同じ特化が当たっていれば何もしない）
       for (const k in D().resources) {
         if (s.inventory[k] === undefined) s.inventory[k] = 0;
         if (s.hold[k] === undefined) s.hold[k] = false;
@@ -738,7 +781,8 @@
     goalProgress(s) {
       const cfg = this.goalCfg(); if (!cfg) return null;
       const target = this.goalTarget(s), p12 = this.profit12(s);
-      return { profit12: p12, target, ratio: target > 0 ? p12 / target : 0, colonyBuilt: this.colonyBuilt(s), built: this.projectsBuilt(s), eq: this.equity(s), reached: !!s.goal };
+      const years = s.day / DAYS_PER_YEAR, limit = cfg.limitYears || 0;   // 期限：創業からの年数（経営タブの目標カードに、進捗ゲージの下の期限ゲージとして出す）
+      return { profit12: p12, target, ratio: target > 0 ? p12 / target : 0, colonyBuilt: this.colonyBuilt(s), built: this.projectsBuilt(s), eq: this.equity(s), reached: !!s.goal, years, limit, limitRatio: limit > 0 ? years / limit : 0, limitYear: limit > 0 ? D().startYear + limit : 0 };
     },
     // 直近12か月の営業利益率（営業利益＝売上−原料−操業費−維持費−研究費−違約金）
     operatingMargin12(s) {
@@ -828,7 +872,7 @@
       s.pendingEvents.push({
         title: '🏆 目標達成', modal: true,
         text: `<b>${name}</b>は創業から <b>${sc.years.toFixed(1)}年</b>で、年間の純利益 <b>${this.fmtMoney(yp)}</b>（目標の${this.fmtMoney(this.goalTarget(s))}）に届き、コロニーとAI防衛システムを完成させた。<br><br>ランク <b>${sc.rank}「${sc.title}」</b>・スコア <b>${s.goal.score}点</b><br>早さ ${f(sc.speed)}／自己資本比率 ${f(sc.equityRatio)}／営業利益率 ${f(sc.margin)}${sc.penalty ? '／減点 −' + f(sc.penalty) : ''}<br><br><b>次は</b><br>${adv.tip}<br><br><b>社史</b><br><span class="sub">${chron.map(e => `${e.y}年${e.m}月　${e.t}`).join('<br>')}</span><br><br>このまま続けて遊べる。記録（社史つき）はランチャーに残る。<br>二周目には、新しい道が開けるらしい。`,
-        goal: { v: 1, spec: null, company: name, diff: s.difficulty, years: Math.round(sc.years * 10) / 10, score: s.goal.score, rank: sc.rank, title: sc.title, profit: Math.round(yp), at: Date.now(),
+        goal: { v: 1, spec: s.spec || null, company: name, diff: s.difficulty, years: Math.round(sc.years * 10) / 10, score: s.goal.score, rank: sc.rank, title: sc.title, profit: Math.round(yp), at: Date.now(),
           parts: { speed: Math.round(sc.speed), equity: Math.round(sc.equityRatio), margin: Math.round(sc.margin), penalty: Math.round(sc.penalty) }, next: adv.next, tip: adv.tip, chron: chron.map(e => [e.y, e.m, e.t]) }
       });
       return true;
@@ -1006,7 +1050,9 @@
     _plantMade() {
       const T = D().tree; if (!T) return {};
       if (T._made) return T._made;
-      const made = {}; for (const id in D().recipes) for (const k in D().recipes[id].outputs) made[k] = true;
+      const made = {}, sp = !!this.specNow(), P = D().plants, B = D().buildings;
+      const live = id => { if (!sp) return true; for (const t in P) if (P[t].recipes.includes(id)) { const b = B[t]; return !!b && !b.retired; } return false; };   // 特化：建てられない工場の品目は「国内で作れる素材」に数えない（輸入に頼る）
+      for (const id in D().recipes) if (live(id)) for (const k in D().recipes[id].outputs) made[k] = true;
       Object.defineProperty(T, '_made', { value: made, enumerable: false });
       return made;
     },

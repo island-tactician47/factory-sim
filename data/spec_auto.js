@@ -1,0 +1,911 @@
+// auto 特化の overlay（tools/calibrate_spec.py が生成。手で書き換えない。調整は表を直して --write）。設計は docs/特化モード設計.md §2。
+window.GAME_DATA = window.GAME_DATA || {};
+GAME_DATA.specs.auto.ready = true;
+GAME_DATA.specs.auto.botPlan = [];
+GAME_DATA.specs.auto.overlay = {
+ "tree": {
+  "keep": [
+   "refinery"
+  ],
+  "nodes": {
+   "casting": {
+    "x": 550,
+    "color": "#7a4f9a",
+    "name": "鋳造・鍛造",
+    "icon": "🏭",
+    "tier": 2,
+    "needs": [
+     "refinery"
+    ],
+    "buildings": [
+     "castingForgingFactory",
+     "warehouse_bulk",
+     "warehouse_goods",
+     "powerPlant"
+    ],
+    "recipes": [
+     "castParts"
+    ],
+    "resources": [
+     "castParts"
+    ],
+    "auto": true,
+    "legacyTier": 3
+   },
+   "resin": {
+    "x": 1650,
+    "color": "#7a4f9a",
+    "name": "樹脂成形",
+    "icon": "🧩",
+    "tier": 2,
+    "needs": [
+     "refinery"
+    ],
+    "buildings": [
+     "resinMoldingFactory"
+    ],
+    "recipes": [
+     "plasticParts"
+    ],
+    "resources": [
+     "plasticParts",
+     "plastic"
+    ],
+    "auto": true,
+    "legacyTier": 3
+   },
+   "minv": {
+    "x": 550,
+    "color": "#7a4f9a",
+    "name": "モーター・インバーター",
+    "icon": "🔌",
+    "tier": 3,
+    "needs": [
+     "casting"
+    ],
+    "buildings": [
+     "motorInverterFactory"
+    ],
+    "recipes": [
+     "motorInv"
+    ],
+    "resources": [
+     "motorInv"
+    ],
+    "tickets": 1
+   },
+   "cell": {
+    "x": 1650,
+    "color": "#7a4f9a",
+    "name": "バッテリーセル",
+    "icon": "🔋",
+    "tier": 3,
+    "needs": [
+     "resin"
+    ],
+    "buildings": [
+     "batteryCellFactory"
+    ],
+    "recipes": [
+     "cellBattery"
+    ],
+    "resources": [
+     "cellBattery",
+     "lithium"
+    ],
+    "tickets": 1
+   },
+   "body": {
+    "x": 275,
+    "color": "#7a4f9a",
+    "name": "車体",
+    "icon": "🚙",
+    "tier": 4,
+    "needs": [
+     "casting",
+     "resin"
+    ],
+    "buildings": [
+     "bodyFactory"
+    ],
+    "recipes": [
+     "bodyUnit"
+    ],
+    "resources": [
+     "bodyUnit"
+    ],
+    "tickets": 1
+   },
+   "pt": {
+    "x": 825,
+    "color": "#7a4f9a",
+    "name": "パワートレイン",
+    "icon": "⚙️",
+    "tier": 4,
+    "needs": [
+     "casting",
+     "minv"
+    ],
+    "buildings": [
+     "powertrainFactory"
+    ],
+    "recipes": [
+     "powertrain"
+    ],
+    "resources": [
+     "powertrain"
+    ],
+    "tickets": 1
+   },
+   "ept": {
+    "x": 1375,
+    "color": "#7a4f9a",
+    "name": "電動パワートレイン",
+    "icon": "⚡",
+    "tier": 4,
+    "needs": [
+     "minv",
+     "cell"
+    ],
+    "buildings": [
+     "ePowertrainFactory"
+    ],
+    "recipes": [
+     "ePowertrain"
+    ],
+    "resources": [
+     "ePowertrain"
+    ],
+    "tickets": 2
+   },
+   "ecu": {
+    "x": 1925,
+    "color": "#7a4f9a",
+    "name": "電装・センサー",
+    "icon": "📟",
+    "tier": 4,
+    "needs": [
+     "resin",
+     "minv"
+    ],
+    "buildings": [
+     "electronicsSensorFactory"
+    ],
+    "recipes": [
+     "ecuSensor"
+    ],
+    "resources": [
+     "ecuSensor",
+     "semiconductor"
+    ],
+    "tickets": 1
+   },
+   "icecar": {
+    "x": 550,
+    "color": "#7a4f9a",
+    "name": "自動車",
+    "icon": "🚗",
+    "tier": 5,
+    "needs": [
+     "body",
+     "pt",
+     "ecu"
+    ],
+    "buildings": [
+     "carFactory",
+     "inspectionCenter",
+     "vehicleLogistics",
+     "dealerNetwork"
+    ],
+    "recipes": [
+     "car",
+     "hev",
+     "adHev"
+    ],
+    "resources": [
+     "car",
+     "hev",
+     "adHev",
+     "tire",
+     "glass"
+    ],
+    "tickets": 2
+   },
+   "evcar": {
+    "x": 1650,
+    "color": "#7a4f9a",
+    "name": "EV",
+    "icon": "🔋",
+    "tier": 5,
+    "needs": [
+     "body",
+     "ept",
+     "ecu"
+    ],
+    "buildings": [
+     "evFactory"
+    ],
+    "recipes": [
+     "ev",
+     "adEv"
+    ],
+    "resources": [
+     "ev",
+     "adEv"
+    ],
+    "tickets": 2
+   }
+  }
+ },
+ "resources": {
+  "castParts": {
+   "name": "鋳造・鍛造部品",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 900,
+   "volatility": 0.03,
+   "marketDepth": 5100,
+   "color": "#808890"
+  },
+  "plasticParts": {
+   "name": "樹脂部品",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 1300,
+   "volatility": 0.03,
+   "marketDepth": 5100,
+   "color": "#d890a8"
+  },
+  "motorInv": {
+   "name": "モーター・インバーター",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 3800,
+   "volatility": 0.04,
+   "marketDepth": 2040,
+   "color": "#c08040"
+  },
+  "cellBattery": {
+   "name": "バッテリーセル",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 4500,
+   "volatility": 0.05,
+   "marketDepth": 1700,
+   "color": "#d9b53c"
+  },
+  "bodyUnit": {
+   "name": "車体",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 2600,
+   "volatility": 0.03,
+   "marketDepth": 2550,
+   "color": "#90a0b0"
+  },
+  "powertrain": {
+   "name": "パワートレイン",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 3400,
+   "volatility": 0.03,
+   "marketDepth": 2040,
+   "color": "#a08060"
+  },
+  "ePowertrain": {
+   "name": "電動パワートレイン",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 10460.0,
+   "volatility": 0.04,
+   "marketDepth": 1360,
+   "color": "#40a0a0"
+  },
+  "ecuSensor": {
+   "name": "電装・センサー",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 4800,
+   "volatility": 0.04,
+   "marketDepth": 1700,
+   "color": "#6080c0"
+  },
+  "hev": {
+   "name": "HEV",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 28690.0,
+   "volatility": 0.025,
+   "marketDepth": 1530,
+   "color": "#e07060"
+  },
+  "adHev": {
+   "name": "自動運転HEV",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 84370.0,
+   "volatility": 0.03,
+   "marketDepth": 850,
+   "color": "#c05080"
+  },
+  "adEv": {
+   "name": "自動運転EV",
+   "unit": "t",
+   "kind": "material",
+   "tier": 3,
+   "canBuy": true,
+   "canSell": true,
+   "shipVol": 1,
+   "storage": "bulk",
+   "basePrice": 119690.0,
+   "volatility": 0.03,
+   "marketDepth": 765,
+   "color": "#40b0c0"
+  },
+  "tire": {
+   "tier": 3,
+   "marketDepth": 30000
+  },
+  "aluminum": {
+   "tier": 3,
+   "marketDepth": 48000
+  },
+  "glass": {
+   "tier": 3,
+   "marketDepth": 36000
+  },
+  "plastic": {
+   "tier": 3,
+   "marketDepth": 20000
+  },
+  "steel": {
+   "tier": 3,
+   "marketDepth": 160000
+  },
+  "lithium": {
+   "tier": 3,
+   "marketDepth": 2000
+  },
+  "semiconductor": {
+   "tier": 3,
+   "marketDepth": 10400
+  },
+  "car": {
+   "tier": 3,
+   "basePrice": 20080.0,
+   "marketDepth": 1680
+  },
+  "ev": {
+   "tier": 3,
+   "basePrice": 42710.0,
+   "marketDepth": 1040
+  },
+  "copper": {
+   "tier": 3,
+   "marketDepth": 30000
+  }
+ },
+ "recipes": {
+  "castParts": {
+   "name": "鋳造・鍛造部品",
+   "inputs": {
+    "steel": 0.8
+   },
+   "outputs": {
+    "castParts": 1
+   },
+   "opexPerUnit": 478.9,
+   "energyShare": 0.12,
+   "speed": 0.316
+  },
+  "plasticParts": {
+   "name": "樹脂部品",
+   "inputs": {
+    "plastic": 0.7
+   },
+   "outputs": {
+    "plasticParts": 1
+   },
+   "opexPerUnit": 351.5,
+   "energyShare": 0.12,
+   "speed": 0.31
+  },
+  "motorInv": {
+   "name": "モーター・インバーター",
+   "inputs": {
+    "copper": 0.3,
+    "steel": 0.5,
+    "semiconductor": 0.02
+   },
+   "outputs": {
+    "motorInv": 1
+   },
+   "opexPerUnit": 2119.6,
+   "energyShare": 0.12,
+   "speed": 0.537
+  },
+  "cellBattery": {
+   "name": "バッテリーセル",
+   "inputs": {
+    "lithium": 0.3,
+    "aluminum": 0.2,
+    "copper": 0.15
+   },
+   "outputs": {
+    "cellBattery": 1
+   },
+   "opexPerUnit": 1426.7,
+   "energyShare": 0.12,
+   "speed": 1.175
+  },
+  "bodyUnit": {
+   "name": "車体",
+   "inputs": {
+    "steel": 1.0,
+    "aluminum": 0.1
+   },
+   "outputs": {
+    "bodyUnit": 1
+   },
+   "opexPerUnit": 1487.2,
+   "energyShare": 0.12,
+   "speed": 1.622
+  },
+  "powertrain": {
+   "name": "パワートレイン",
+   "inputs": {
+    "castParts": 0.6,
+    "motorInv": 0.1
+   },
+   "outputs": {
+    "powertrain": 1
+   },
+   "opexPerUnit": 953.0,
+   "energyShare": 0.12,
+   "speed": 1.449
+  },
+  "ePowertrain": {
+   "name": "電動パワートレイン",
+   "inputs": {
+    "motorInv": 0.5,
+    "cellBattery": 0.5
+   },
+   "outputs": {
+    "ePowertrain": 1
+   },
+   "opexPerUnit": 1231.7,
+   "energyShare": 0.12,
+   "speed": 1.57
+  },
+  "ecuSensor": {
+   "name": "電装・センサー",
+   "inputs": {
+    "semiconductor": 0.05,
+    "copper": 0.1,
+    "plasticParts": 0.2
+   },
+   "outputs": {
+    "ecuSensor": 1
+   },
+   "opexPerUnit": 2442.9,
+   "energyShare": 0.12,
+   "speed": 1.651
+  },
+  "car": {
+   "name": "内燃車",
+   "inputs": {
+    "bodyUnit": 1.0,
+    "powertrain": 1.0,
+    "ecuSensor": 0.4,
+    "tire": 0.1,
+    "glass": 0.05
+   },
+   "outputs": {
+    "car": 1
+   },
+   "opexPerUnit": 2377.3,
+   "energyShare": 0.12,
+   "speed": 0.842
+  },
+  "hev": {
+   "name": "HEV",
+   "inputs": {
+    "bodyUnit": 1.0,
+    "powertrain": 0.8,
+    "ePowertrain": 0.3,
+    "ecuSensor": 0.6,
+    "tire": 0.1,
+    "glass": 0.05
+   },
+   "outputs": {
+    "hev": 1
+   },
+   "opexPerUnit": 3440.2,
+   "energyShare": 0.12,
+   "speed": 0.588
+  },
+  "adHev": {
+   "name": "自動運転HEV",
+   "inputs": {
+    "hev": 1.0,
+    "ecuSensor": 1.0
+   },
+   "outputs": {
+    "adHev": 1
+   },
+   "opexPerUnit": 10286.4,
+   "energyShare": 0.12,
+   "speed": 0.199
+  },
+  "ev": {
+   "name": "EV",
+   "inputs": {
+    "bodyUnit": 1.0,
+    "ePowertrain": 1.0,
+    "ecuSensor": 0.8,
+    "tire": 0.1,
+    "glass": 0.05
+   },
+   "outputs": {
+    "ev": 1
+   },
+   "opexPerUnit": 5044.4,
+   "energyShare": 0.12,
+   "speed": 0.832
+  },
+  "adEv": {
+   "name": "自動運転EV",
+   "inputs": {
+    "ev": 1.0,
+    "ecuSensor": 1.0
+   },
+   "outputs": {
+    "adEv": 1
+   },
+   "opexPerUnit": 14557.5,
+   "energyShare": 0.12,
+   "speed": 0.295
+  }
+ },
+ "plants": {
+  "castingForgingFactory": {
+   "recipes": [
+    "castParts"
+   ],
+   "throughput": 12.0
+  },
+  "resinMoldingFactory": {
+   "recipes": [
+    "plasticParts"
+   ],
+   "throughput": 10.0
+  },
+  "motorInverterFactory": {
+   "recipes": [
+    "motorInv"
+   ],
+   "throughput": 3.0
+  },
+  "batteryCellFactory": {
+   "recipes": [
+    "cellBattery"
+   ],
+   "throughput": 3.0
+  },
+  "bodyFactory": {
+   "recipes": [
+    "bodyUnit"
+   ],
+   "throughput": 2.5
+  },
+  "powertrainFactory": {
+   "recipes": [
+    "powertrain"
+   ],
+   "throughput": 2.5
+  },
+  "ePowertrainFactory": {
+   "recipes": [
+    "ePowertrain"
+   ],
+   "throughput": 1.5
+  },
+  "electronicsSensorFactory": {
+   "recipes": [
+    "ecuSensor"
+   ],
+   "throughput": 2.0
+  },
+  "carFactory": {
+   "recipes": [
+    "car",
+    "hev",
+    "adHev"
+   ],
+   "throughput": 3.0
+  },
+  "evFactory": {
+   "recipes": [
+    "ev",
+    "adEv"
+   ],
+   "throughput": 2.0
+  }
+ },
+ "buildings": {
+  "castingForgingFactory": {
+   "retired": false,
+   "cost": 2200000,
+   "fixedPerMonth": 8800,
+   "tier": 3
+  },
+  "resinMoldingFactory": {
+   "retired": false,
+   "cost": 2600000,
+   "fixedPerMonth": 10400,
+   "tier": 3
+  },
+  "motorInverterFactory": {
+   "retired": false,
+   "cost": 3500000,
+   "fixedPerMonth": 14000,
+   "tier": 3
+  },
+  "batteryCellFactory": {
+   "retired": false,
+   "cost": 9000000,
+   "fixedPerMonth": 36000,
+   "tier": 3
+  },
+  "bodyFactory": {
+   "retired": false,
+   "cost": 6000000,
+   "fixedPerMonth": 24000,
+   "tier": 3
+  },
+  "powertrainFactory": {
+   "retired": false,
+   "cost": 7000000,
+   "fixedPerMonth": 28000,
+   "tier": 3
+  },
+  "ePowertrainFactory": {
+   "retired": false,
+   "cost": 14000000,
+   "fixedPerMonth": 56000,
+   "tier": 3
+  },
+  "electronicsSensorFactory": {
+   "retired": false,
+   "cost": 9000000,
+   "fixedPerMonth": 36000,
+   "tier": 3
+  },
+  "carFactory": {
+   "retired": false,
+   "cost": 25000000,
+   "fixedPerMonth": 100000,
+   "tier": 3
+  },
+  "evFactory": {
+   "retired": false,
+   "cost": 35000000,
+   "fixedPerMonth": 140000,
+   "tier": 3
+  }
+ },
+ "productOrder": [
+  "castParts",
+  "plasticParts",
+  "motorInv",
+  "cellBattery",
+  "bodyUnit",
+  "powertrain",
+  "ePowertrain",
+  "ecuSensor",
+  "hev",
+  "adHev",
+  "adEv"
+ ],
+ "segments": {
+  "segments": {
+   "oil": {
+    "name": "石油本部",
+    "icon": "🛢️",
+    "group": "material"
+   },
+   "parts": {
+    "name": "部品の素本部",
+    "icon": "🏭",
+    "group": "material"
+   },
+   "mod": {
+    "name": "部品本部",
+    "icon": "⚙️",
+    "group": "material"
+   },
+   "veh": {
+    "name": "完成車本部",
+    "icon": "🚗",
+    "group": "product"
+   }
+  },
+  "order": [
+   "oil",
+   "parts",
+   "mod",
+   "veh"
+  ],
+  "resources": {
+   "crude": "oil",
+   "gasoline": "oil",
+   "diesel": "oil",
+   "naphtha": "oil",
+   "heavy": "oil",
+   "naturalGas": "oil",
+   "castParts": "parts",
+   "plasticParts": "parts",
+   "motorInv": "parts",
+   "cellBattery": "parts",
+   "bodyUnit": "mod",
+   "powertrain": "mod",
+   "ePowertrain": "mod",
+   "ecuSensor": "mod",
+   "car": "veh",
+   "hev": "veh",
+   "adHev": "veh",
+   "ev": "veh",
+   "adEv": "veh"
+  },
+  "buildings": {
+   "oilWell": "oil",
+   "crudeTank": "oil",
+   "refinery": "oil",
+   "refineryLarge": "oil",
+   "distillation": "oil",
+   "tank_gasoline": "oil",
+   "tank_diesel": "oil",
+   "tank_naphtha": "oil",
+   "tank_heavy": "oil",
+   "castingForgingFactory": "parts",
+   "resinMoldingFactory": "parts",
+   "motorInverterFactory": "parts",
+   "batteryCellFactory": "parts",
+   "bodyFactory": "mod",
+   "powertrainFactory": "mod",
+   "ePowertrainFactory": "mod",
+   "electronicsSensorFactory": "mod",
+   "carFactory": "veh",
+   "evFactory": "veh",
+   "inspectionCenter": "veh",
+   "vehicleLogistics": "veh",
+   "dealerNetwork": "veh"
+  }
+ },
+ "removeBuildings": [
+  "chemPlant",
+  "steelMill",
+  "aluminumSmelter",
+  "copperSmelter",
+  "kiln",
+  "sawmill",
+  "paperMill",
+  "detergentFactory",
+  "garmentFactory",
+  "batteryFactory",
+  "polysiliconFactory",
+  "ethylenePlant",
+  "aromaticsPlant",
+  "c1Plant",
+  "batteryMaterialsFactory",
+  "carbonFiberFactory",
+  "fluorineGasFactory",
+  "activeIngredientFactory",
+  "eafMill",
+  "hydrogenSteelMill",
+  "specialSteelFactory",
+  "aluminaRefinery",
+  "rareMetalRefinery",
+  "recyclingFactory",
+  "waferFactory",
+  "fab1",
+  "fab2",
+  "fab3",
+  "backendFactory",
+  "supercomputerCenter",
+  "genericDrugFactory",
+  "bioCultureFactory",
+  "bioPurifyFactory",
+  "inhalerFactory",
+  "sterileInjectableFactory",
+  "harnessFactory",
+  "hullBlockFactory",
+  "engineTurbineFactory",
+  "airframeFactory",
+  "guidanceElectronicsFactory",
+  "preformFactory",
+  "opticalCableFactory",
+  "opticalPartsFactory",
+  "baseStationFactory",
+  "networkOpsCenter",
+  "trialCenter",
+  "gmpFacility",
+  "coldChainCenter",
+  "inspectionCenter",
+  "vehicleLogistics",
+  "dealerNetwork",
+  "tireFactory",
+  "buildmatFactory",
+  "shipyard",
+  "aircraftFactory",
+  "semiconductorFactory",
+  "pcFactory",
+  "pharmaFactory",
+  "rocketFactory",
+  "munitionsFactory",
+  "fineChemPlant",
+  "explosivesFactory",
+  "colonyFactory",
+  "offshoreFactory",
+  "aiDefenseFactory",
+  "cableFactory",
+  "fiberFactory",
+  "motorFactory",
+  "powerEquipFactory",
+  "commGearFactory",
+  "satelliteFactory"
+ ],
+ "goal": {
+  "projects": []
+ }
+};
