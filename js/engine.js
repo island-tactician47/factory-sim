@@ -90,7 +90,7 @@
       const cl = o => JSON.parse(JSON.stringify(o));
       if (!this._specBase) this._specBase = { tree: cl(G.tree), recipes: cl(G.recipes), plants: cl(G.plants), resources: cl(G.resources), buildings: cl(G.buildings), productOrder: cl(G.productOrder), goal: cl(G.goal), research: cl(G.research || {}), pipeline: cl(G.pipeline || null), events: cl(G.events || { list: [] }), segments: cl(G.segments), segmentOrder: cl(G.segmentOrder), segmentOf: cl(G.segmentOf) };
       const B = this._specBase;
-      G.tree = cl(B.tree); G.recipes = cl(B.recipes); G.plants = cl(B.plants); G.resources = cl(B.resources); G.buildings = cl(B.buildings); G.productOrder = cl(B.productOrder); G.goal = cl(B.goal); G.research = cl(B.research || {}); G.pipeline = B.pipeline ? cl(B.pipeline) : null; G.researchSlots = 1; G.orders = null; G.events = cl(B.events); G.segments = cl(B.segments); G.segmentOrder = cl(B.segmentOrder); G.segmentOf = cl(B.segmentOf);
+      G.tree = cl(B.tree); G.recipes = cl(B.recipes); G.plants = cl(B.plants); G.resources = cl(B.resources); G.buildings = cl(B.buildings); G.productOrder = cl(B.productOrder); G.goal = cl(B.goal); G.research = cl(B.research || {}); G.pipeline = B.pipeline ? cl(B.pipeline) : null; G.researchSlots = 1; G.orders = null; G.features = null; G.events = cl(B.events); G.segments = cl(B.segments); G.segmentOrder = cl(B.segmentOrder); G.segmentOf = cl(B.segmentOf);
       const ov = sp && sp.overlay;
       if (ov) {
         const T = ov.tree || {};
@@ -106,6 +106,7 @@
         if (ov.segments) { const SG = ov.segments; G.segments = Object.assign(cl(B.segments), cl(SG.segments)); G.segmentOrder = cl(SG.order); G.segmentOf = { resources: cl(SG.resources), buildings: cl(SG.buildings) }; }   // 本部（画面の分類）を、特化用に作り直す
         for (const k in ov.recipes || {}) G.recipes[k] = cl(ov.recipes[k]);
         for (const k in ov.research || {}) (G.research = G.research || {})[k] = cl(ov.research[k]);
+        if (ov.features) G.features = cl(ov.features);   // 特化の特色（化学・金属：コンビナート効果・炭素税・事故）
         if (ov.orders) G.orders = cl(ov.orders);   // 案件（重工特化の受注生産）
         if (ov.events) G.events.list = G.events.list.concat(cl(ov.events));   // 特化のイベント（製薬の公定価格・回収など）
         if (ov.researchSlots) G.researchSlots = ov.researchSlots;   // 同時に進められる研究の数（既定1。大統合は増やす）
@@ -1321,6 +1322,32 @@
     },
     dropCandidate(s, candId) { const rd = this.pipeState(s); rd.cands = rd.cands.filter(x => x.id !== candId); return { ok: true }; },
     cancelPipeline(s, candId) { const rd = this.pipeState(s), pr = rd.proj.find(x => x.cand.id === candId); if (!pr) return { ok: false, msg: '無い' }; rd.proj = rd.proj.filter(x => x !== pr); this.log(s, `💊 創薬を中止：${pr.cand.name}（ここまでの研究費は戻らない）`); return { ok: true }; },
+    // ---------- 化学・金属の特色（GAME_DATA.features）：コンビナート効果（同じ区画＝16タイルの格子の工場が多いほど操業費が下がる）・炭素税（年とともに上がり、排出の多い工場ほど重い。電炉・水素・リサイクルは軽い）・事故（工場が数か月止まり、修理費。保険で修理費が軽くなる）
+    featCfg(k) { const f = D().features; return (f && f[k]) || null; },
+    clusterMul(s, p) {
+      const f = this.featCfg('cluster'); if (!f || !p.key || !s.map || !s.map.placed) return 1;
+      const B = (D().map && D().map.block) || 16;
+      if (!this._clu || this._clu.day !== s.day || this._clu.s !== s) { const cnt = {}; for (const q of s.plants) { const pl = q.key && s.map.placed[q.key]; if (pl) { const bk = Math.floor(pl.x / B) + ',' + Math.floor(pl.y / B); cnt[bk] = (cnt[bk] || 0) + 1; } } this._clu = { day: s.day, s, cnt }; }
+      const pl = s.map.placed[p.key]; if (!pl) return 1;
+      const n = Math.max(0, (this._clu.cnt[Math.floor(pl.x / B) + ',' + Math.floor(pl.y / B)] || 1) - 1);
+      return 1 - Math.min(f.max, f.per * n);
+    },
+    carbonRate(s) { const f = this.featCfg('carbon'); if (!f) return 0; const y = D().startYear + s.day / DAYS_PER_YEAR; return f.max * Math.max(0, Math.min(1, (y - f.from) / (f.to - f.from))); },
+    carbonWeight(p, rec) { const f = this.featCfg('carbon'); if (!f) return 0; const w = f.weights; return w[p.recipe] !== undefined ? w[p.recipe] : (w[p.type] !== undefined ? w[p.type] : 0); },
+    setInsured(s, on) { s.insured = !!on; this.log(s, on ? '🛡️ 工場の保険に入った' : '🛡️ 工場の保険をやめた'); return { ok: true }; },
+    insurancePremium(s) { const a = this.featCfg('accident'); if (!a) return 0; let v = 0; for (const p of s.plants) { const b = D().buildings[p.type]; if (b) v += b.cost; } return v * a.premium * this.priceIndex(s); },
+    accidentMonth(s) {
+      const a = this.featCfg('accident'); if (!a) return;
+      if (s.insured) { const pr = this.insurancePremium(s); s.cash -= pr; s.month.opex += pr; this.pl(s, 'corp', 'opex', pr); }
+      for (const p of s.plants) {
+        if (p.stopUntil > s.day || Math.random() >= a.chance) continue;
+        const b = D().buildings[p.type]; if (!b) continue;
+        const down = a.down[0] + Math.floor(Math.random() * (a.down[1] - a.down[0] + 1)), repair = b.cost * this.priceIndex(s) * a.repair * (s.insured ? a.insured : 1);
+        p.stopUntil = s.day + down * DAYS_PER_MONTH; s.cash -= repair; s.month.opex += repair; this.pl(s, this.segmentOfBuilding(p.type) || 'corp', 'opex', repair); s.stats.accidents = (s.stats.accidents || 0) + 1;
+        this.log(s, `💥 事故：${b.name}が${down}か月止まる（修理費 ${this.fmtMoney(repair)}${s.insured ? '。保険で軽くなった' : ''}）`);
+        s.pendingEvents.push({ title: `💥 事故：${b.name}`, text: `${b.name}で事故が起きた。${down}か月、操業が止まる。修理費は ${this.fmtMoney(repair)}${s.insured ? '（保険で、本来の約' + Math.round(a.insured * 100) + '%）' : '（保険に入っていれば、約' + Math.round(a.insured * 100) + '%で済んだ）'}。` });
+      }
+    },
     // ---------- 案件（受注生産。重工特化。GAME_DATA.orders）：案件の一覧が届く（品目・数量・納期・単価・前払い・違約金が毎回ランダム）。受けると、前払い（代金の adv）が入り、納期までに、出荷のたびに先に納める（市場より先）。納期に足りない分は、前払いを返し、違約金（単価×足りない数×penalty）を払う。
     orderCfg() { return D().orders || null; },
     orderState(s) { return s.orders || (s.orders = { offers: [], active: [], seq: 0, tick: 0 }); },
@@ -2202,7 +2229,7 @@
       for (const p of s.plants) {
         const def = this.plantDef(p), rec = D().recipes[p.recipe];
         if (!def || !rec) { p.last = { t: 0, reason: 'none' }; continue; }
-        if (!(p.runRate > 0) || (p.key && this.isMoving(s, p.key))) { p.last = { t: 0, reason: 'off' }; continue; }
+        if (!(p.runRate > 0) || (p.key && this.isMoving(s, p.key)) || (p.stopUntil > s.day)) { p.last = { t: 0, reason: 'off' }; continue; }
         const inKeys = Object.keys(rec.inputs), outKeys = Object.keys(rec.outputs);
         const pseg = this.segmentOfBuilding(p.type) || 'corp', inv0 = {};
         for (const k of inKeys) inv0[k] = s.inventory[k];   // 自動購入の前の在庫（社内取引と原料不足の判定に使う）
@@ -2273,9 +2300,10 @@
         const cons = s.month.consumed || (s.month.consumed = {});
         for (const k of inKeys) { s.inventory[k] -= rec.inputs[k] * t; add(cons, k, rec.inputs[k] * t); }
         for (const k of outKeys) { s.inventory[k] += rec.outputs[k] * t; add(s.month.produced, k, rec.outputs[k] * t); }
-        const c = t * (rec.opexPerUnit || 0) * idx;
+        const c = t * (rec.opexPerUnit || 0) * idx * this.clusterMul(s, p);   // コンビナート効果（同じ区画の工場が多いほど安い）
         s.month.opex += c; s.cash -= c;
         this.pl(s, pseg, 'opex', c);
+        if (D().features) { const tx = t * (rec.opexPerUnit || 0) * idx * this.carbonRate(s) * this.carbonWeight(p, rec); if (tx > 0) { s.cash -= tx; s.month.opex += tx; this.pl(s, pseg, 'opex', tx); s.stats.carbonTax = (s.stats.carbonTax || 0) + tx; } }   // 炭素税（排出の多い工場ほど。年とともに上がる）
         { const fee = this.importFee(s, p, rec, t, importedValue, importedPremium); if (fee !== 0) { s.cash -= fee; s.month.purchase += fee; this.pl(s, pseg, 'purchase', fee); p.last.fee = fee; } }   // 輸入の罰（原料の購入に含める）
         demand += t * (rec.opexPerUnit || 0) * (rec.energyShare || 0) / D().power.gridPrice;
         // 他の本部の素材を自社の在庫から使った分は社内取引（市場の中値。買った分は購入に計上済みなので在庫から使った分だけ）
@@ -2529,7 +2557,7 @@
       const odi = s.overdraft * D().overdraftRate / 12;
       s.cash -= odi; m.interest += odi;
       this.researchMonth(s);
-      this.pipelineMonth(s); this.compClockMonth(s); this.ordersMonth(s);   // 創薬のパイプライン（製薬特化）
+      this.pipelineMonth(s); this.compClockMonth(s); this.ordersMonth(s); this.accidentMonth(s);   // 創薬のパイプライン（製薬特化）
       if (s.contracts) this.contractMonth(s);   // 違約金は当座貸越の判定より前
       // 法人税：12月の決算で、その年の分をまとめて払う（税引き前の月の結果を先に出す）。払ったあとの現金で、当座貸越を判定する
       const revenue = Object.values(m.revenue).reduce((a, b) => a + b, 0);

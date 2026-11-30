@@ -1770,5 +1770,41 @@ GAME_DATA.specs.chem.overlay = {
    "min": 0.6,
    "label": "機能性材料・ライフサイエンス・アグリの売上が全体の6割以上"
   }
+ },
+ "features": {
+  "cluster": {
+   "per": 0.03,
+   "max": 0.18
+  },
+  "carbon": {
+   "to": 2050,
+   "max": 0.22,
+   "weights": {
+    "ethylenePlant": 1.0,
+    "aromaticsPlant": 0.9,
+    "c1Plant": 1.0,
+    "chemPlant": 0.6,
+    "fineChemPlant": 0.3,
+    "fluorineGasFactory": 0.4,
+    "tireFactory": 0.3,
+    "explosivesFactory": 0.4,
+    "carbonFiberFactory": 0.5,
+    "batteryMaterialsFactory": 0.3,
+    "detergentFactory": 0.2,
+    "garmentFactory": 0.2,
+    "activeIngredientFactory": 0.3
+   },
+   "from": 1990
+  },
+  "accident": {
+   "chance": 0.0015,
+   "down": [
+    2,
+    4
+   ],
+   "repair": 0.06,
+   "insured": 0.3,
+   "premium": 6e-05
+  }
  }
 };

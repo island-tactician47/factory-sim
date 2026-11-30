@@ -481,23 +481,18 @@ GAME_DATA.specs.metal.overlay = {
    "marketDepth": 12024,
    "color": "#9aaab0"
   },
+  "rareMetal": {
+   "tier": 3
+  },
   "copper": {
    "tier": 3,
    "basePrice": 710.0,
    "marketDepth": 1500
   },
-  "bauxite": {
-   "tier": 3
-  },
-  "cable": {
-   "tier": 3,
-   "basePrice": 4060.0,
-   "marketDepth": 3000
-  },
   "coal": {
    "tier": 3
   },
-  "ironore": {
+  "copperore": {
    "tier": 3
   },
   "aluminum": {
@@ -505,13 +500,18 @@ GAME_DATA.specs.metal.overlay = {
    "basePrice": 354.0,
    "marketDepth": 4159
   },
+  "ironore": {
+   "tier": 3
+  },
+  "cable": {
+   "tier": 3,
+   "basePrice": 4060.0,
+   "marketDepth": 3000
+  },
+  "bauxite": {
+   "tier": 3
+  },
   "lithiumOre": {
-   "tier": 3
-  },
-  "copperore": {
-   "tier": 3
-  },
-  "rareMetal": {
    "tier": 3
   }
  },
@@ -1089,6 +1089,39 @@ GAME_DATA.specs.metal.overlay = {
    ],
    "min": 0.6,
    "label": "高付加価値品（特殊鋼・高機能合金・高純度金属・リチウム化合物）の売上が全体の6割以上"
+  }
+ },
+ "features": {
+  "cluster": {
+   "per": 0.03,
+   "max": 0.18
+  },
+  "carbon": {
+   "to": 2060,
+   "max": 0.1,
+   "weights": {
+    "steelMill": 1.0,
+    "eafMill": 0.35,
+    "hydrogenSteelMill": 0.08,
+    "specialSteelFactory": 0.5,
+    "aluminaRefinery": 0.6,
+    "aluminumSmelter": 1.2,
+    "copperSmelter": 0.5,
+    "recyclingFactory": 0.15,
+    "rareMetalRefinery": 0.3,
+    "cableFactory": 0.15
+   },
+   "from": 1990
+  },
+  "accident": {
+   "chance": 0.0012,
+   "down": [
+    2,
+    4
+   ],
+   "repair": 0.06,
+   "insured": 0.3,
+   "premium": 6e-05
   }
  }
 };

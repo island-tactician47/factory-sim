@@ -30,6 +30,7 @@
   </div>
   <div id="deals"></div>
   <div id="orders"></div>
+  <div id="feat"></div>
   <h2>本部別</h2>
   <div id="segs"></div>
   <div id="goalcard"></div>
@@ -245,6 +246,16 @@ function renderOrders(s) {
     `<div class="sub">案件を受けると前払いが入り、納期までに出荷のたびに先に納めます（市場より高い単価）。足りない分は前払いを返し、違約金を払います。工場の産出に見合う案件だけが届きます。</div>` +
     (act ? '<h3 style="margin-top:8px">受注中</h3>' + act : '') + (off ? '<h3 style="margin-top:8px">届いている案件</h3>' + off : '<div class="sub" style="margin-top:8px">新しい案件を待っている（2か月ごと）。</div>'), false));
 }
+// 化学・金属の特色：コンビナート効果・炭素税・事故（保険）
+function renderFeat(s) {
+  const F = G.features; if (!F) { UI.html('feat', ''); return; }
+  const cl = F.cluster, cb = F.carbon, ac = F.accident, rate = E.carbonRate(s), prem = E.insurancePremium(s);
+  const hv = Object.entries(cb.weights).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => (G.buildings[k] || {}).name || k).join('・'), lt = Object.entries(cb.weights).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([k]) => (G.buildings[k] || {}).name || k).join('・');
+  UI.html('feat', UI.fold('f-feat', `<span><b>🏭 コンビナート・炭素税・事故</b><div class="sub">炭素税 操業費の+${(rate * 100).toFixed(1)}%（最大+${Math.round(cb.max * 100)}%）・事故 ${s.stats.accidents || 0}回</div></span>`,
+    `<div class="card" style="margin:6px 0"><b>コンビナート効果</b><div class="sub">同じ区画（道路で囲まれた16タイルの格子）に工場が集まるほど、操業費が下がります（隣の工場1つにつき −${(cl.per * 100).toFixed(0)}%、最大 −${Math.round(cl.max * 100)}%）。</div></div>` +
+    `<div class="card" style="margin:6px 0"><b>炭素税</b><div class="sub">${cb.from}年ごろから上がり、${cb.to}年に操業費の最大+${Math.round(cb.max * 100)}%（排出の重さの倍率）。重いのは ${hv}。軽いのは ${lt}。いまの税率 +${(rate * 100).toFixed(1)}%、ここまでに払った額 ${M(s.stats.carbonTax || 0)}。</div></div>` +
+    `<div class="card" style="margin:6px 0"><div class="row"><b>事故と保険</b><button class="btn small" onclick="UI.act(s=>Engine.setInsured(s,${!s.insured}))">${s.insured ? '保険をやめる' : '保険に入る'}</button></div><div class="sub">工場ごとに、月 ${(ac.chance * 100).toFixed(2)}% で事故が起き、${ac.down[0]}〜${ac.down[1]}か月止まり、建設費の${Math.round(ac.repair * 100)}%の修理費がかかります。保険に入ると修理費が約${Math.round(ac.insured * 100)}%で済みます（止まる期間は変わりません）。保険料は月 ${M(prem)}（${s.insured ? '加入中' : '未加入のときの目安'}）。</div></div>`, false));
+}
 function renderDeals(s) {
   const n = s.contracts ? Object.keys(s.contracts).length : 0;
   UI.html('deals', UI.fold('f-deals', `<span><b>🤝 取引先（契約）</b><div class="sub">${n ? `契約中 ${n}件` : '契約すると、市場より高く自動で納品できる'}</div></span>`,
@@ -277,7 +288,7 @@ function renderTrend(s) {
 }
 
 function render(s) {
-  renderSummary(s); renderDeals(s); renderOrders(s); renderSegs(s); renderInvest(s); renderTrend(s);
+  renderSummary(s); renderDeals(s); renderOrders(s); renderFeat(s); renderSegs(s); renderInvest(s); renderTrend(s);
   const h = s.history.slice(-36);
   UI.spark($('revChart'), h.map(x => x.revenue), '#2f6f8f', { labels: true, fmt: M });
   UI.spark($('profChart'), h.map(x => x.profit), '#2e7d4f', { zero: true, labels: true, fmt: M });
