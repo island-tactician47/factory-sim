@@ -10226,5 +10226,887 @@ window.GAME_DATA.spritesBL = {
     "fd": 4
    }
   ]
+ },
+ "headquarters_chem_L2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_chem_L2_r0.png",
+    "w": 267.0,
+    "h": 218.0,
+    "ax": 133.5,
+    "ay": 155.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L2_r1.png",
+    "w": 267.0,
+    "h": 186.5,
+    "ax": 133.5,
+    "ay": 123.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L2_r2.png",
+    "w": 267.0,
+    "h": 169.5,
+    "ax": 133.5,
+    "ay": 106.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L2_r3.png",
+    "w": 267.0,
+    "h": 204.0,
+    "ax": 133.5,
+    "ay": 141.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_chem_L3": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_chem_L3_r0.png",
+    "w": 267.0,
+    "h": 309.5,
+    "ax": 133.5,
+    "ay": 246.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L3_r1.png",
+    "w": 267.0,
+    "h": 271.0,
+    "ax": 133.5,
+    "ay": 208.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L3_r2.png",
+    "w": 267.0,
+    "h": 255.5,
+    "ax": 133.5,
+    "ay": 192.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L3_r3.png",
+    "w": 267.0,
+    "h": 293.0,
+    "ax": 133.5,
+    "ay": 230.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_chem_L4": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_chem_L4_r0.png",
+    "w": 267.0,
+    "h": 511.0,
+    "ax": 133.5,
+    "ay": 448.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L4_r1.png",
+    "w": 267.0,
+    "h": 476.5,
+    "ax": 133.5,
+    "ay": 413.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L4_r2.png",
+    "w": 267.0,
+    "h": 462.0,
+    "ax": 133.5,
+    "ay": 399.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_chem_L4_r3.png",
+    "w": 267.0,
+    "h": 484.0,
+    "ax": 133.5,
+    "ay": 421.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_metal_L2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_metal_L2_r0.png",
+    "w": 267.0,
+    "h": 210.0,
+    "ax": 133.5,
+    "ay": 147.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L2_r1.png",
+    "w": 267.0,
+    "h": 175.5,
+    "ax": 133.5,
+    "ay": 112.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L2_r2.png",
+    "w": 267.0,
+    "h": 170.0,
+    "ax": 133.5,
+    "ay": 107.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L2_r3.png",
+    "w": 267.0,
+    "h": 204.5,
+    "ax": 133.5,
+    "ay": 141.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_metal_L3": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_metal_L3_r0.png",
+    "w": 267.0,
+    "h": 312.5,
+    "ax": 133.5,
+    "ay": 249.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L3_r1.png",
+    "w": 267.0,
+    "h": 275.0,
+    "ax": 133.5,
+    "ay": 212.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L3_r2.png",
+    "w": 267.0,
+    "h": 238.0,
+    "ax": 133.5,
+    "ay": 175.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L3_r3.png",
+    "w": 267.0,
+    "h": 275.0,
+    "ax": 133.5,
+    "ay": 212.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_metal_L4": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_metal_L4_r0.png",
+    "w": 267.0,
+    "h": 477.0,
+    "ax": 133.5,
+    "ay": 414.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L4_r1.png",
+    "w": 267.0,
+    "h": 445.5,
+    "ax": 133.5,
+    "ay": 382.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L4_r2.png",
+    "w": 267.0,
+    "h": 408.0,
+    "ax": 133.5,
+    "ay": 345.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_metal_L4_r3.png",
+    "w": 267.0,
+    "h": 439.5,
+    "ax": 133.5,
+    "ay": 376.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_semi_L2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_semi_L2_r0.png",
+    "w": 267.0,
+    "h": 163.5,
+    "ax": 133.5,
+    "ay": 100.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L2_r1.png",
+    "w": 267.0,
+    "h": 143.5,
+    "ax": 133.5,
+    "ay": 80.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L2_r2.png",
+    "w": 267.0,
+    "h": 136.5,
+    "ax": 133.5,
+    "ay": 73.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L2_r3.png",
+    "w": 267.0,
+    "h": 146.0,
+    "ax": 133.5,
+    "ay": 83.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_semi_L3": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_semi_L3_r0.png",
+    "w": 267.0,
+    "h": 229.5,
+    "ax": 133.5,
+    "ay": 166.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L3_r1.png",
+    "w": 267.0,
+    "h": 207.5,
+    "ax": 133.5,
+    "ay": 144.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L3_r2.png",
+    "w": 267.0,
+    "h": 188.0,
+    "ax": 133.5,
+    "ay": 125.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L3_r3.png",
+    "w": 267.0,
+    "h": 215.0,
+    "ax": 133.5,
+    "ay": 152.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_semi_L4": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_semi_L4_r0.png",
+    "w": 267.0,
+    "h": 437.5,
+    "ax": 133.5,
+    "ay": 374.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L4_r1.png",
+    "w": 267.0,
+    "h": 435.0,
+    "ax": 133.5,
+    "ay": 372.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L4_r2.png",
+    "w": 267.0,
+    "h": 439.5,
+    "ax": 133.5,
+    "ay": 376.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_semi_L4_r3.png",
+    "w": 267.0,
+    "h": 437.5,
+    "ax": 133.5,
+    "ay": 374.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_pharma_L2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_pharma_L2_r0.png",
+    "w": 267.0,
+    "h": 163.0,
+    "ax": 133.5,
+    "ay": 100.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L2_r1.png",
+    "w": 267.0,
+    "h": 137.5,
+    "ax": 133.5,
+    "ay": 74.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L2_r2.png",
+    "w": 267.0,
+    "h": 136.5,
+    "ax": 133.5,
+    "ay": 73.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L2_r3.png",
+    "w": 267.0,
+    "h": 146.0,
+    "ax": 133.5,
+    "ay": 83.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_pharma_L4": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_pharma_L4_r0.png",
+    "w": 267.0,
+    "h": 411.0,
+    "ax": 133.5,
+    "ay": 348.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L4_r1.png",
+    "w": 267.0,
+    "h": 379.5,
+    "ax": 133.5,
+    "ay": 316.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L4_r2.png",
+    "w": 267.0,
+    "h": 354.0,
+    "ax": 133.5,
+    "ay": 291.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L4_r3.png",
+    "w": 267.0,
+    "h": 385.5,
+    "ax": 133.5,
+    "ay": 322.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_auto_L2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_auto_L2_r0.png",
+    "w": 267.0,
+    "h": 187.5,
+    "ax": 133.5,
+    "ay": 124.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L2_r1.png",
+    "w": 267.0,
+    "h": 161.5,
+    "ax": 133.5,
+    "ay": 98.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L2_r2.png",
+    "w": 267.0,
+    "h": 144.5,
+    "ax": 133.5,
+    "ay": 81.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L2_r3.png",
+    "w": 267.0,
+    "h": 170.5,
+    "ax": 133.5,
+    "ay": 107.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_auto_L3": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_auto_L3_r0.png",
+    "w": 267.0,
+    "h": 252.0,
+    "ax": 133.5,
+    "ay": 189.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L3_r1.png",
+    "w": 267.0,
+    "h": 224.5,
+    "ax": 133.5,
+    "ay": 161.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L3_r2.png",
+    "w": 267.0,
+    "h": 204.5,
+    "ax": 133.5,
+    "ay": 141.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L3_r3.png",
+    "w": 267.0,
+    "h": 232.0,
+    "ax": 133.5,
+    "ay": 169.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_auto_L4": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_auto_L4_r0.png",
+    "w": 267.0,
+    "h": 435.5,
+    "ax": 133.5,
+    "ay": 372.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L4_r1.png",
+    "w": 267.0,
+    "h": 404.0,
+    "ax": 133.5,
+    "ay": 341.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L4_r2.png",
+    "w": 267.0,
+    "h": 378.0,
+    "ax": 133.5,
+    "ay": 315.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_auto_L4_r3.png",
+    "w": 267.0,
+    "h": 409.5,
+    "ax": 133.5,
+    "ay": 346.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_heavy_L2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_heavy_L2_r0.png",
+    "w": 267.0,
+    "h": 175.5,
+    "ax": 133.5,
+    "ay": 112.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L2_r1.png",
+    "w": 267.0,
+    "h": 149.5,
+    "ax": 133.5,
+    "ay": 86.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L2_r2.png",
+    "w": 267.0,
+    "h": 136.5,
+    "ax": 133.5,
+    "ay": 73.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L2_r3.png",
+    "w": 267.0,
+    "h": 158.0,
+    "ax": 133.5,
+    "ay": 95.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_heavy_L3": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_heavy_L3_r0.png",
+    "w": 267.0,
+    "h": 268.5,
+    "ax": 133.5,
+    "ay": 205.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L3_r1.png",
+    "w": 267.0,
+    "h": 241.5,
+    "ax": 133.5,
+    "ay": 178.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L3_r2.png",
+    "w": 267.0,
+    "h": 221.5,
+    "ax": 133.5,
+    "ay": 158.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L3_r3.png",
+    "w": 267.0,
+    "h": 248.5,
+    "ax": 133.5,
+    "ay": 185.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_heavy_L4": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_heavy_L4_r0.png",
+    "w": 267.0,
+    "h": 468.0,
+    "ax": 133.5,
+    "ay": 405.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L4_r1.png",
+    "w": 267.0,
+    "h": 436.5,
+    "ax": 133.5,
+    "ay": 373.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L4_r2.png",
+    "w": 267.0,
+    "h": 411.0,
+    "ax": 133.5,
+    "ay": 348.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_heavy_L4_r3.png",
+    "w": 267.0,
+    "h": 442.5,
+    "ax": 133.5,
+    "ay": 379.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_comm_L2": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_comm_L2_r0.png",
+    "w": 267.0,
+    "h": 214.0,
+    "ax": 133.5,
+    "ay": 151.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L2_r1.png",
+    "w": 267.0,
+    "h": 182.5,
+    "ax": 133.5,
+    "ay": 119.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L2_r2.png",
+    "w": 267.0,
+    "h": 174.0,
+    "ax": 133.5,
+    "ay": 111.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L2_r3.png",
+    "w": 267.0,
+    "h": 205.5,
+    "ax": 133.5,
+    "ay": 142.6,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_comm_L3": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_comm_L3_r0.png",
+    "w": 267.0,
+    "h": 333.0,
+    "ax": 133.5,
+    "ay": 270.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L3_r1.png",
+    "w": 267.0,
+    "h": 295.5,
+    "ax": 133.5,
+    "ay": 232.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L3_r2.png",
+    "w": 267.0,
+    "h": 290.0,
+    "ax": 133.5,
+    "ay": 227.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L3_r3.png",
+    "w": 267.0,
+    "h": 327.0,
+    "ax": 133.5,
+    "ay": 264.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_comm_L4": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_comm_L4_r0.png",
+    "w": 267.0,
+    "h": 570.5,
+    "ax": 133.5,
+    "ay": 507.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L4_r1.png",
+    "w": 267.0,
+    "h": 539.0,
+    "ax": 133.5,
+    "ay": 476.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L4_r2.png",
+    "w": 267.0,
+    "h": 513.5,
+    "ax": 133.5,
+    "ay": 450.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_comm_L4_r3.png",
+    "w": 267.0,
+    "h": 545.0,
+    "ax": 133.5,
+    "ay": 482.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
+ },
+ "headquarters_pharma_L3": {
+  "fw": 4,
+  "fd": 4,
+  "r": [
+   {
+    "file": "../assets/bl/headquarters_pharma_L3_r0.png",
+    "w": 267.0,
+    "h": 217.0,
+    "ax": 133.5,
+    "ay": 154.1,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L3_r1.png",
+    "w": 267.0,
+    "h": 182.5,
+    "ax": 133.5,
+    "ay": 119.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L3_r2.png",
+    "w": 267.0,
+    "h": 182.5,
+    "ax": 133.5,
+    "ay": 119.6,
+    "fw": 4,
+    "fd": 4
+   },
+   {
+    "file": "../assets/bl/headquarters_pharma_L3_r3.png",
+    "w": 267.0,
+    "h": 217.0,
+    "ax": 133.5,
+    "ay": 154.1,
+    "fw": 4,
+    "fd": 4
+   }
+  ]
  }
 };
